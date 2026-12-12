@@ -146,6 +146,8 @@ export class Hub {
         return room.stayForNext(s.playerId, msg.stays);
       case 'start_next':
         return room.startNext(s.playerId);
+      case 'ready_next':
+        return room.readyNext(s.playerId);
       case 'leave':
         room.leave(s.playerId);
         s.roomCode = null;

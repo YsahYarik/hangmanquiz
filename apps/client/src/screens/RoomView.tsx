@@ -50,7 +50,7 @@ export function RoomView({ game }: { game: ClientState }) {
     <View style={{ flex: 1 }}>
       {!seated && rejoin}
       {s.phase === 'lobby' && <LobbyView room={room} onLeave={leave} />}
-      {(s.phase === 'prelude' || s.phase === 'tick' || s.phase === 'reveal') && (
+      {(s.phase === 'prelude' || s.phase === 'tick' || s.phase === 'reveal' || s.phase === 'roundEnd' || s.phase === 'paused') && (
         <GameView room={room} game={game} onLeave={leave} />
       )}
       {(s.phase === 'roundEnd' || s.phase === 'paused') && <RoundEndView room={room} game={game} onLeave={leave} />}

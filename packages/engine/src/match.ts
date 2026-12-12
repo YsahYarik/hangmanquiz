@@ -116,6 +116,7 @@ function makePlayer(np: NewPlayer, joinOrder: number, lives: number): PlayerStat
     roundScore: 0,
     afkStreak: 0,
     staysForNext: false,
+    readyNext: false,
   };
 }
 
@@ -433,6 +434,24 @@ function endRound(state: MatchState, reason: RoundEndReason, rng: Rng): void {
   if (afkKicked.includes(state.hostId)) transferHost(state, rng);
   state.phase = state.roundIndex >= state.puzzles.length - 1 ? 'matchEnd' : 'roundEnd';
   if (state.phase === 'matchEnd') state.endReason = 'completed';
+  for (const p of state.players) p.readyNext = false;
+}
+
+/** Feladványok között: a játékos jelzi, hogy jöhet a következő feladvány. */
+export function markReadyNext(state: MatchState, playerId: string): void {
+  if (state.phase !== 'roundEnd') throw new EngineError('wrong_phase');
+  const p = findPlayer(state, playerId);
+  if (!p || !isSeated(p)) throw new EngineError('unknown_player');
+  if (p.readyNext) return;
+  p.readyNext = true;
+  bump(state);
+}
+
+/** Igaz, ha minden jelen lévő játékos jelezte, hogy jöhet a következő feladvány. */
+export function allReadyNext(state: MatchState): boolean {
+  if (state.phase !== 'roundEnd') return false;
+  const present = state.players.filter((p) => isSeated(p) && p.presence === 'connected');
+  return present.length > 0 && present.every((p) => p.readyNext);
 }
 
 /** Az eredményképernyő után: szünet, ha kérték, egyébként következő feladvány. */

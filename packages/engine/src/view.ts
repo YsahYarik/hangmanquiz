@@ -51,6 +51,7 @@ export interface PublicPlayer {
   hasPicked: boolean;
   isHost: boolean;
   staysForNext: boolean;
+  readyNext: boolean;
 }
 
 export interface PublicState {
@@ -205,6 +206,7 @@ export function publicView(
         hasPicked: p.pick !== null,
         isHost: p.id === state.hostId,
         staysForNext: p.staysForNext,
+        readyNext: p.readyNext,
       })),
     hostId: state.hostId,
     pauseRequested: state.pauseRequested,

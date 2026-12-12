@@ -10,6 +10,7 @@ import { TimerBar } from '../ui/Common';
 import { Keyboard } from '../ui/Keyboard';
 import { PlayerStrip } from '../ui/Players';
 import { PuzzleBoard, tileSize } from '../ui/PuzzleBoard';
+import { RevealPopup } from './RevealPopup';
 import { categoryLabel, colors, font } from '../ui/theme';
 
 /** A felhasznált betűk közül azok, amelyek szerepelnek a feladványban (a maszkból látszik). */
@@ -59,6 +60,8 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
   }
 
   const tickTotal = s.config.tickSeconds * 1000;
+  // A kiértékelés hossza (a szerver állítja; a sáv a fázis elején mért hátralévő időhöz igazodik).
+  const revealTotal = 6000;
   const active = s.players.filter((p) => p.role === 'active' && p.lives > 0 && p.presence === 'connected');
   const picked = active.filter((p) => p.hasPicked).length;
   const rank = mePlayer ? 1 + s.players.filter((p) => p.score > mePlayer.score).length : null;
@@ -174,6 +177,7 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
         )}
       </ScrollView>
       {keyboard}
+      {s.phase === 'reveal' && <RevealPopup s={s} remaining={remaining} total={revealTotal} />}
     </View>
   );
 }

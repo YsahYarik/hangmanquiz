@@ -97,7 +97,7 @@ export default function DisplayScreen() {
             <Text style={styles.meta}>
               {s.phase === 'tick' ? `${Math.ceil(remaining / 1000)} mp`
                 : s.phase === 'paused' ? 'SZÜNET'
-                : roundOver ? 'Eredmény'
+                : roundOver ? `Eredmény · ${s.players.filter((p) => p.presence === 'connected' && p.readyNext).length}/${s.players.filter((p) => p.presence === 'connected').length} kész`
                 : s.phase === 'prelude' ? 'Indul…' : ''}
               {s.pauseRequested && s.phase !== 'paused' ? ' · szünet következik' : ''}
             </Text>

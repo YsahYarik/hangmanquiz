@@ -5,7 +5,7 @@
  */
 import { BABELGRAM_LANGS, type LangCode, type MatchConfig, type PublicState } from '@hq/engine';
 
-export const PROTOCOL_VERSION = 2;
+export const PROTOCOL_VERSION = 3;
 
 /** Szobakód-ábécé: nincs benne 0/O, 1/I/L, 5/S, 2/Z, 8/B. */
 export const ROOM_CODE_ALPHABET = 'ACDEFGHJKMNPQRTUVWXY34679';
@@ -38,6 +38,7 @@ export type ClientMessage =
   | { t: 'close_room' }
   | { t: 'stay_for_next'; stays: boolean }
   | { t: 'start_next' }
+  | { t: 'ready_next' }
   | { t: 'leave' }
   | { t: 'ping'; at: number };
 
@@ -209,6 +210,7 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case 'resume':
     case 'close_room':
     case 'start_next':
+    case 'ready_next':
     case 'leave':
       return { t: v.t };
     default:

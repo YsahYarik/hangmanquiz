@@ -85,27 +85,50 @@ describe('időzített játékmenet', () => {
     expect(host.room.state.phase).toBe('tick');
   });
 
-  it('ha minden kapcsolódott játékos tippelt, a kör azonnal zárul', () => {
+  it('akkor sem zár korán, ha mindenki tippelt: a határidőig módosítható a betű', () => {
     const { host, bob } = twoPlayers();
     host.emit({ t: 'start' });
     vi.advanceTimersByTime(3000);
     const t = host.room.state.tickNo;
     host.emit({ t: 'pick', char: 'B', tickNo: t, actionId: 'h' });
-    expect(host.room.state.phase).toBe('tick');
     bob.emit({ t: 'pick', char: 'Q', tickNo: t, actionId: 'b' });
+    expect(host.room.state.phase).toBe('tick');
+    bob.emit({ t: 'pick', char: 'X', tickNo: t, actionId: 'b2' });
+    vi.advanceTimersByTime(10_000);
     expect(host.room.state.phase).toBe('reveal');
-    expect(host.room.state.usedChars).toEqual(['B', 'Q']);
+    expect(host.room.state.usedChars).toEqual(['B', 'X']);
   });
 
-  it('a lecsatlakozott játékosra nem vár a korai zárás', () => {
-    const { host, bob } = twoPlayers();
+  it('feladványok között: ha mindenki megnyomta a „Jöhet” gombot, azonnal indul a következő', () => {
+    const { host, bob } = twoPlayers({ puzzleCount: 5 });
     host.emit({ t: 'start' });
     vi.advanceTimersByTime(3000);
-    hub.disconnected(bob);
-    host.emit({ t: 'pick', char: 'B', tickNo: host.room.state.tickNo, actionId: 'h' });
-    const st = host.room.state;
-    expect(st.phase).toBe('reveal');
-    expect(st.players.find((p) => p.name === 'Bence')!.lives).toBe(2);
+    const t = host.room.state.tickNo;
+    host.emit({ t: 'pick', char: 'A', tickNo: t, actionId: 'h' });
+    bob.emit({ t: 'pick', char: 'B', tickNo: t, actionId: 'b' });
+    vi.advanceTimersByTime(10_000);
+    expect(host.room.state.phase).toBe('roundEnd');
+    host.emit({ t: 'ready_next' });
+    expect(host.room.state.phase).toBe('roundEnd');
+    expect(host.room.state.players.find((p) => p.name === 'Anna')!.readyNext).toBe(true);
+    bob.emit({ t: 'ready_next' });
+    expect(host.room.state.phase).toBe('prelude');
+    expect(host.room.state.roundIndex).toBe(1);
+  });
+
+  it('feladványok között gombnyomás nélkül a várakozási idő végén továbblép', () => {
+    const { host, bob } = twoPlayers({ puzzleCount: 5 });
+    host.emit({ t: 'start' });
+    vi.advanceTimersByTime(3000);
+    const t = host.room.state.tickNo;
+    host.emit({ t: 'pick', char: 'A', tickNo: t, actionId: 'h' });
+    bob.emit({ t: 'pick', char: 'B', tickNo: t, actionId: 'b' });
+    vi.advanceTimersByTime(10_000);
+    expect(host.room.state.phase).toBe('roundEnd');
+    vi.advanceTimersByTime(4999);
+    expect(host.room.state.phase).toBe('roundEnd');
+    vi.advanceTimersByTime(1);
+    expect(host.room.state.phase).toBe('prelude');
   });
 
   it('elavult ciklusra küldött tippet elutasít actionId-val', () => {
@@ -126,7 +149,6 @@ describe('időzített játékmenet', () => {
         const t = host.room.state.tickNo;
         host.emit({ t: 'pick', char: ch, tickNo: t, actionId: `h${t}` });
         bob.emit({ t: 'pick', char: ch === 'A' ? 'B' : 'A', tickNo: t, actionId: `b${t}` });
-        // Mindenki tippelt: a kör azonnal zárul, nem kell kivárni az időt.
         if (host.room.state.phase === 'tick') vi.advanceTimersByTime(10_000);
         if ((host.room.state.phase as string) === 'reveal') vi.advanceTimersByTime(1500);
       }

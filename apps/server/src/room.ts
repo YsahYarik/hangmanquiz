@@ -1,6 +1,7 @@
 import {
   advanceAfterRound,
-  allPicked,
+  allReadyNext,
+  markReadyNext,
   cancelPause,
   closeByHost,
   createMatch,
@@ -39,6 +40,7 @@ export interface Conn {
 export interface Timing {
   preludeMs: number;
   revealMs: number;
+  /** Feladványok között legfeljebb eddig vár a szerver a „Jöhet” gombokra. */
   roundEndMs: number;
   /** A tippidő ms-ban (tesztben rövidíthető). */
   tickMs: (config: MatchConfig) => number;
@@ -49,8 +51,9 @@ export interface Timing {
 
 export const DEFAULT_TIMING: Timing = {
   preludeMs: 3000,
-  revealMs: 1500,
-  roundEndMs: 5000,
+  revealMs: 6000,
+  // Az utolsó 10 mp-ben a kliens figyelmeztet (hang, villogó gomb, visszaszámlálás).
+  roundEndMs: 40_000,
   tickMs: (c) => c.tickSeconds * 1000,
   hostGraceMs: 15_000,
   abandonMs: 60_000,
@@ -230,6 +233,11 @@ export class Room {
     this.act(playerId, () => setStaysForNext(this.state, playerId, stays));
   }
 
+  /** Feladványok között: „Jöhet az új feladvány”. Ha mindenki jelezte, azonnal indul. */
+  readyNext(playerId: string): void {
+    this.act(playerId, () => markReadyNext(this.state, playerId));
+  }
+
   startNext(playerId: string): void {
     this.act(playerId, () => {
       const next = createNextMatch(this.state, playerId);
@@ -271,17 +279,11 @@ export class Room {
 
   private afterChange(hostBefore: string, versionBefore: number, stateBefore: MatchState): void {
     if (this.state.hostId !== hostBefore) this.announceHost();
-    // Korai körzárás: ha mindenki tippelt, nincs értelme kivárni az időt.
-    if (allPicked(this.state)) {
-      const hostMid = this.state.hostId;
+    // Feladványok között: ha minden jelen lévő játékos jelezte, jöhet a következő.
+    // (A tippciklus szándékosan nem zár korán: a határidőig módosítható a betű.)
+    if (allReadyNext(this.state)) {
       this.clearPhaseTimer();
-      try {
-        this.resolve();
-      } catch (e) {
-        this.log('resolve_error', { error: String(e) });
-        endMatch(this.state, 'server_error');
-      }
-      if (this.state.hostId !== hostMid) this.announceHost();
+      advanceAfterRound(this.state);
     }
     this.drive();
     this.updateLifecycleTimers();

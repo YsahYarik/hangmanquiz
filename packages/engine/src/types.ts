@@ -2,7 +2,7 @@
 
 import { BABELGRAM_LANGS, type LangCode } from './languages';
 
-export const RULES_VERSION = 'friends-1.1';
+export const RULES_VERSION = 'friends-1.2';
 
 export interface Helper {
   /** Megjelenített címke, pl. „Rendező”. */
@@ -127,6 +127,8 @@ export interface PlayerState {
   afkStreak: number;
   /** A meccs végén jelezte, hogy marad a következő bajnokságra. */
   staysForNext: boolean;
+  /** Feladványok között jelezte, hogy jöhet a következő feladvány. */
+  readyNext: boolean;
 }
 
 export type RoundEndReason = 'solved' | 'all_out' | 'tick_limit';
