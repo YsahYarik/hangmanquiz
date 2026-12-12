@@ -60,6 +60,7 @@ export interface PublicState {
   /** Csak a nézőnek szóló rész (játékosnál). */
   you: {
     playerId: string;
+    presence: PresenceStatus;
     pick: string | null;
     canPick: boolean;
     /** Figyelmeztetés: egy teljes feladványt kihagyott, a következőben tippelnie kell. */
@@ -135,6 +136,7 @@ export function publicView(
     you: viewer
       ? {
           playerId: viewer.id,
+          presence: viewer.presence,
           pick: viewer.pick,
           canPick: state.phase === 'tick' && canPick(viewer),
           afkWarning: viewer.afkStreak >= 1 && isSeated(viewer),

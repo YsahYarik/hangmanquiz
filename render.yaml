@@ -1,0 +1,19 @@
+# Render Blueprint – Akasztófa Bajnokság valós idejű szerver.
+# Starter csomag (kb. 7 USD/hó): nem alszik el, a WebSocket-kapcsolatok élve maradnak.
+services:
+  - type: web
+    name: hangmanquiz-server
+    runtime: node
+    plan: starter
+    region: frankfurt
+    branch: main
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @hq/server build
+    startCommand: node apps/server/dist/server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ALLOWED_ORIGINS
+        # Vesszővel elválasztva. Üresen minden origin engedélyezett (csak fejlesztéshez).
+        value: https://hangmanquiz.artifictiongames.com

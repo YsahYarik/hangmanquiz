@@ -147,19 +147,21 @@ export type JoinKind = 'new' | 'reconnected' | 'returned';
  * - Eltávolított játékos nem térhet vissza.
  */
 export function joinPlayer(state: MatchState, np: NewPlayer): JoinKind {
+  const existing = findPlayer(state, np.id);
+  if (existing?.presence === 'removed') throw new EngineError('removed');
+  // Lecsatlakozott játékos a meccs vége után is visszakapcsolódhat (eredmény, következő bajnokság).
+  if (existing && (existing.presence === 'connected' || existing.presence === 'disconnected')) {
+    if (state.phase === 'aborted') throw new EngineError('wrong_phase');
+    existing.presence = 'connected';
+    existing.name = np.name;
+    existing.avatar = np.avatar;
+    bump(state);
+    return 'reconnected';
+  }
   if (state.phase === 'matchEnd' || state.phase === 'aborted') {
     throw new EngineError('wrong_phase');
   }
-  const existing = findPlayer(state, np.id);
   if (existing) {
-    if (existing.presence === 'removed') throw new EngineError('removed');
-    if (existing.presence === 'connected' || existing.presence === 'disconnected') {
-      existing.presence = 'connected';
-      existing.name = np.name;
-      existing.avatar = np.avatar;
-      bump(state);
-      return 'reconnected';
-    }
     if (seatedPlayers(state).length >= state.config.maxPlayers) {
       throw new EngineError('room_full');
     }

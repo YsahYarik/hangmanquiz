@@ -179,3 +179,17 @@ export function parseClientMessage(raw: string): ClientMessage | null {
       return null;
   }
 }
+
+// ---------- Avatárok (helyőrző emoji-állatok) ----------
+
+export const AVATARS = {
+  fox: '🦊', cat: '🐱', dog: '🐶', owl: '🦉', frog: '🐸', bear: '🐻', panda: '🐼', koala: '🐨',
+  tiger: '🐯', lion: '🦁', rabbit: '🐰', monkey: '🐵', penguin: '🐧', unicorn: '🦄', octopus: '🐙', turtle: '🐢',
+} as const;
+
+export type AvatarId = keyof typeof AVATARS;
+export const AVATAR_IDS = Object.keys(AVATARS) as AvatarId[];
+
+export function avatarEmoji(id: string): string {
+  return (AVATARS as Record<string, string>)[id] ?? '🦊';
+}
