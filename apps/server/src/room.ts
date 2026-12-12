@@ -1,5 +1,6 @@
 import {
   advanceAfterRound,
+  allPicked,
   cancelPause,
   closeByHost,
   createMatch,
@@ -280,6 +281,18 @@ export class Room {
 
   private afterChange(hostBefore: string, versionBefore: number, stateBefore: MatchState): void {
     if (this.state.hostId !== hostBefore) this.announceHost();
+    // Korai körzárás: ha mindenki tippelt, nincs értelme kivárni az időt.
+    if (allPicked(this.state)) {
+      const hostMid = this.state.hostId;
+      this.clearPhaseTimer();
+      try {
+        this.resolve();
+      } catch (e) {
+        this.log('resolve_error', { error: String(e) });
+        endMatch(this.state, 'server_error');
+      }
+      if (this.state.hostId !== hostMid) this.announceHost();
+    }
     this.drive();
     this.updateLifecycleTimers();
     if (this.state !== stateBefore || this.state.stateVersion !== versionBefore) this.broadcast();

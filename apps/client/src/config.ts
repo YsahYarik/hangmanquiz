@@ -5,9 +5,8 @@ const extra = (Constants.expoConfig?.extra ?? {}) as { serverUrl?: string; publi
 
 /** A WebSocket-szerver címe. Sorrend: EXPO_PUBLIC_SERVER_URL, app.json extra, fejlesztői alapérték. */
 export function serverUrl(): string {
-  const env = process.env.EXPO_PUBLIC_SERVER_URL;
-  if (env) return env;
-  if (extra.serverUrl) return extra.serverUrl;
+  const env = process.env.EXPO_PUBLIC_SERVER_URL || extra.serverUrl;
+  if (env) return toWsUrl(env);
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
     return `ws://${window.location.hostname}:8787/ws`;
   }
@@ -24,3 +23,10 @@ export function publicWebUrl(): string {
 
 export const joinLink = (code: string) => `${publicWebUrl()}/j/${code}`;
 export const displayLink = (code: string) => `${publicWebUrl()}/d/${code}`;
+
+/** Elfogad teljes címet (wss://…/ws) vagy csak gépnevet (pl. a Render által adott host). */
+export function toWsUrl(value: string): string {
+  const v = value.trim();
+  if (/^wss?:\/\//.test(v)) return v;
+  return `wss://${v.replace(/^https?:\/\//, '').replace(/\/+$/, '')}/ws`;
+}

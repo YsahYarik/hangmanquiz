@@ -10,7 +10,7 @@ import { buildSeed } from '../src/seed';
 import { summarize, validateScoreTable } from '../src/validate';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
-const CONTENT_VERSION = 'hu-test-2026.12.1';
+const CONTENT_VERSION = 'hu-test-2026.12.2';
 
 const puzzles = puzzlesFromCsv(readFileSync(join(root, 'source', 'puzzles_hu_test.csv'), 'utf8'));
 const scoreTable = scoreTableFromCsv(readFileSync(join(root, 'source', 'chars_hu.csv'), 'utf8'), 'hu-1');
@@ -21,7 +21,9 @@ if (tableIssues.length) {
   process.exit(1);
 }
 
-const { seed, issues, excluded } = buildSeed(puzzles, scoreTable, CONTENT_VERSION);
+const approvals = JSON.parse(readFileSync(join(root, 'source', 'reviewed.json'), 'utf8')) as Record<string, string[]>;
+delete (approvals as Record<string, unknown>)._leiras;
+const { seed, issues, excluded } = buildSeed(puzzles, scoreTable, CONTENT_VERSION, undefined, approvals);
 writeFileSync(join(root, 'seed', 'content_hu.json'), JSON.stringify(seed, null, 1) + '\n');
 
 const s = summarize(issues);

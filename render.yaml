@@ -1,13 +1,15 @@
-# Render Blueprint – Akasztófa Bajnokság valós idejű szerver.
-# Starter csomag (kb. 7 USD/hó): nem alszik el, a WebSocket-kapcsolatok élve maradnak.
+# Render Blueprint – Akasztófa Bajnokság.
+# Létrehozás: Render Dashboard → New → Blueprint → a GitHub-repó kiválasztása.
 services:
+  # Valós idejű WebSocket-szerver. Starter csomag (kb. 7 USD/hó): nem alszik el,
+  # így a futó meccsek kapcsolatai nem szakadnak meg.
   - type: web
     name: hangmanquiz-server
     runtime: node
     plan: starter
     region: frankfurt
     branch: main
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @hq/server build
+    buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @hq/server build
     startCommand: node apps/server/dist/server.js
     healthCheckPath: /healthz
     autoDeploy: true
@@ -15,27 +17,33 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: ALLOWED_ORIGINS
-        # Vesszővel elválasztva. Üresen minden origin engedélyezett (csak fejlesztéshez).
-        value: https://hangmanquiz.artifictiongames.com
+        # A webes kliens címei, vesszővel elválasztva. A mobilalkalmazás nem küld Origin fejlécet.
+        value: https://hangmanquiz.artifictiongames.com,https://hangmanquiz-web.onrender.com
 
-  # Webes kliens (statikus oldal, ingyenes). Egyedi domain: hangmanquiz.artifictiongames.com
+  # Webes kliens: statikus oldal (ingyenes). Egyedi domain: hangmanquiz.artifictiongames.com
   - type: web
     name: hangmanquiz-web
     runtime: static
     branch: main
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @hq/client build:web
+    buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @hq/client build:web
     staticPublishPath: apps/client/dist
     envVars:
       - key: NODE_VERSION
         value: "22"
       - key: EXPO_OFFLINE
         value: "1"
+      # A szerver nyilvános gépneve (a kliens wss://…/ws címet képez belőle).
+      # Ha a Render más címet ad a szervernek, itt és az apps/client/eas.json-ban is írd át.
       - key: EXPO_PUBLIC_SERVER_URL
-        value: wss://hangmanquiz-server.onrender.com/ws
+        value: hangmanquiz-server.onrender.com
       - key: EXPO_PUBLIC_WEB_URL
         value: https://hangmanquiz.artifictiongames.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
     routes:
-      # Egyoldalas alkalmazás: /j/KÓD, /d/KÓD, /room/KÓD az index.html-re mutat.
+      # Egyoldalas alkalmazás: /j/KÓD, /d/KÓD, /room/KÓD is az index.html-t kapja.
       - type: rewrite
         source: /*
         destination: /index.html

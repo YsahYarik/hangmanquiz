@@ -10,7 +10,10 @@ export interface ContentSeed {
 }
 
 /** Ezek a figyelmeztetések kizárják a feladványt a seedből, amíg ember jóvá nem hagyja. */
-const EXCLUDING_WARNINGS: ReadonlySet<Issue['code']> = new Set(['duplicate_text', 'sensitive']);
+const EXCLUDING_WARNINGS: ReadonlySet<Issue['code']> = new Set(['duplicate_text', 'sensitive', 'alternatives']);
+
+/** Kézi jóváhagyások: feladványazonosító → jóváhagyott figyelmeztetéskódok. */
+export type Approvals = Record<string, readonly string[]>;
 
 export interface BuildResult {
   seed: ContentSeed;
@@ -23,12 +26,14 @@ export function buildSeed(
   scoreTable: ScoreTable,
   contentVersion: string,
   options: ValidationOptions = DEFAULT_VALIDATION,
+  approvals: Approvals = {},
 ): BuildResult {
   const issues = validatePuzzles(puzzles, options);
   const reasons = new Map<string, string[]>();
   for (const i of issues) {
     if (!i.puzzleId) continue;
-    if (i.severity === 'error' || EXCLUDING_WARNINGS.has(i.code)) {
+    const approved = i.severity === 'warning' && (approvals[i.puzzleId] ?? []).includes(i.code);
+    if (i.severity === 'error' || (EXCLUDING_WARNINGS.has(i.code) && !approved)) {
       reasons.set(i.puzzleId, [...(reasons.get(i.puzzleId) ?? []), i.code]);
     }
   }

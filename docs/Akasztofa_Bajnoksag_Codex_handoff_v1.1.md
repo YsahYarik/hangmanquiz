@@ -63,6 +63,7 @@ A webes kliens szerepe: meghívó linkről telepítés nélkül, azonnal be lehe
 - Egy feladvány korábbi ciklusában már felhasznált karakter újra nem tippelhető. Azonos ciklusban többen is választhatják ugyanazt a betűt.
 - A saját választás szerveres visszaigazolását a felület jelezze.
 - Passz gomb nincs: a tipp nélkül lejárt ciklus kihagyott tippnek számít.
+- [DÖNTÉS, v1.1 után] Korai körzárás: ha minden kapcsolódott, tippelni jogosult játékos leadta a tippjét, a ciklus azonnal kiértékelődik, nem várja ki a határidőt. A lecsatlakozott játékosra nem vár; nála a ciklus kihagyott tippnek számít. Ilyenkor az utolsó tipp után már nincs módosítási lehetőség.
 
 ### Pontozás és életek
 

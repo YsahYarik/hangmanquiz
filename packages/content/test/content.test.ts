@@ -40,7 +40,8 @@ describe('beépített seed', () => {
   });
   it('nincs benne hibás, duplikált vagy kényes feladvány', () => {
     const bad = validatePuzzles(BUNDLED_SEED.puzzles).filter(
-      (i) => i.severity === 'error' || i.code === 'duplicate_text' || i.code === 'sensitive',
+      (i) => i.severity === 'error' || i.code === 'duplicate_text' || i.code === 'sensitive' ||
+        (i.code === 'alternatives' && i.puzzleId !== 'puzzle_271'),
     );
     expect(bad).toEqual([]);
     expect(BUNDLED_SEED.puzzles.length).toBeGreaterThan(500);

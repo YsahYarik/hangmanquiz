@@ -85,6 +85,29 @@ describe('időzített játékmenet', () => {
     expect(host.room.state.phase).toBe('tick');
   });
 
+  it('ha minden kapcsolódott játékos tippelt, a kör azonnal zárul', () => {
+    const { host, bob } = twoPlayers();
+    host.emit({ t: 'start' });
+    vi.advanceTimersByTime(3000);
+    const t = host.room.state.tickNo;
+    host.emit({ t: 'pick', char: 'B', tickNo: t, actionId: 'h' });
+    expect(host.room.state.phase).toBe('tick');
+    bob.emit({ t: 'pick', char: 'Q', tickNo: t, actionId: 'b' });
+    expect(host.room.state.phase).toBe('reveal');
+    expect(host.room.state.usedChars).toEqual(['B', 'Q']);
+  });
+
+  it('a lecsatlakozott játékosra nem vár a korai zárás', () => {
+    const { host, bob } = twoPlayers();
+    host.emit({ t: 'start' });
+    vi.advanceTimersByTime(3000);
+    hub.disconnected(bob);
+    host.emit({ t: 'pick', char: 'B', tickNo: host.room.state.tickNo, actionId: 'h' });
+    const st = host.room.state;
+    expect(st.phase).toBe('reveal');
+    expect(st.players.find((p) => p.name === 'Bence')!.lives).toBe(2);
+  });
+
   it('elavult ciklusra küldött tippet elutasít actionId-val', () => {
     const { host, bob } = twoPlayers();
     host.emit({ t: 'start' });
@@ -103,7 +126,8 @@ describe('időzített játékmenet', () => {
         const t = host.room.state.tickNo;
         host.emit({ t: 'pick', char: ch, tickNo: t, actionId: `h${t}` });
         bob.emit({ t: 'pick', char: ch === 'A' ? 'B' : 'A', tickNo: t, actionId: `b${t}` });
-        vi.advanceTimersByTime(10_000);
+        // Mindenki tippelt: a kör azonnal zárul, nem kell kivárni az időt.
+        if (host.room.state.phase === 'tick') vi.advanceTimersByTime(10_000);
         if ((host.room.state.phase as string) === 'reveal') vi.advanceTimersByTime(1500);
       }
     };

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   advanceAfterRound,
+  allPicked,
   closeByHost,
   createMatch,
   createNextMatch,
@@ -425,5 +426,17 @@ describe('sorsolás', () => {
     expect(new Set(a.map((p) => p.id)).size).toBe(6);
     expect(a.filter((p) => p.category === 'PROVERB')).toHaveLength(3);
     expect(selectPuzzles(pool, 50, ['PROVERB'], seededRng(1))).toHaveLength(3);
+  });
+});
+
+describe('korai körzárás', () => {
+  it('akkor igaz, ha minden kapcsolódott, élő aktív játékos tippelt', () => {
+    const s = setup(undefined, ['b', 'c']);
+    expect(allPicked(s)).toBe(false);
+    submitPick(s, 'a', 'A', s.tickNo);
+    submitPick(s, 'b', 'L', s.tickNo);
+    expect(allPicked(s)).toBe(false);
+    disconnectPlayer(s, 'c');
+    expect(allPicked(s)).toBe(true);
   });
 });

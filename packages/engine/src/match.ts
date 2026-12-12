@@ -299,6 +299,17 @@ export function canPick(p: PlayerState): boolean {
 }
 
 /**
+ * Minden kapcsolódott, tippelni jogosult játékos leadta-e már a tippjét.
+ * Ha igen, a ciklus a határidő előtt lezárható. A lecsatlakozott játékosra nem várunk:
+ * nála a kör kihagyott tippnek számít.
+ */
+export function allPicked(state: MatchState): boolean {
+  if (state.phase !== 'tick') return false;
+  const pickers = state.players.filter((p) => canPick(p) && p.presence === 'connected');
+  return pickers.length > 0 && pickers.every((p) => p.pick !== null);
+}
+
+/**
  * Betűválasztás. A határidőig módosítható: az utolsó elfogadott választás érvényes.
  * Visszaadja az elfogadott, normalizált karaktert.
  */

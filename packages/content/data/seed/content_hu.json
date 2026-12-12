@@ -1,5 +1,5 @@
 {
- "contentVersion": "hu-test-2026.12.1",
+ "contentVersion": "hu-test-2026.12.2",
  "test": true,
  "scoreTable": {
   "version": "hu-1",
@@ -103,11 +103,6 @@
    "id": "puzzle_10",
    "category": "PROVERB",
    "text": "Nehezen alkuszik meg két eb egy csonton."
-  },
-  {
-   "id": "puzzle_11",
-   "category": "PROVERB",
-   "text": "Az ebek harmincadjára kerül/jutott."
   },
   {
    "id": "puzzle_12",
@@ -1555,11 +1550,6 @@
    "text": "Ki elbízza magát, könnyen megszégyenül."
   },
   {
-   "id": "puzzle_305",
-   "category": "PROVERB",
-   "text": "Se el ne hidd/bízd magad, se kétségbe ne essél."
-  },
-  {
    "id": "puzzle_306",
    "category": "PROVERB",
    "text": "Úgy szép az élet, ha zajlik."
@@ -1705,11 +1695,6 @@
    "text": "Jó fának is van rossz gyümölcse."
   },
   {
-   "id": "puzzle_335",
-   "category": "PROVERB",
-   "text": "A fát nem vágják ki egy csapásra/vágásra."
-  },
-  {
    "id": "puzzle_336",
    "category": "PROVERB",
    "text": "Addig hajtsd a fát, míg vessző."
@@ -1748,11 +1733,6 @@
    "id": "puzzle_343",
    "category": "PROVERB",
    "text": "A farkas a szőrét elhányja, de a szokását nem."
-  },
-  {
-   "id": "puzzle_344",
-   "category": "PROVERB",
-   "text": "Farkast emlegetnek, a kert alatt kullog/jár."
   },
   {
    "id": "puzzle_345",
@@ -1798,11 +1778,6 @@
    "id": "puzzle_353",
    "category": "PROVERB",
    "text": "Lehajtott fejet nem éri a kard."
-  },
-  {
-   "id": "puzzle_354",
-   "category": "PROVERB",
-   "text": "Nem jó fejjel menni/rohanni a falnak."
   },
   {
    "id": "puzzle_355",
@@ -1853,11 +1828,6 @@
    "id": "puzzle_364",
    "category": "PROVERB",
    "text": "Fogjuk meg és vigyétek."
-  },
-  {
-   "id": "puzzle_365",
-   "category": "PROVERB",
-   "text": "Ott szakad a fonal/madzag/kötél, ahol a legvékonyabb."
   },
   {
    "id": "puzzle_366",
@@ -2245,11 +2215,6 @@
    "text": "Mindennek megvan a maga ideje."
   },
   {
-   "id": "puzzle_444",
-   "category": "PROVERB",
-   "text": "Mondj/szólj igazat, betörik a fejed."
-  },
-  {
    "id": "puzzle_445",
    "category": "PROVERB",
    "text": "Borban az igazság."
@@ -2318,11 +2283,6 @@
    "id": "puzzle_458",
    "category": "PROVERB",
    "text": "Akinek Isten valamit ad, ember el nem veheti."
-  },
-  {
-   "id": "puzzle_459",
-   "category": "PROVERB",
-   "text": "Az Isten/Krisztus urunk is kitért a részeg ember elől."
   },
   {
    "id": "puzzle_460",
@@ -2533,11 +2493,6 @@
    "id": "puzzle_501",
    "category": "PROVERB",
    "text": "Kinek egyszer megégette száját a kása, az aludttejet is megfújja."
-  },
-  {
-   "id": "puzzle_502",
-   "category": "PROVERB",
-   "text": "Nem eszik a kását/levest olyan forrón, ahogy főzik."
   },
   {
    "id": "puzzle_503",
@@ -2803,11 +2758,6 @@
    "id": "puzzle_556",
    "category": "PROVERB",
    "text": "Köpönyeget fordít."
-  },
-  {
-   "id": "puzzle_557",
-   "category": "PROVERB",
-   "text": "Körmére ég a munka/dolog."
   },
   {
    "id": "puzzle_558",
