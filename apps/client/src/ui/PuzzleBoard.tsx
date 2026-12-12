@@ -13,9 +13,21 @@ function words(mask: MaskCell[]): MaskCell[][] {
   return out.filter((w) => w.length > 0);
 }
 
+/** A lapkaméret a rendelkezésre álló szélességből és a leghosszabb szóból. */
+export function tileSize(mask: MaskCell[], width: number, maxTile = 52): number {
+  const ws = words(mask);
+  const longest = Math.max(1, ...ws.map((w) => w.length));
+  const total = Math.max(mask.length, 1);
+  // Lapka + betűköz együtt kb. 1,1 lapkaszélesség.
+  const byWidth = width / (longest * 1.1);
+  // Becsült sorszám alapján: hosszabb szövegnél kisebb lapka.
+  const byArea = Math.sqrt((width * width * 0.45) / total);
+  return Math.max(12, Math.min(maxTile, byWidth, byArea));
+}
+
 /**
- * Feladványtábla sárga lapkákkal. A lapkaméretet a rendelkezésre álló szélességből
- * és a leghosszabb szóból számoljuk.
+ * Feladványtábla sárga lapkákkal. A szavak közti köz a lapkamérettel arányos,
+ * hogy a szóhatár jól látsszon.
  */
 export function PuzzleBoard(props: {
   mask: MaskCell[];
@@ -26,18 +38,14 @@ export function PuzzleBoard(props: {
   variant?: 'main' | 'helper' | 'preview';
 }) {
   const ws = words(props.mask);
-  const longest = Math.max(1, ...ws.map((w) => w.length));
-  const total = props.mask.length;
   const variant = props.variant ?? 'main';
-  const gap = variant === 'preview' ? 2 : 4;
-  // Becsült sorszám alapján: hosszabb szövegnél kisebb lapka.
-  const byWidth = (props.width - gap * 2) / longest - gap;
-  const byArea = Math.sqrt((props.width * props.width * 0.45) / Math.max(total, 1));
-  const tile = Math.max(12, Math.min(props.maxTile ?? 52, byWidth, byArea));
+  const tile = tileSize(props.mask, props.width, props.maxTile ?? 52);
+  const gap = Math.max(2, Math.round(tile * 0.1));
+  const wordGap = Math.max(8, Math.round(tile * 0.6));
   const hl = new Set(props.highlight ?? []);
 
   return (
-    <View style={[styles.wrap, { gap: gap * 2, rowGap: gap * 2 }]}>
+    <View style={[styles.wrap, { columnGap: wordGap, rowGap: Math.max(4, gap * 2) }]}>
       {ws.map((w, wi) => (
         <View key={wi} style={[styles.word, { gap }]}>
           {w.map((c, ci) => {

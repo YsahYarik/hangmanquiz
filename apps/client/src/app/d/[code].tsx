@@ -8,7 +8,7 @@ import { connection } from '../../net/connection';
 import { useGame, useRemaining } from '../../net/useGame';
 import { TimerBar } from '../../ui/Common';
 import { PlayerStrip } from '../../ui/Players';
-import { PuzzleBoard } from '../../ui/PuzzleBoard';
+import { PuzzleBoard, tileSize } from '../../ui/PuzzleBoard';
 import { categoryLabel, colors } from '../../ui/theme';
 
 const W = 1920;
@@ -113,7 +113,7 @@ export default function DisplayScreen() {
                   {shownHelper.proportional ? `${LANGUAGES[shownHelper.lang].flag} ` : ''}
                   {shownHelper.label}
                 </Text>
-                <PuzzleBoard mask={shownHelper.mask} width={1000} maxTile={48} variant="helper" />
+                <PuzzleBoard mask={shownHelper.mask} width={1000} maxTile={s.puzzle ? Math.round(tileSize(s.puzzle.mask, 1180, 96) * 0.5) : 48} variant="helper" />
               </View>
             )}
           </View>

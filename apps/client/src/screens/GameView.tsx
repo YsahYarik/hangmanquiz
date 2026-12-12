@@ -9,7 +9,7 @@ import { Button } from '../ui/Button';
 import { TimerBar } from '../ui/Common';
 import { Keyboard } from '../ui/Keyboard';
 import { PlayerStrip } from '../ui/Players';
-import { PuzzleBoard } from '../ui/PuzzleBoard';
+import { PuzzleBoard, tileSize } from '../ui/PuzzleBoard';
 import { categoryLabel, colors, font } from '../ui/theme';
 
 /** A felhasznált betűk közül azok, amelyek szerepelnek a feladványban (a maszkból látszik). */
@@ -56,6 +56,9 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
 
   const tickTotal = s.config.tickSeconds * 1000;
 
+  // A helper a főfeladvány lapkáinak kb. fele: másodlagos információ.
+  const helperMax = s.puzzle ? Math.max(12, Math.round(tileSize(s.puzzle.mask, contentWidth) * 0.55)) : 20;
+
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={[styles.page, { width: contentWidth + 24 }]}>
@@ -93,7 +96,7 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
               {s.puzzle.helper.proportional ? `${LANGUAGES[s.puzzle.helper.lang].flag} ` : ''}
               {s.puzzle.helper.label}
             </Text>
-            <PuzzleBoard mask={s.puzzle.helper.mask} width={contentWidth} maxTile={26} variant="helper" />
+            <PuzzleBoard mask={s.puzzle.helper.mask} width={contentWidth} maxTile={helperMax} variant="helper" />
           </View>
         )}
 
