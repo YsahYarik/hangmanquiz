@@ -14,14 +14,15 @@ function words(mask: MaskCell[]): MaskCell[][] {
 }
 
 /** A lapkaméret a rendelkezésre álló szélességből és a leghosszabb szóból. */
-export function tileSize(mask: MaskCell[], width: number, maxTile = 52): number {
+export function tileSize(mask: MaskCell[], width: number, maxTile = 52, height?: number): number {
   const ws = words(mask);
   const longest = Math.max(1, ...ws.map((w) => w.length));
   const total = Math.max(mask.length, 1);
   // Lapka + betűköz együtt kb. 1,1 lapkaszélesség.
   const byWidth = width / (longest * 1.1);
   // Becsült sorszám alapján: hosszabb szövegnél kisebb lapka.
-  const byArea = Math.sqrt((width * width * 0.45) / total);
+  const area = height ? width * height * 0.5 : width * width * 0.45;
+  const byArea = Math.sqrt(area / total);
   return Math.max(12, Math.min(maxTile, byWidth, byArea));
 }
 
@@ -33,13 +34,15 @@ export function PuzzleBoard(props: {
   mask: MaskCell[];
   width: number;
   maxTile?: number;
+  /** Rendelkezésre álló magasság (fekvő nézet). */
+  height?: number;
   /** Frissen felfedett betűk kiemelése. */
   highlight?: readonly string[];
   variant?: 'main' | 'helper' | 'preview';
 }) {
   const ws = words(props.mask);
   const variant = props.variant ?? 'main';
-  const tile = tileSize(props.mask, props.width, props.maxTile ?? 52);
+  const tile = tileSize(props.mask, props.width, props.maxTile ?? 52, props.height);
   const gap = Math.max(2, Math.round(tile * 0.1));
   const wordGap = Math.max(8, Math.round(tile * 0.6));
   const hl = new Set(props.highlight ?? []);

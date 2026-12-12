@@ -56,7 +56,15 @@ export function PlayerStrip(props: {
                 <Hearts lives={p.lives} max={props.maxLives} />
               )}
             </View>
-            {p.hasPicked && <Text style={styles.check}>✓</Text>}
+            {o && o.pick ? (
+              <View style={[styles.pickBadge, { backgroundColor: o.hit ? colors.tealLight : colors.redLight }]}>
+                <Text style={[styles.pickChar, props.large && { fontSize: 24 }]}>{o.pick}</Text>
+              </View>
+            ) : !props.showOutcome && p.hasPicked ? (
+              <View style={styles.checkBadge} accessibilityLabel="tippelt">
+                <Text style={styles.check}>✓</Text>
+              </View>
+            ) : null}
           </View>
         );
       })}
@@ -113,7 +121,10 @@ const styles = StyleSheet.create({
   name: { fontWeight: '700', color: colors.dark, fontSize: 13 },
   score: { fontWeight: '800', color: colors.dark, fontSize: 14 },
   small: { fontSize: 11, color: colors.muted },
-  check: { color: colors.teal, fontWeight: '900', fontSize: 18, marginLeft: 'auto' },
+  checkBadge: { marginLeft: 'auto', width: 22, height: 22, borderRadius: 11, backgroundColor: colors.teal, alignItems: 'center', justifyContent: 'center' },
+  check: { color: colors.white, fontWeight: '900', fontSize: 13 },
+  pickBadge: { marginLeft: 'auto', minWidth: 26, paddingHorizontal: 4, height: 28, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
+  pickChar: { fontWeight: '900', fontSize: 16, color: colors.dark },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

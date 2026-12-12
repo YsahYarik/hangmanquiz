@@ -392,7 +392,9 @@ describe('nyilvános nézet', () => {
     const future: Puzzle = { id: 'f', category: 'MOVIE', text: 'TITKOS JÖVŐ', helper: { label: 'Rendező', value: 'REJTETT NÉV' } };
     const s = setup([ALMA, future]);
     submitPick(s, 'b', 'Z', 1);
-    const json = JSON.stringify(publicView(s, 'a'));
+    // A betűpont-tábla nyilvános: a szivárgásvizsgálatból kivesszük, hogy a "Z" kulcsa ne zavarjon.
+    const json = JSON.stringify(publicView(s, 'a'), (k, v) => (k === 'scores' ? undefined : v));
+    expect(publicView(s, 'a').puzzle?.scores.Z).toBe(5);
     expect(json).not.toContain('ALMA');
     expect(json).not.toContain('OTTHON');
     expect(json).not.toContain('TITKOS');

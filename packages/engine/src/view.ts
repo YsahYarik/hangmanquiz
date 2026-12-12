@@ -34,6 +34,8 @@ export interface PublicPuzzleView {
   helper: PublicHelperView | null;
   /** Kijelzőnek: a jelen lévő játékosok nyelvein (váltakozva mutatható). */
   helpers: PublicHelperView[];
+  /** A feladvány nyelvének betűpontjai (nyilvános adat, a billentyűzethez). */
+  scores: Record<string, number>;
 }
 
 export interface PublicPlayer {
@@ -124,21 +126,22 @@ function viewPuzzle(
   revealed: ReadonlySet<string>,
   viewerLangs: readonly LangCode[],
   roundOver: boolean,
+  scores: Record<string, number>,
 ): PublicPuzzleView {
   const lang = puzzleLang(p);
   const mask = maskText(p.text, revealed, lang);
   if (p.helper) {
     const h: PublicHelperView = { lang, label: p.helper.label, mask: maskText(p.helper.value, revealed, lang), proportional: false };
-    return { category: p.category, lang, mask, helper: h, helpers: [h] };
+    return { category: p.category, lang, mask, helper: h, helpers: [h], scores };
   }
   if (p.localHelpers) {
     const fraction = roundOver ? 1 : fractionRevealed(mask);
     const helpers = viewerLangs.map((l) => localHelper(p, l, fraction)).filter((h): h is PublicHelperView => h !== null);
     // Ha a néző nyelvén nincs segítség: angol, majd a feladvány nyelve.
     const fallback = helpers[0] ?? localHelper(p, 'en', fraction) ?? localHelper(p, lang, fraction);
-    return { category: p.category, lang, mask, helper: fallback, helpers: helpers.length ? helpers : fallback ? [fallback] : [] };
+    return { category: p.category, lang, mask, helper: fallback, helpers: helpers.length ? helpers : fallback ? [fallback] : [], scores };
   }
-  return { category: p.category, lang, mask, helper: null, helpers: [] };
+  return { category: p.category, lang, mask, helper: null, helpers: [], scores };
 }
 
 function hiddenPreview(p: Puzzle): PublicPuzzleView {
@@ -147,7 +150,7 @@ function hiddenPreview(p: Puzzle): PublicPuzzleView {
   const helper: PublicHelperView | null = p.helper
     ? { lang, label: p.helper.label, mask: maskText(p.helper.value, none, lang), proportional: false }
     : null;
-  return { category: p.category, lang, mask: maskText(p.text, none, lang), helper, helpers: helper ? [helper] : [] };
+  return { category: p.category, lang, mask: maskText(p.text, none, lang), helper, helpers: helper ? [helper] : [], scores: {} };
 }
 
 export function publicView(
@@ -185,7 +188,7 @@ export function publicView(
     puzzleCount: state.phase === 'lobby' ? state.config.puzzleCount : state.puzzles.length,
     tickNo: state.tickNo,
     usedChars: state.usedChars.slice(),
-    puzzle: inGame && puzzle ? viewPuzzle(puzzle, revealed, viewerLangs, roundOver) : null,
+    puzzle: inGame && puzzle ? viewPuzzle(puzzle, revealed, viewerLangs, roundOver, state.scoreTables[puzzleLang(puzzle)]?.scores ?? {}) : null,
     previews,
     players: state.players
       .filter((p) => isSeated(p) || p.score > 0)
