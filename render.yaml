@@ -1,12 +1,13 @@
 # Render Blueprint – Akasztófa Bajnokság.
 # Létrehozás: Render Dashboard → New → Blueprint → a GitHub-repó kiválasztása.
 services:
-  # Valós idejű WebSocket-szerver. Starter csomag (kb. 7 USD/hó): nem alszik el,
-  # így a futó meccsek kapcsolatai nem szakadnak meg.
+  # Valós idejű WebSocket-szerver. Teszteléshez ingyenes csomag: 15 perc forgalom nélkül
+  # elalszik, az első megnyitáskor kb. 1 perc az ébredés. Játék közben a kliens 20 mp-enként
+  # pingel, így nem alszik el. Éles indulás előtt: plan: starter (kb. 7 USD/hó).
   - type: web
     name: hangmanquiz-server
     runtime: node
-    plan: starter
+    plan: free
     region: frankfurt
     branch: main
     buildCommand: npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 --filter @hq/server build

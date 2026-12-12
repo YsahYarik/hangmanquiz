@@ -61,5 +61,5 @@ A kényes kifejezést tartalmazó és a duplikált feladványok kézi jóváhagy
 
 ## Élesítés
 
-- **Szerver és web:** a `render.yaml` Blueprint két szolgáltatást hoz létre: a WebSocket-szervert (Starter csomag) és a statikus webes klienst. Az egyedi domain (`hangmanquiz.artifictiongames.com`) DNS-beállítása a Render felületén adható meg.
+- **Szerver és web:** a `render.yaml` Blueprint két szolgáltatást hoz létre: a WebSocket-szervert (teszteléshez ingyenes, élesben Starter csomag) és a statikus webes klienst. Az egyedi domain (`hangmanquiz.artifictiongames.com`) DNS-beállítása a Render felületén adható meg.
 - **Mobil:** EAS Build és Submit (`apps/client/eas.json`). Csomagazonosító: `com.artifictiongames.hangmanquiz`.
