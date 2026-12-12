@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { BABELGRAM_LANGS, CONFIG_LIMITS, LANGUAGES, type LangCode, type MatchConfig } from '@hq/engine';
@@ -45,6 +45,57 @@ function Options<T extends number>(props: {
 function sameValue(a: unknown, b: unknown): boolean {
   if (Array.isArray(a) && Array.isArray(b)) return JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
   return JSON.stringify(a) === JSON.stringify(b);
+}
+
+/** Becsült játékidő percben: feladványonként felvezetés, kb. 8 kör, kiértékelés, eredmény. */
+function estimateMinutes(cfg: MatchConfig): number {
+  const perPuzzle = 3 + 8 * (cfg.tickSeconds + 1.5) + 5;
+  return Math.max(1, Math.round((cfg.puzzleCount * perPuzzle) / 60));
+}
+
+/**
+ * Játékosnézet: a szervező beállításai tömören, csak olvasható formában.
+ * A frissen módosított sor pár másodpercig kiemelve látszik.
+ */
+function SettingsSummary({ cfg }: { cfg: MatchConfig }) {
+  const babel = cfg.mode === 'babelgram';
+  const allCats = Object.keys(CATEGORY_LABELS);
+  const rows: [string, string, string][] = [
+    ['mode', 'Játékmód', babel ? 'Babelgram' : 'Classic'],
+    babel
+      ? ['languages', 'Nyelvek', cfg.languages.map((l) => `${LANGUAGES[l].flag} ${LANGUAGES[l].name}`).join(', ')]
+      : ['classicLang', 'Nyelv', `${LANGUAGES[cfg.classicLang].flag} ${LANGUAGES[cfg.classicLang].name}`],
+    ...(babel ? [['helperMode', 'Segítség', cfg.helperMode === 'own' ? 'a saját nyelveden' : 'a feladvány nyelvén'] as [string, string, string]] : []),
+    ['lives', 'Életek', `${cfg.lives} feladványonként`],
+    ['tickSeconds', 'Tippidő', `${cfg.tickSeconds} mp`],
+    ['puzzleCount', 'Feladványok', `${cfg.puzzleCount} db`],
+    ['categories', 'Kategóriák', (cfg.categories.length ? cfg.categories : allCats).map((c) => CATEGORY_LABELS[c] ?? c).join(', ')],
+  ];
+  const prev = useRef<MatchConfig>(cfg);
+  const [changed, setChanged] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    const keys = (Object.keys(cfg) as (keyof MatchConfig)[]).filter((k) => !sameValue(cfg[k], prev.current[k]));
+    prev.current = cfg;
+    if (!keys.length) return;
+    setChanged(new Set(keys));
+    const t = setTimeout(() => setChanged(new Set()), 2500);
+    return () => clearTimeout(t);
+  }, [cfg]);
+
+  return (
+    <Card>
+      <Text style={font.h2}>A játék beállításai</Text>
+      <View style={{ gap: 2 }}>
+        {rows.map(([key, label, value]) => (
+          <View key={key} testID={`summary-${key}`} style={[styles.sumRow, changed.has(key) && styles.sumRowChanged]}>
+            <Text style={styles.sumLabel}>{label}</Text>
+            <Text style={styles.sumValue}>{value}</Text>
+          </View>
+        ))}
+      </View>
+      <Text style={font.small}>Várható játékidő: kb. {estimateMinutes(cfg)} perc. A beállításokat a szervező módosíthatja.</Text>
+    </Card>
+  );
 }
 
 export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () => void }) {
@@ -129,6 +180,8 @@ export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () =
         />
       </Card>
 
+      {isHost ? (
+        <>
       <Card>
         <Text style={font.h2}>Játékmód</Text>
         <View style={styles.modes}>
@@ -231,7 +284,7 @@ export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () =
       </Card>
 
       <Card>
-        <Text style={font.h2}>Szabályok{isHost ? '' : ' (a szervező állítja)'}</Text>
+        <Text style={font.h2}>Szabályok</Text>
         <Options label="Életek feladványonként" value={cfg.lives} options={CONFIG_LIMITS.lives} enabled={isHost} onChange={(lives) => set({ lives })} />
         <Options label="Tippidő" value={cfg.tickSeconds} options={CONFIG_LIMITS.tickSeconds} suffix=" mp" enabled={isHost} onChange={(tickSeconds) => set({ tickSeconds })} />
         <Options label="Feladványok száma" value={cfg.puzzleCount} options={CONFIG_LIMITS.puzzleCount} enabled={isHost} onChange={(puzzleCount) => set({ puzzleCount })} />
@@ -249,6 +302,11 @@ export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () =
           </View>
         </View>
       </Card>
+
+        </>
+      ) : (
+        <SettingsSummary cfg={cfg} />
+      )}
 
       {isHost ? (
         <Button
@@ -285,4 +343,8 @@ const styles = StyleSheet.create({
   modeSel: { backgroundColor: colors.teal },
   modeTitle: { fontWeight: '800', fontSize: 16, color: colors.dark },
   modeDesc: { fontSize: 13, color: colors.muted },
+  sumRow: { flexDirection: 'row', gap: 12, paddingVertical: 6, paddingHorizontal: 8, borderRadius: 8 },
+  sumRowChanged: { backgroundColor: colors.yellow },
+  sumLabel: { width: 100, color: colors.muted, fontWeight: '600' },
+  sumValue: { flex: 1, color: colors.dark, fontWeight: '700' },
 });
