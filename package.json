@@ -1,0 +1,25 @@
+{
+  "name": "hangmanquiz",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Akasztófa Bajnokság – kompetitív, magyar nyelvű többjátékos betűjáték",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" --filter @hq/server run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "dev:server": "pnpm --filter @hq/server dev",
+    "dev:client": "pnpm --filter @hq/client start",
+    "dev:web": "pnpm --filter @hq/client web",
+    "content:import": "pnpm --filter @hq/content run import",
+    "content:validate": "pnpm --filter @hq/content run validate"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

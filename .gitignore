@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.expo/
+web-build/
+apps/client/dist/
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+.DS_Store
+*.tsbuildinfo
+test-results/
+playwright-report/

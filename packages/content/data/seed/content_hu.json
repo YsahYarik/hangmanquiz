@@ -1,0 +1,2908 @@
+{
+ "contentVersion": "hu-test-2026.12.1",
+ "test": true,
+ "scoreTable": {
+  "version": "hu-1",
+  "scores": {
+   "A": 1,
+   "Á": 3,
+   "B": 3,
+   "C": 5,
+   "D": 3,
+   "E": 1,
+   "É": 3,
+   "F": 4,
+   "G": 2,
+   "H": 3,
+   "I": 2,
+   "Í": 6,
+   "J": 4,
+   "K": 1,
+   "L": 1,
+   "M": 2,
+   "N": 2,
+   "O": 2,
+   "Ó": 5,
+   "Ö": 6,
+   "Ő": 8,
+   "P": 4,
+   "Q": 8,
+   "R": 3,
+   "S": 2,
+   "T": 4,
+   "U": 4,
+   "Ú": 7,
+   "Ü": 5,
+   "Ű": 8,
+   "V": 3,
+   "Z": 5,
+   "X": 7,
+   "Y": 7,
+   "W": 8
+  }
+ },
+ "puzzles": [
+  {
+   "id": "puzzle_0",
+   "category": "MOVIE",
+   "text": "Az elveszett frigyláda fosztogatói",
+   "helper": {
+    "label": "Rendező",
+    "value": "Steven Spielberg"
+   }
+  },
+  {
+   "id": "puzzle_1",
+   "category": "QUOTE",
+   "text": "Kérlek, soha ne válj idegenné, a nevetésedet bárhol felismerném.",
+   "helper": {
+    "label": "Szerző",
+    "value": "Taylor Swift"
+   }
+  },
+  {
+   "id": "puzzle_2",
+   "category": "BOOK",
+   "text": "A végtelen történet",
+   "helper": {
+    "label": "Író",
+    "value": "Michael Ende"
+   }
+  },
+  {
+   "id": "puzzle_4",
+   "category": "PROVERB",
+   "text": "Aki á-t mond, mondjon bé-t is."
+  },
+  {
+   "id": "puzzle_5",
+   "category": "PROVERB",
+   "text": "Ha adnak, vedd el, ha ütnek, szaladj el."
+  },
+  {
+   "id": "puzzle_6",
+   "category": "PROVERB",
+   "text": "Jobb adni, mint kapni."
+  },
+  {
+   "id": "puzzle_7",
+   "category": "PROVERB",
+   "text": "Kétszer ad, aki gyorsan ad."
+  },
+  {
+   "id": "puzzle_8",
+   "category": "PROVERB",
+   "text": "Amilyen az adjonisten, olyan a fogadjisten."
+  },
+  {
+   "id": "puzzle_9",
+   "category": "PROVERB",
+   "text": "Hátrább az agarakkal!"
+  },
+  {
+   "id": "puzzle_10",
+   "category": "PROVERB",
+   "text": "Nehezen alkuszik meg két eb egy csonton."
+  },
+  {
+   "id": "puzzle_11",
+   "category": "PROVERB",
+   "text": "Az ebek harmincadjára kerül/jutott."
+  },
+  {
+   "id": "puzzle_12",
+   "category": "PROVERB",
+   "text": "Fogas ebnek való a csontrágás."
+  },
+  {
+   "id": "puzzle_13",
+   "category": "PROVERB",
+   "text": "Ha egy ebet bottal hajtanak a nyúl után, nem fogja az meg."
+  },
+  {
+   "id": "puzzle_14",
+   "category": "PROVERB",
+   "text": "Köti az ebet a karóhoz."
+  },
+  {
+   "id": "puzzle_15",
+   "category": "PROVERB",
+   "text": "Ebcsont beforr."
+  },
+  {
+   "id": "puzzle_16",
+   "category": "PROVERB",
+   "text": "Nem amint akarnánk, hanem amint lehet."
+  },
+  {
+   "id": "puzzle_17",
+   "category": "PROVERB",
+   "text": "Csak akasztásra való istrángot sem érdemelne."
+  },
+  {
+   "id": "puzzle_18",
+   "category": "PROVERB",
+   "text": "Kinek akasztófa helye, nem hal a Dunába."
+  },
+  {
+   "id": "puzzle_19",
+   "category": "PROVERB",
+   "text": "Akasztott ember házában kötelet emleget."
+  },
+  {
+   "id": "puzzle_20",
+   "category": "PROVERB",
+   "text": "Alkalom szüli a tolvajt."
+  },
+  {
+   "id": "puzzle_21",
+   "category": "PROVERB",
+   "text": "Felkavarta az állóvizet."
+  },
+  {
+   "id": "puzzle_22",
+   "category": "PROVERB",
+   "text": "Nem esik messze az alma a fájától."
+  },
+  {
+   "id": "puzzle_23",
+   "category": "PROVERB",
+   "text": "Nem vagyunk angyalok."
+  },
+  {
+   "id": "puzzle_24",
+   "category": "PROVERB",
+   "text": "Amilyen az anya, olyan a leánya."
+  },
+  {
+   "id": "puzzle_25",
+   "category": "PROVERB",
+   "text": "Nézd meg az anyját, vedd el a lányát."
+  },
+  {
+   "id": "puzzle_26",
+   "category": "PROVERB",
+   "text": "Ár ellen nehéz úszni."
+  },
+  {
+   "id": "puzzle_27",
+   "category": "PROVERB",
+   "text": "Aki nem tud arabusul, ne beszéljen arabusul."
+  },
+  {
+   "id": "puzzle_28",
+   "category": "PROVERB",
+   "text": "Az arany a sárban is arany."
+  },
+  {
+   "id": "puzzle_29",
+   "category": "PROVERB",
+   "text": "Hallgatni arany (beszélni ezüst)."
+  },
+  {
+   "id": "puzzle_30",
+   "category": "PROVERB",
+   "text": "Nem mind arany, ami fénylik."
+  },
+  {
+   "id": "puzzle_31",
+   "category": "PROVERB",
+   "text": "Ki korán kel, aranyat lel."
+  },
+  {
+   "id": "puzzle_32",
+   "category": "PROVERB",
+   "text": "Nem fog aranyon a rozsda."
+  },
+  {
+   "id": "puzzle_33",
+   "category": "PROVERB",
+   "text": "Aranykulcs minden ajtóba beillik."
+  },
+  {
+   "id": "puzzle_34",
+   "category": "PROVERB",
+   "text": "Nem mindig az arat, aki vet."
+  },
+  {
+   "id": "puzzle_35",
+   "category": "PROVERB",
+   "text": "Ez nem az én asztalom."
+  },
+  {
+   "id": "puzzle_36",
+   "category": "PROVERB",
+   "text": "Három asszony (egy lúd, két asszony), egész vásár."
+  },
+  {
+   "id": "puzzle_37",
+   "category": "PROVERB",
+   "text": "Jó asszony a háznak koronája."
+  },
+  {
+   "id": "puzzle_38",
+   "category": "PROVERB",
+   "text": "Serény asszonynak rest a lánya, rest asszonynak serény a lánya."
+  },
+  {
+   "id": "puzzle_39",
+   "category": "PROVERB",
+   "text": "Higgy az asszonynépnek, mint az áprilisi időjárásnak."
+  },
+  {
+   "id": "puzzle_40",
+   "category": "PROVERB",
+   "text": "Könnyű az asztag mellett kalászt szedni."
+  },
+  {
+   "id": "puzzle_41",
+   "category": "PROVERB",
+   "text": "A cél szentesíti az eszközt."
+  },
+  {
+   "id": "puzzle_44",
+   "category": "MOVIE",
+   "text": "A keresztapa"
+  },
+  {
+   "id": "puzzle_45",
+   "category": "MOVIE",
+   "text": "A keresztapa II"
+  },
+  {
+   "id": "puzzle_46",
+   "category": "MOVIE",
+   "text": "Tizenkét dühös ember"
+  },
+  {
+   "id": "puzzle_47",
+   "category": "MOVIE",
+   "text": "A remény rabjai"
+  },
+  {
+   "id": "puzzle_48",
+   "category": "MOVIE",
+   "text": "Forrest Gump"
+  },
+  {
+   "id": "puzzle_49",
+   "category": "MOVIE",
+   "text": "Halálsoron"
+  },
+  {
+   "id": "puzzle_50",
+   "category": "MOVIE",
+   "text": "Nagymenők"
+  },
+  {
+   "id": "puzzle_51",
+   "category": "MOVIE",
+   "text": "A bolygó neve: Halál"
+  },
+  {
+   "id": "puzzle_52",
+   "category": "MOVIE",
+   "text": "A Jó, a Rossz és a Csúf"
+  },
+  {
+   "id": "puzzle_53",
+   "category": "MOVIE",
+   "text": "Apokalipszis most"
+  },
+  {
+   "id": "puzzle_54",
+   "category": "MOVIE",
+   "text": "Mátrix"
+  },
+  {
+   "id": "puzzle_55",
+   "category": "MOVIE",
+   "text": "Harcosok klubja"
+  },
+  {
+   "id": "puzzle_56",
+   "category": "MOVIE",
+   "text": "Amerikai história X"
+  },
+  {
+   "id": "puzzle_57",
+   "category": "MOVIE",
+   "text": "Schindler listája"
+  },
+  {
+   "id": "puzzle_58",
+   "category": "MOVIE",
+   "text": "Szemtől szemben"
+  },
+  {
+   "id": "puzzle_59",
+   "category": "MOVIE",
+   "text": "Volt egyszer egy vadnyugat"
+  },
+  {
+   "id": "puzzle_60",
+   "category": "MOVIE",
+   "text": "Ponyvaregény"
+  },
+  {
+   "id": "puzzle_61",
+   "category": "MOVIE",
+   "text": "A Gyűrűk Ura: A király visszatér"
+  },
+  {
+   "id": "puzzle_62",
+   "category": "MOVIE",
+   "text": "Eredet"
+  },
+  {
+   "id": "puzzle_63",
+   "category": "MOVIE",
+   "text": "Hetedik"
+  },
+  {
+   "id": "puzzle_64",
+   "category": "MOVIE",
+   "text": "Ryan közlegény megmentése"
+  },
+  {
+   "id": "puzzle_65",
+   "category": "MOVIE",
+   "text": "Vissza a jövőbe"
+  },
+  {
+   "id": "puzzle_66",
+   "category": "MOVIE",
+   "text": "A Birodalom visszavág"
+  },
+  {
+   "id": "puzzle_67",
+   "category": "MOVIE",
+   "text": "A nyolcadik utas: a Halál"
+  },
+  {
+   "id": "puzzle_68",
+   "category": "MOVIE",
+   "text": "Az oroszlánkirály"
+  },
+  {
+   "id": "puzzle_69",
+   "category": "MOVIE",
+   "text": "Gran Torino"
+  },
+  {
+   "id": "puzzle_70",
+   "category": "MOVIE",
+   "text": "A sebhelyesarcú"
+  },
+  {
+   "id": "puzzle_71",
+   "category": "MOVIE",
+   "text": "Száll a kakukk fészkére"
+  },
+  {
+   "id": "puzzle_72",
+   "category": "MOVIE",
+   "text": "Életrevalók"
+  },
+  {
+   "id": "puzzle_73",
+   "category": "MOVIE",
+   "text": "Indiana Jones és az utolsó kereszteslovag"
+  },
+  {
+   "id": "puzzle_74",
+   "category": "MOVIE",
+   "text": "Szárnyas fejvadász"
+  },
+  {
+   "id": "puzzle_75",
+   "category": "MOVIE",
+   "text": "Volt egyszer egy Amerika"
+  },
+  {
+   "id": "puzzle_76",
+   "category": "MOVIE",
+   "text": "A Gyűrűk Ura: A gyűrű szövetsége"
+  },
+  {
+   "id": "puzzle_77",
+   "category": "MOVIE",
+   "text": "Csillagok között"
+  },
+  {
+   "id": "puzzle_78",
+   "category": "MOVIE",
+   "text": "A Gyűrűk Ura: A két torony"
+  },
+  {
+   "id": "puzzle_79",
+   "category": "MOVIE",
+   "text": "Gladiátor"
+  },
+  {
+   "id": "puzzle_80",
+   "category": "MOVIE",
+   "text": "Star Wars IV. - Egy új remény"
+  },
+  {
+   "id": "puzzle_81",
+   "category": "MOVIE",
+   "text": "A bárányok hallgatnak"
+  },
+  {
+   "id": "puzzle_82",
+   "category": "MOVIE",
+   "text": "A tégla"
+  },
+  {
+   "id": "puzzle_83",
+   "category": "MOVIE",
+   "text": "A tökéletes trükk"
+  },
+  {
+   "id": "puzzle_85",
+   "category": "MOVIE",
+   "text": "Viharsziget"
+  },
+  {
+   "id": "puzzle_86",
+   "category": "MOVIE",
+   "text": "Léon, a profi"
+  },
+  {
+   "id": "puzzle_87",
+   "category": "MOVIE",
+   "text": "Rettenthetetlen"
+  },
+  {
+   "id": "puzzle_88",
+   "category": "MOVIE",
+   "text": "A Jedi visszatér"
+  },
+  {
+   "id": "puzzle_89",
+   "category": "MOVIE",
+   "text": "Truman Show"
+  },
+  {
+   "id": "puzzle_90",
+   "category": "MOVIE",
+   "text": "Kutyaszorítóban"
+  },
+  {
+   "id": "puzzle_92",
+   "category": "MOVIE",
+   "text": "Jurassic Park"
+  },
+  {
+   "id": "puzzle_93",
+   "category": "MOVIE",
+   "text": "Blöff"
+  },
+  {
+   "id": "puzzle_94",
+   "category": "MOVIE",
+   "text": "Ragyogás"
+  },
+  {
+   "id": "puzzle_95",
+   "category": "MOVIE",
+   "text": "Rekviem egy álomért"
+  },
+  {
+   "id": "puzzle_96",
+   "category": "MOVIE",
+   "text": "Mechanikus narancs"
+  },
+  {
+   "id": "puzzle_97",
+   "category": "MOVIE",
+   "text": "Kapj el, ha tudsz"
+  },
+  {
+   "id": "puzzle_98",
+   "category": "MOVIE",
+   "text": "Whiplash"
+  },
+  {
+   "id": "puzzle_99",
+   "category": "MOVIE",
+   "text": "Isten városa"
+  },
+  {
+   "id": "puzzle_100",
+   "category": "MOVIE",
+   "text": "Az élet szép"
+  },
+  {
+   "id": "puzzle_101",
+   "category": "MOVIE",
+   "text": "Taxisofőr"
+  },
+  {
+   "id": "puzzle_102",
+   "category": "MOVIE",
+   "text": "A zongorista"
+  },
+  {
+   "id": "puzzle_103",
+   "category": "MOVIE",
+   "text": "Millió dolláros bébi"
+  },
+  {
+   "id": "puzzle_104",
+   "category": "MOVIE",
+   "text": "2001: Űrodüsszeia"
+  },
+  {
+   "id": "puzzle_105",
+   "category": "MOVIE",
+   "text": "Psycho"
+  },
+  {
+   "id": "puzzle_106",
+   "category": "MOVIE",
+   "text": "Cápa"
+  },
+  {
+   "id": "puzzle_107",
+   "category": "MOVIE",
+   "text": "Vérző olaj"
+  },
+  {
+   "id": "puzzle_108",
+   "category": "MOVIE",
+   "text": "Coco"
+  },
+  {
+   "id": "puzzle_109",
+   "category": "MOVIE",
+   "text": "Oldboy"
+  },
+  {
+   "id": "puzzle_110",
+   "category": "MOVIE",
+   "text": "Casino"
+  },
+  {
+   "id": "puzzle_111",
+   "category": "MOVIE",
+   "text": "Aladdin"
+  },
+  {
+   "id": "puzzle_112",
+   "category": "MOVIE",
+   "text": "Mulholland Drive - A sötétség útja"
+  },
+  {
+   "id": "puzzle_113",
+   "category": "MOVIE",
+   "text": "Amadeus"
+  },
+  {
+   "id": "puzzle_114",
+   "category": "MOVIE",
+   "text": "Fedőneve: Donnie Brasco"
+  },
+  {
+   "id": "puzzle_115",
+   "category": "MOVIE",
+   "text": "Elfújta a szél"
+  },
+  {
+   "id": "puzzle_116",
+   "category": "MOVIE",
+   "text": "Egy asszony illata"
+  },
+  {
+   "id": "puzzle_117",
+   "category": "MOVIE",
+   "text": "Kánikulai délután"
+  },
+  {
+   "id": "puzzle_118",
+   "category": "MOVIE",
+   "text": "Ben Hur"
+  },
+  {
+   "id": "puzzle_119",
+   "category": "MOVIE",
+   "text": "Pár dollárral többért"
+  },
+  {
+   "id": "puzzle_120",
+   "category": "MOVIE",
+   "text": "Carlito útja"
+  },
+  {
+   "id": "puzzle_121",
+   "category": "MOVIE",
+   "text": "Cinema Paradiso"
+  },
+  {
+   "id": "puzzle_122",
+   "category": "MOVIE",
+   "text": "JFK - A nyitott dosszié"
+  },
+  {
+   "id": "puzzle_123",
+   "category": "MOVIE",
+   "text": "Mementó"
+  },
+  {
+   "id": "puzzle_124",
+   "category": "MOVIE",
+   "text": "Terminátor 2. - Az ítélet napja"
+  },
+  {
+   "id": "puzzle_125",
+   "category": "MOVIE",
+   "text": "Egy csodálatos elme"
+  },
+  {
+   "id": "puzzle_126",
+   "category": "MOVIE",
+   "text": "Good Will Hunting"
+  },
+  {
+   "id": "puzzle_127",
+   "category": "MOVIE",
+   "text": "Szörny Rt."
+  },
+  {
+   "id": "puzzle_128",
+   "category": "MOVIE",
+   "text": "Chihiro szellemországban"
+  },
+  {
+   "id": "puzzle_129",
+   "category": "MOVIE",
+   "text": "Így neveld a sárkányodat"
+  },
+  {
+   "id": "puzzle_130",
+   "category": "MOVIE",
+   "text": "Harry Potter és a Halál ereklyéi 2. rész"
+  },
+  {
+   "id": "puzzle_131",
+   "category": "MOVIE",
+   "text": "Casablanca"
+  },
+  {
+   "id": "puzzle_132",
+   "category": "MOVIE",
+   "text": "Fogságban"
+  },
+  {
+   "id": "puzzle_133",
+   "category": "MOVIE",
+   "text": "A fegyvertelen katona"
+  },
+  {
+   "id": "puzzle_134",
+   "category": "MOVIE",
+   "text": "Zootropolis - Állati nagy balhé"
+  },
+  {
+   "id": "puzzle_135",
+   "category": "MOVIE",
+   "text": "A szépség és a szörnyeteg"
+  },
+  {
+   "id": "puzzle_136",
+   "category": "MOVIE",
+   "text": "Kiképzés"
+  },
+  {
+   "id": "puzzle_137",
+   "category": "MOVIE",
+   "text": "A szakasz"
+  },
+  {
+   "id": "puzzle_138",
+   "category": "MOVIE",
+   "text": "A segítség"
+  },
+  {
+   "id": "puzzle_139",
+   "category": "MOVIE",
+   "text": "Ragadozó"
+  },
+  {
+   "id": "puzzle_140",
+   "category": "MOVIE",
+   "text": "A vándorló palota"
+  },
+  {
+   "id": "puzzle_141",
+   "category": "MOVIE",
+   "text": "Nincs bocsánat"
+  },
+  {
+   "id": "puzzle_142",
+   "category": "MOVIE",
+   "text": "Holt költők társasága"
+  },
+  {
+   "id": "puzzle_143",
+   "category": "MOVIE",
+   "text": "Így neveld a sárkányodat 2."
+  },
+  {
+   "id": "puzzle_144",
+   "category": "MOVIE",
+   "text": "Az ördög ügyvédje"
+  },
+  {
+   "id": "puzzle_145",
+   "category": "MOVIE",
+   "text": "Gandhi"
+  },
+  {
+   "id": "puzzle_146",
+   "category": "MOVIE",
+   "text": "Kék bársony"
+  },
+  {
+   "id": "puzzle_147",
+   "category": "MOVIE",
+   "text": "Metropolis"
+  },
+  {
+   "id": "puzzle_148",
+   "category": "MOVIE",
+   "text": "Nagyvárosi fények"
+  },
+  {
+   "id": "puzzle_149",
+   "category": "MOVIE",
+   "text": "Akira"
+  },
+  {
+   "id": "puzzle_150",
+   "category": "MOVIE",
+   "text": "My Fair Lady"
+  },
+  {
+   "id": "puzzle_151",
+   "category": "MOVIE",
+   "text": "David Attenborough: Egy élet a bolygónkon"
+  },
+  {
+   "id": "puzzle_152",
+   "category": "MOVIE",
+   "text": "Szigorúan ellenőrzött vonatok"
+  },
+  {
+   "id": "puzzle_153",
+   "category": "MOVIE",
+   "text": "Sissi - A magyarok királynéja"
+  },
+  {
+   "id": "puzzle_154",
+   "category": "MOVIE",
+   "text": "Vuk"
+  },
+  {
+   "id": "puzzle_155",
+   "category": "MOVIE",
+   "text": "Az ötödik pecsét"
+  },
+  {
+   "id": "puzzle_156",
+   "category": "MOVIE",
+   "text": "Szindbád"
+  },
+  {
+   "id": "puzzle_157",
+   "category": "MOVIE",
+   "text": "Körhinta"
+  },
+  {
+   "id": "puzzle_158",
+   "category": "MOVIE",
+   "text": "Két félidő a pokolban"
+  },
+  {
+   "id": "puzzle_159",
+   "category": "MOVIE",
+   "text": "A Karib-tenger kalózai: A Fekete Gyöngy átka"
+  },
+  {
+   "id": "puzzle_160",
+   "category": "MOVIE",
+   "text": "Holtodiglan"
+  },
+  {
+   "id": "puzzle_161",
+   "category": "MOVIE",
+   "text": "Némó nyomában"
+  },
+  {
+   "id": "puzzle_162",
+   "category": "MOVIE",
+   "text": "Hatodik érzék"
+  },
+  {
+   "id": "puzzle_163",
+   "category": "MOVIE",
+   "text": "Fel!"
+  },
+  {
+   "id": "puzzle_164",
+   "category": "MOVIE",
+   "text": "Terminátor - A halálosztó"
+  },
+  {
+   "id": "puzzle_165",
+   "category": "MOVIE",
+   "text": "Drágán add az életed!"
+  },
+  {
+   "id": "puzzle_166",
+   "category": "MOVIE",
+   "text": "Kódjátszma"
+  },
+  {
+   "id": "puzzle_167",
+   "category": "MOVIE",
+   "text": "Shrek"
+  },
+  {
+   "id": "puzzle_168",
+   "category": "MOVIE",
+   "text": "Vissza a jövőbe 2."
+  },
+  {
+   "id": "puzzle_169",
+   "category": "MOVIE",
+   "text": "A Ravasz, az Agy és két füstölgő puskacső"
+  },
+  {
+   "id": "puzzle_170",
+   "category": "MOVIE",
+   "text": "A Bourne-rejtély"
+  },
+  {
+   "id": "puzzle_171",
+   "category": "MOVIE",
+   "text": "Különvélemény"
+  },
+  {
+   "id": "puzzle_172",
+   "category": "MOVIE",
+   "text": "Harry Potter és a tűz serlege"
+  },
+  {
+   "id": "puzzle_173",
+   "category": "MOVIE",
+   "text": "Harry Potter és az azkabani fogoly"
+  },
+  {
+   "id": "puzzle_174",
+   "category": "MOVIE",
+   "text": "Toy story - Játékháború 2."
+  },
+  {
+   "id": "puzzle_175",
+   "category": "MOVIE",
+   "text": "Rocky"
+  },
+  {
+   "id": "puzzle_176",
+   "category": "MOVIE",
+   "text": "Esőember"
+  },
+  {
+   "id": "puzzle_177",
+   "category": "MOVIE",
+   "text": "Zöld könyv - Útmutató az élethez"
+  },
+  {
+   "id": "puzzle_178",
+   "category": "MOVIE",
+   "text": "Casino Royale"
+  },
+  {
+   "id": "puzzle_179",
+   "category": "MOVIE",
+   "text": "Aranypolgár"
+  },
+  {
+   "id": "puzzle_180",
+   "category": "MOVIE",
+   "text": "Jégkorszak"
+  },
+  {
+   "id": "puzzle_181",
+   "category": "MOVIE",
+   "text": "Hátsó ablak"
+  },
+  {
+   "id": "puzzle_182",
+   "category": "MOVIE",
+   "text": "Igazából szerelem"
+  },
+  {
+   "id": "puzzle_183",
+   "category": "MOVIE",
+   "text": "A vadon hercegnője"
+  },
+  {
+   "id": "puzzle_184",
+   "category": "MOVIE",
+   "text": "Más világ"
+  },
+  {
+   "id": "puzzle_185",
+   "category": "MOVIE",
+   "text": "A dolog"
+  },
+  {
+   "id": "puzzle_186",
+   "category": "MOVIE",
+   "text": "Totoro - A varázserdő titka"
+  },
+  {
+   "id": "puzzle_187",
+   "category": "MOVIE",
+   "text": "Apocalypto"
+  },
+  {
+   "id": "puzzle_188",
+   "category": "MOVIE",
+   "text": "Dühöngő bika"
+  },
+  {
+   "id": "puzzle_189",
+   "category": "MOVIE",
+   "text": "Magnólia"
+  },
+  {
+   "id": "puzzle_190",
+   "category": "MOVIE",
+   "text": "Az élet csodaszép"
+  },
+  {
+   "id": "puzzle_191",
+   "category": "MOVIE",
+   "text": "Büszkeség és balítélet"
+  },
+  {
+   "id": "puzzle_192",
+   "category": "MOVIE",
+   "text": "A neved"
+  },
+  {
+   "id": "puzzle_193",
+   "category": "MOVIE",
+   "text": "A számolás joga"
+  },
+  {
+   "id": "puzzle_194",
+   "category": "MOVIE",
+   "text": "Mulan"
+  },
+  {
+   "id": "puzzle_195",
+   "category": "MOVIE",
+   "text": "Az elefántember"
+  },
+  {
+   "id": "puzzle_196",
+   "category": "MOVIE",
+   "text": "Halloween - A rémület éjszakája"
+  },
+  {
+   "id": "puzzle_197",
+   "category": "MOVIE",
+   "text": "Modern idők"
+  },
+  {
+   "id": "puzzle_198",
+   "category": "MOVIE",
+   "text": "Egy maréknyi dollárért"
+  },
+  {
+   "id": "puzzle_199",
+   "category": "MOVIE",
+   "text": "Coraline és a titkos ajtó"
+  },
+  {
+   "id": "puzzle_200",
+   "category": "MOVIE",
+   "text": "Szentjánosbogarak sírja"
+  },
+  {
+   "id": "puzzle_201",
+   "category": "MOVIE",
+   "text": "Láthatatlan vendég"
+  },
+  {
+   "id": "puzzle_202",
+   "category": "MOVIE",
+   "text": "Az igazi csoda"
+  },
+  {
+   "id": "puzzle_203",
+   "category": "MOVIE",
+   "text": "Szenvedélyek viharában"
+  },
+  {
+   "id": "puzzle_204",
+   "category": "MOVIE",
+   "text": "Klaus - A karácsony titkos története"
+  },
+  {
+   "id": "puzzle_205",
+   "category": "MOVIE",
+   "text": "Barry Lyndon"
+  },
+  {
+   "id": "puzzle_206",
+   "category": "MOVIE",
+   "text": "Hacsi, a leghűségesebb barát"
+  },
+  {
+   "id": "puzzle_207",
+   "category": "MOVIE",
+   "text": "Így neveld a sárkányodat 3."
+  },
+  {
+   "id": "puzzle_208",
+   "category": "MOVIE",
+   "text": "Bronxi mese"
+  },
+  {
+   "id": "puzzle_209",
+   "category": "MOVIE",
+   "text": "A szem tükrében"
+  },
+  {
+   "id": "puzzle_210",
+   "category": "MOVIE",
+   "text": "Ébredések"
+  },
+  {
+   "id": "puzzle_211",
+   "category": "MOVIE",
+   "text": "Az apa"
+  },
+  {
+   "id": "puzzle_212",
+   "category": "MOVIE",
+   "text": "Sztalker"
+  },
+  {
+   "id": "puzzle_213",
+   "category": "MOVIE",
+   "text": "A kölyök"
+  },
+  {
+   "id": "puzzle_214",
+   "category": "MOVIE",
+   "text": "A cég"
+  },
+  {
+   "id": "puzzle_215",
+   "category": "MOVIE",
+   "text": "Halott ember"
+  },
+  {
+   "id": "puzzle_216",
+   "category": "MOVIE",
+   "text": "Raya és az utolsó sárkány"
+  },
+  {
+   "id": "puzzle_217",
+   "category": "MOVIE",
+   "text": "Édesek és mostohák"
+  },
+  {
+   "id": "puzzle_218",
+   "category": "MOVIE",
+   "text": "Ördöngősök"
+  },
+  {
+   "id": "puzzle_219",
+   "category": "MOVIE",
+   "text": "A szomszéd nője mindig zöldebb"
+  },
+  {
+   "id": "puzzle_220",
+   "category": "MOVIE",
+   "text": "Hegedűs a háztetőn"
+  },
+  {
+   "id": "puzzle_221",
+   "category": "MOVIE",
+   "text": "Hair"
+  },
+  {
+   "id": "puzzle_222",
+   "category": "MOVIE",
+   "text": "Az ördög jobb és bal keze"
+  },
+  {
+   "id": "puzzle_223",
+   "category": "MOVIE",
+   "text": "Különben dühbe jövünk"
+  },
+  {
+   "id": "puzzle_224",
+   "category": "MOVIE",
+   "text": "Kincs, ami nincs"
+  },
+  {
+   "id": "puzzle_225",
+   "category": "MOVIE",
+   "text": "Macskafogó"
+  },
+  {
+   "id": "puzzle_226",
+   "category": "MOVIE",
+   "text": "Nincs kettő négy nélkül"
+  },
+  {
+   "id": "puzzle_227",
+   "category": "MOVIE",
+   "text": "És megint dühbe jövünk"
+  },
+  {
+   "id": "puzzle_228",
+   "category": "MOVIE",
+   "text": "A tanú"
+  },
+  {
+   "id": "puzzle_229",
+   "category": "MOVIE",
+   "text": "Aranyeső Yuccában"
+  },
+  {
+   "id": "puzzle_230",
+   "category": "MOVIE",
+   "text": "Hyppolit, a lakáj"
+  },
+  {
+   "id": "puzzle_231",
+   "category": "MOVIE",
+   "text": "István, a király"
+  },
+  {
+   "id": "puzzle_232",
+   "category": "MOVIE",
+   "text": "Liliomfi"
+  },
+  {
+   "id": "puzzle_233",
+   "category": "MOVIE",
+   "text": "Top Gun: Maverick"
+  },
+  {
+   "id": "puzzle_234",
+   "category": "MOVIE",
+   "text": "Üzenet a jövőből - A Mézga család különös kalandjai"
+  },
+  {
+   "id": "puzzle_235",
+   "category": "MOVIE",
+   "text": "Kérem a következőt!"
+  },
+  {
+   "id": "puzzle_236",
+   "category": "MOVIE",
+   "text": "Django elszabadul"
+  },
+  {
+   "id": "puzzle_237",
+   "category": "MOVIE",
+   "text": "Joker"
+  },
+  {
+   "id": "puzzle_238",
+   "category": "MOVIE",
+   "text": "V mint vérbosszú"
+  },
+  {
+   "id": "puzzle_239",
+   "category": "MOVIE",
+   "text": "Kill Bill"
+  },
+  {
+   "id": "puzzle_240",
+   "category": "MOVIE",
+   "text": "WALL-E"
+  },
+  {
+   "id": "puzzle_241",
+   "category": "MOVIE",
+   "text": "Toy story - Játékháború"
+  },
+  {
+   "id": "puzzle_242",
+   "category": "MOVIE",
+   "text": "Mentőexpedíció"
+  },
+  {
+   "id": "puzzle_243",
+   "category": "MOVIE",
+   "text": "Agymanók"
+  },
+  {
+   "id": "puzzle_244",
+   "category": "MOVIE",
+   "text": "Kill Bill 2."
+  },
+  {
+   "id": "puzzle_245",
+   "category": "MOVIE",
+   "text": "Acéllövedék"
+  },
+  {
+   "id": "puzzle_246",
+   "category": "MOVIE",
+   "text": "A Bourne-ultimátum"
+  },
+  {
+   "id": "puzzle_247",
+   "category": "MOVIE",
+   "text": "L'ecsó"
+  },
+  {
+   "id": "puzzle_248",
+   "category": "MOVIE",
+   "text": "Sherlock Holmes"
+  },
+  {
+   "id": "puzzle_249",
+   "category": "MOVIE",
+   "text": "Elrabolva"
+  },
+  {
+   "id": "puzzle_250",
+   "category": "MOVIE",
+   "text": "Másnaposok"
+  },
+  {
+   "id": "puzzle_251",
+   "category": "MOVIE",
+   "text": "Három óriásplakát Ebbing határában"
+  },
+  {
+   "id": "puzzle_252",
+   "category": "MOVIE",
+   "text": "Számkivetett"
+  },
+  {
+   "id": "puzzle_253",
+   "category": "MOVIE",
+   "text": "Gru"
+  },
+  {
+   "id": "puzzle_254",
+   "category": "MOVIE",
+   "text": "Hős6os"
+  },
+  {
+   "id": "puzzle_255",
+   "category": "MOVIE",
+   "text": "Harry Potter és a bölcsek köve"
+  },
+  {
+   "id": "puzzle_256",
+   "category": "MOVIE",
+   "text": "Hajsza a győzelemért"
+  },
+  {
+   "id": "puzzle_257",
+   "category": "MOVIE",
+   "text": "A mindenség elmélete"
+  },
+  {
+   "id": "puzzle_258",
+   "category": "MOVIE",
+   "text": "Harry Potter és a félvér herceg"
+  },
+  {
+   "id": "puzzle_259",
+   "category": "MOVIE",
+   "text": "Démonok között"
+  },
+  {
+   "id": "puzzle_260",
+   "category": "MOVIE",
+   "text": "Szerelmünk lapjai"
+  },
+  {
+   "id": "puzzle_261",
+   "category": "MOVIE",
+   "text": "Az Ír"
+  },
+  {
+   "id": "puzzle_262",
+   "category": "MOVIE",
+   "text": "Fűrész"
+  },
+  {
+   "id": "puzzle_263",
+   "category": "MOVIE",
+   "text": "Az aszfalt királyai"
+  },
+  {
+   "id": "puzzle_264",
+   "category": "MOVIE",
+   "text": "Die Hard - Az élet mindig drága"
+  },
+  {
+   "id": "puzzle_265",
+   "category": "MOVIE",
+   "text": "Csillagainkban a hiba"
+  },
+  {
+   "id": "puzzle_266",
+   "category": "MOVIE",
+   "text": "Mission: Impossible - Utóhatás"
+  },
+  {
+   "id": "puzzle_267",
+   "category": "MOVIE",
+   "text": "Állj mellém!"
+  },
+  {
+   "id": "puzzle_268",
+   "category": "MOVIE",
+   "text": "Tolvajok városa"
+  },
+  {
+   "id": "puzzle_269",
+   "category": "MOVIE",
+   "text": "A keresztapa III."
+  },
+  {
+   "id": "puzzle_270",
+   "category": "MOVIE",
+   "text": "A mások élete"
+  },
+  {
+   "id": "puzzle_271",
+   "category": "MOVIE",
+   "text": "Játsz/ma"
+  },
+  {
+   "id": "puzzle_272",
+   "category": "MOVIE",
+   "text": "A szarvasvadász"
+  },
+  {
+   "id": "puzzle_273",
+   "category": "MOVIE",
+   "text": "A hét szamuráj"
+  },
+  {
+   "id": "puzzle_274",
+   "category": "MOVIE",
+   "text": "Aranyhaj és a nagy gubanc"
+  },
+  {
+   "id": "puzzle_275",
+   "category": "MOVIE",
+   "text": "A szív bajnokai"
+  },
+  {
+   "id": "puzzle_276",
+   "category": "MOVIE",
+   "text": "Lesz ez még így se!"
+  },
+  {
+   "id": "puzzle_277",
+   "category": "MOVIE",
+   "text": "Kincsvadászok"
+  },
+  {
+   "id": "puzzle_278",
+   "category": "MOVIE",
+   "text": "A szökevény"
+  },
+  {
+   "id": "puzzle_279",
+   "category": "MOVIE",
+   "text": "Csillagpor"
+  },
+  {
+   "id": "puzzle_280",
+   "category": "MOVIE",
+   "text": "A tengeralattjáró"
+  },
+  {
+   "id": "puzzle_281",
+   "category": "MOVIE",
+   "text": "Halálos fegyver"
+  },
+  {
+   "id": "puzzle_282",
+   "category": "MOVIE",
+   "text": "A felolvasó"
+  },
+  {
+   "id": "puzzle_283",
+   "category": "MOVIE",
+   "text": "A bakancslista"
+  },
+  {
+   "id": "puzzle_284",
+   "category": "MOVIE",
+   "text": "Van, aki forrón szereti"
+  },
+  {
+   "id": "puzzle_285",
+   "category": "MOVIE",
+   "text": "Törvénytisztelő polgár"
+  },
+  {
+   "id": "puzzle_286",
+   "category": "MOVIE",
+   "text": "Pomádé"
+  },
+  {
+   "id": "puzzle_287",
+   "category": "MOVIE",
+   "text": "Ip Man: A becsület útján"
+  },
+  {
+   "id": "puzzle_288",
+   "category": "MOVIE",
+   "text": "Egyenesen Comptonból"
+  },
+  {
+   "id": "puzzle_289",
+   "category": "MOVIE",
+   "text": "Séta a múltba"
+  },
+  {
+   "id": "puzzle_290",
+   "category": "MOVIE",
+   "text": "Senki úr életei"
+  },
+  {
+   "id": "puzzle_291",
+   "category": "MOVIE",
+   "text": "Croodék"
+  },
+  {
+   "id": "puzzle_292",
+   "category": "MOVIE",
+   "text": "A lehetetlen"
+  },
+  {
+   "id": "puzzle_293",
+   "category": "MOVIE",
+   "text": "K-PAX - A belső bolygó"
+  },
+  {
+   "id": "puzzle_294",
+   "category": "MOVIE",
+   "text": "A diktátor"
+  },
+  {
+   "id": "puzzle_295",
+   "category": "MOVIE",
+   "text": "Törés"
+  },
+  {
+   "id": "puzzle_296",
+   "category": "MOVIE",
+   "text": "A bennfentes"
+  },
+  {
+   "id": "puzzle_297",
+   "category": "MOVIE",
+   "text": "Legbelső félelem"
+  },
+  {
+   "id": "puzzle_298",
+   "category": "PROVERB",
+   "text": "Ég és föld a különbség."
+  },
+  {
+   "id": "puzzle_299",
+   "category": "PROVERB",
+   "text": "Mint derült égből a villámcsapás."
+  },
+  {
+   "id": "puzzle_300",
+   "category": "PROVERB",
+   "text": "Az egészség ízét a betegség adja meg."
+  },
+  {
+   "id": "puzzle_301",
+   "category": "PROVERB",
+   "text": "Szegény az eklézsia, maga harangoz a pap."
+  },
+  {
+   "id": "puzzle_302",
+   "category": "PROVERB",
+   "text": "Elefánt a porcelánboltban."
+  },
+  {
+   "id": "puzzle_303",
+   "category": "PROVERB",
+   "text": "Nem azért élünk, hogy együnk, hanem azért eszünk, hogy éljünk."
+  },
+  {
+   "id": "puzzle_304",
+   "category": "PROVERB",
+   "text": "Ki elbízza magát, könnyen megszégyenül."
+  },
+  {
+   "id": "puzzle_305",
+   "category": "PROVERB",
+   "text": "Se el ne hidd/bízd magad, se kétségbe ne essél."
+  },
+  {
+   "id": "puzzle_306",
+   "category": "PROVERB",
+   "text": "Úgy szép az élet, ha zajlik."
+  },
+  {
+   "id": "puzzle_307",
+   "category": "PROVERB",
+   "text": "Az ellenségemnek se kívánom."
+  },
+  {
+   "id": "puzzle_308",
+   "category": "PROVERB",
+   "text": "Aki nincs ellenünk, az velünk van."
+  },
+  {
+   "id": "puzzle_309",
+   "category": "PROVERB",
+   "text": "Ami elmúlt, elmúlt."
+  },
+  {
+   "id": "puzzle_310",
+   "category": "PROVERB",
+   "text": "Ahány ember, annyi vélemény."
+  },
+  {
+   "id": "puzzle_311",
+   "category": "PROVERB",
+   "text": "Az ember nem lehet elég óvatos."
+  },
+  {
+   "id": "puzzle_312",
+   "category": "PROVERB",
+   "text": "Ember embernek farkasa."
+  },
+  {
+   "id": "puzzle_313",
+   "category": "PROVERB",
+   "text": "Ember tervez, Isten végez."
+  },
+  {
+   "id": "puzzle_314",
+   "category": "PROVERB",
+   "text": "Holtig remél az ember."
+  },
+  {
+   "id": "puzzle_315",
+   "category": "PROVERB",
+   "text": "Nem tudja az ember, mire virrad."
+  },
+  {
+   "id": "puzzle_316",
+   "category": "PROVERB",
+   "text": "Sok jó ember elfér kis helyen."
+  },
+  {
+   "id": "puzzle_317",
+   "category": "PROVERB",
+   "text": "Híres eperre nem kell kosárral menni."
+  },
+  {
+   "id": "puzzle_318",
+   "category": "PROVERB",
+   "text": "Nem szed más kosarába epret."
+  },
+  {
+   "id": "puzzle_319",
+   "category": "PROVERB",
+   "text": "Az erdőnek füle van, a mezőnek szeme van."
+  },
+  {
+   "id": "puzzle_320",
+   "category": "PROVERB",
+   "text": "Ahogy esik, úgy puffan."
+  },
+  {
+   "id": "puzzle_321",
+   "category": "PROVERB",
+   "text": "Eső után köpönyeg."
+  },
+  {
+   "id": "puzzle_322",
+   "category": "PROVERB",
+   "text": "Májusi eső aranyat ér."
+  },
+  {
+   "id": "puzzle_323",
+   "category": "PROVERB",
+   "text": "Többet ésszel, mint erővel."
+  },
+  {
+   "id": "puzzle_324",
+   "category": "PROVERB",
+   "text": "Eszi, nem eszi, nem kap mást."
+  },
+  {
+   "id": "puzzle_325",
+   "category": "PROVERB",
+   "text": "Azt se tudja, eszik-e vagy isszák."
+  },
+  {
+   "id": "puzzle_326",
+   "category": "PROVERB",
+   "text": "Sok eszkimó, kevés fóka."
+  },
+  {
+   "id": "puzzle_327",
+   "category": "PROVERB",
+   "text": "Nincs olyan hitvány eszköz, hogy hasznát ne lehetne venni."
+  },
+  {
+   "id": "puzzle_328",
+   "category": "PROVERB",
+   "text": "Evés közben jön meg az étvágy."
+  },
+  {
+   "id": "puzzle_329",
+   "category": "PROVERB",
+   "text": "Ez van, ezt kell szeretni."
+  },
+  {
+   "id": "puzzle_330",
+   "category": "PROVERB",
+   "text": "Amilyen a fa, olyan a gyümölcse."
+  },
+  {
+   "id": "puzzle_331",
+   "category": "PROVERB",
+   "text": "Nagy fába vágta a fejszéjét."
+  },
+  {
+   "id": "puzzle_332",
+   "category": "PROVERB",
+   "text": "Fából vaskarika."
+  },
+  {
+   "id": "puzzle_333",
+   "category": "PROVERB",
+   "text": "Kemény fából faragták."
+  },
+  {
+   "id": "puzzle_334",
+   "category": "PROVERB",
+   "text": "Jó fának is van rossz gyümölcse."
+  },
+  {
+   "id": "puzzle_335",
+   "category": "PROVERB",
+   "text": "A fát nem vágják ki egy csapásra/vágásra."
+  },
+  {
+   "id": "puzzle_336",
+   "category": "PROVERB",
+   "text": "Addig hajtsd a fát, míg vessző."
+  },
+  {
+   "id": "puzzle_337",
+   "category": "PROVERB",
+   "text": "Maga alatt vágja a fát."
+  },
+  {
+   "id": "puzzle_338",
+   "category": "PROVERB",
+   "text": "Rossz fát tett a tűzre."
+  },
+  {
+   "id": "puzzle_339",
+   "category": "PROVERB",
+   "text": "Nem látja a fától az erdőt."
+  },
+  {
+   "id": "puzzle_340",
+   "category": "PROVERB",
+   "text": "Nem nőnek a fák az égig."
+  },
+  {
+   "id": "puzzle_341",
+   "category": "PROVERB",
+   "text": "A fakónak muszáj húzni, mert a fakót is húzzák."
+  },
+  {
+   "id": "puzzle_342",
+   "category": "PROVERB",
+   "text": "A falnak is füle van."
+  },
+  {
+   "id": "puzzle_343",
+   "category": "PROVERB",
+   "text": "A farkas a szőrét elhányja, de a szokását nem."
+  },
+  {
+   "id": "puzzle_344",
+   "category": "PROVERB",
+   "text": "Farkast emlegetnek, a kert alatt kullog/jár."
+  },
+  {
+   "id": "puzzle_345",
+   "category": "PROVERB",
+   "text": "Nem eszi meg a farkas a telet."
+  },
+  {
+   "id": "puzzle_346",
+   "category": "PROVERB",
+   "text": "A farok csóválja a kutyát."
+  },
+  {
+   "id": "puzzle_347",
+   "category": "PROVERB",
+   "text": "Az új fazék megtartja első szagát."
+  },
+  {
+   "id": "puzzle_348",
+   "category": "PROVERB",
+   "text": "Minden ember az ő maga fazeka mellé szít."
+  },
+  {
+   "id": "puzzle_349",
+   "category": "PROVERB",
+   "text": "Egy fecske nem csinál nyarat."
+  },
+  {
+   "id": "puzzle_350",
+   "category": "PROVERB",
+   "text": "Akinek nincs a fejében, legyen a lábában."
+  },
+  {
+   "id": "puzzle_351",
+   "category": "PROVERB",
+   "text": "Fején találja a szöget."
+  },
+  {
+   "id": "puzzle_352",
+   "category": "PROVERB",
+   "text": "Összecsapnak a feje fölött a hullámok."
+  },
+  {
+   "id": "puzzle_353",
+   "category": "PROVERB",
+   "text": "Lehajtott fejet nem éri a kard."
+  },
+  {
+   "id": "puzzle_354",
+   "category": "PROVERB",
+   "text": "Nem jó fejjel menni/rohanni a falnak."
+  },
+  {
+   "id": "puzzle_355",
+   "category": "PROVERB",
+   "text": "Veszett fejsze nyele."
+  },
+  {
+   "id": "puzzle_356",
+   "category": "PROVERB",
+   "text": "Jobb félni, mint megijedni."
+  },
+  {
+   "id": "puzzle_357",
+   "category": "PROVERB",
+   "text": "Jobb félútról visszatérni, mint rossz útra térni."
+  },
+  {
+   "id": "puzzle_358",
+   "category": "PROVERB",
+   "text": "Hadd hulljon a férgese."
+  },
+  {
+   "id": "puzzle_359",
+   "category": "PROVERB",
+   "text": "Jobb a sűrű fillér, mint a ritka forint."
+  },
+  {
+   "id": "puzzle_360",
+   "category": "PROVERB",
+   "text": "Amíg nekünk csak fizetgetnek, addig mi is csak dolgozgatunk."
+  },
+  {
+   "id": "puzzle_361",
+   "category": "PROVERB",
+   "text": "Akinek a foga fáj, tartsa a nyelvét rajta."
+  },
+  {
+   "id": "puzzle_362",
+   "category": "PROVERB",
+   "text": "Feni a fogát valamire."
+  },
+  {
+   "id": "puzzle_363",
+   "category": "PROVERB",
+   "text": "Kimutatja a foga fehérjét."
+  },
+  {
+   "id": "puzzle_364",
+   "category": "PROVERB",
+   "text": "Fogjuk meg és vigyétek."
+  },
+  {
+   "id": "puzzle_365",
+   "category": "PROVERB",
+   "text": "Ott szakad a fonal/madzag/kötél, ahol a legvékonyabb."
+  },
+  {
+   "id": "puzzle_366",
+   "category": "PROVERB",
+   "text": "Elment Földvárra deszkát árulni."
+  },
+  {
+   "id": "puzzle_367",
+   "category": "PROVERB",
+   "text": "Amit főztél, edd is meg!"
+  },
+  {
+   "id": "puzzle_368",
+   "category": "PROVERB",
+   "text": "Szégyen a futás, de hasznos."
+  },
+  {
+   "id": "puzzle_369",
+   "category": "PROVERB",
+   "text": "Egyik fülén be, a másikon ki."
+  },
+  {
+   "id": "puzzle_370",
+   "category": "PROVERB",
+   "text": "Se füle, se farka."
+  },
+  {
+   "id": "puzzle_371",
+   "category": "PROVERB",
+   "text": "Ahol füst van, ott tűz is van."
+  },
+  {
+   "id": "puzzle_372",
+   "category": "PROVERB",
+   "text": "Füstbe ment."
+  },
+  {
+   "id": "puzzle_373",
+   "category": "PROVERB",
+   "text": "Nagyobb a füstje, mint a lángja."
+  },
+  {
+   "id": "puzzle_374",
+   "category": "PROVERB",
+   "text": "Senkinek sem repül szájába a sült galamb."
+  },
+  {
+   "id": "puzzle_375",
+   "category": "PROVERB",
+   "text": "Ahol sok a gazda, bolond a szolga."
+  },
+  {
+   "id": "puzzle_376",
+   "category": "PROVERB",
+   "text": "Az okos gazda a kárt is jóra fordítja."
+  },
+  {
+   "id": "puzzle_377",
+   "category": "PROVERB",
+   "text": "Gazda nélkül csinálja a számítást."
+  },
+  {
+   "id": "puzzle_378",
+   "category": "PROVERB",
+   "text": "Gazda szeme hizlalja a jószágot."
+  },
+  {
+   "id": "puzzle_379",
+   "category": "PROVERB",
+   "text": "Elkapta a gépszíj."
+  },
+  {
+   "id": "puzzle_380",
+   "category": "PROVERB",
+   "text": "Mással kapartatja ki a gesztenyét a parázsból."
+  },
+  {
+   "id": "puzzle_381",
+   "category": "PROVERB",
+   "text": "A gombhoz varrja a kabátot."
+  },
+  {
+   "id": "puzzle_382",
+   "category": "PROVERB",
+   "text": "Gúzsba kötve táncol."
+  },
+  {
+   "id": "puzzle_383",
+   "category": "PROVERB",
+   "text": "Gyakorlat teszi a mestert."
+  },
+  {
+   "id": "puzzle_384",
+   "category": "PROVERB",
+   "text": "Gyáva népnek nincs hazája."
+  },
+  {
+   "id": "puzzle_385",
+   "category": "PROVERB",
+   "text": "Gyermek, részeg, bolond mondják az igazat."
+  },
+  {
+   "id": "puzzle_386",
+   "category": "PROVERB",
+   "text": "Meghalt a gyermek, oda a komaság."
+  },
+  {
+   "id": "puzzle_387",
+   "category": "PROVERB",
+   "text": "Kisgyerek - kis gond, nagy gyerek - nagy gond."
+  },
+  {
+   "id": "puzzle_388",
+   "category": "PROVERB",
+   "text": "Nem kell a gyereket a fürdővízzel kiönteni."
+  },
+  {
+   "id": "puzzle_389",
+   "category": "PROVERB",
+   "text": "Néma gyereknek az anyja sem érti a szavát."
+  },
+  {
+   "id": "puzzle_390",
+   "category": "PROVERB",
+   "text": "Tiltott gyümölcs édesebb."
+  },
+  {
+   "id": "puzzle_391",
+   "category": "PROVERB",
+   "text": "Nincs a hadban semmi Péter bátya."
+  },
+  {
+   "id": "puzzle_392",
+   "category": "PROVERB",
+   "text": "Szolgálatban a rokonság nem számít."
+  },
+  {
+   "id": "puzzle_393",
+   "category": "PROVERB",
+   "text": "Hosszú haj, rövid ész."
+  },
+  {
+   "id": "puzzle_394",
+   "category": "PROVERB",
+   "text": "A süllyedő hajót elhagyják a patkányok."
+  },
+  {
+   "id": "puzzle_395",
+   "category": "PROVERB",
+   "text": "Egy hajóban eveznek."
+  },
+  {
+   "id": "puzzle_396",
+   "category": "PROVERB",
+   "text": "A nagy hal megeszi a kis halat."
+  },
+  {
+   "id": "puzzle_397",
+   "category": "PROVERB",
+   "text": "Fejétől bűzlik a hal."
+  },
+  {
+   "id": "puzzle_398",
+   "category": "PROVERB",
+   "text": "Halál ellen nincs orvosság."
+  },
+  {
+   "id": "puzzle_399",
+   "category": "PROVERB",
+   "text": "Jó volna halálnak."
+  },
+  {
+   "id": "puzzle_400",
+   "category": "PROVERB",
+   "text": "Sokat hallj, láss, keveset szólj."
+  },
+  {
+   "id": "puzzle_401",
+   "category": "PROVERB",
+   "text": "Amiről hallgatunk, az nincs is."
+  },
+  {
+   "id": "puzzle_402",
+   "category": "PROVERB",
+   "text": "A hallgatás beleegyezés."
+  },
+  {
+   "id": "puzzle_403",
+   "category": "PROVERB",
+   "text": "Nem lesz belőle énekes halott."
+  },
+  {
+   "id": "puzzle_405",
+   "category": "PROVERB",
+   "text": "A harag rossz tanácsadó."
+  },
+  {
+   "id": "puzzle_406",
+   "category": "PROVERB",
+   "text": "A mai haragod halaszd holnapra."
+  },
+  {
+   "id": "puzzle_407",
+   "category": "PROVERB",
+   "text": "Nem zörög a haraszt, ha nem fúj a szél."
+  },
+  {
+   "id": "puzzle_408",
+   "category": "PROVERB",
+   "text": "Három a magyar igazság."
+  },
+  {
+   "id": "puzzle_409",
+   "category": "PROVERB",
+   "text": "Addig hántsd a hársfát, míg hámlik."
+  },
+  {
+   "id": "puzzle_410",
+   "category": "PROVERB",
+   "text": "Addig üsd a vasat, míg meleg."
+  },
+  {
+   "id": "puzzle_411",
+   "category": "PROVERB",
+   "text": "Üres hasnak nem elég a szép szó."
+  },
+  {
+   "id": "puzzle_412",
+   "category": "PROVERB",
+   "text": "Akkor lássam, amikor a hátam közepét."
+  },
+  {
+   "id": "puzzle_413",
+   "category": "PROVERB",
+   "text": "A határ a csillagos ég."
+  },
+  {
+   "id": "puzzle_414",
+   "category": "PROVERB",
+   "text": "Mindennek van határa."
+  },
+  {
+   "id": "puzzle_415",
+   "category": "PROVERB",
+   "text": "Ahány ház, annyi szokás."
+  },
+  {
+   "id": "puzzle_416",
+   "category": "PROVERB",
+   "text": "Amit a ház ellop, elő is adja."
+  },
+  {
+   "id": "puzzle_417",
+   "category": "PROVERB",
+   "text": "Sok ház ég belül, de nem látszik kívül."
+  },
+  {
+   "id": "puzzle_418",
+   "category": "PROVERB",
+   "text": "Az én házam az én váram."
+  },
+  {
+   "id": "puzzle_419",
+   "category": "PROVERB",
+   "text": "Mindenki a maga háza előtt söpörjön."
+  },
+  {
+   "id": "puzzle_420",
+   "category": "PROVERB",
+   "text": "Háztűznézőbe megy."
+  },
+  {
+   "id": "puzzle_421",
+   "category": "PROVERB",
+   "text": "Aki hazudik, az lop is."
+  },
+  {
+   "id": "puzzle_422",
+   "category": "PROVERB",
+   "text": "Aki egyszer hazudni mer, többet hitelt nem érdemel."
+  },
+  {
+   "id": "puzzle_423",
+   "category": "PROVERB",
+   "text": "Úgy hazudik, mintha könyvből olvasná."
+  },
+  {
+   "id": "puzzle_424",
+   "category": "PROVERB",
+   "text": "A hazugot hamarabb utolérik, mint a sánta kutyát."
+  },
+  {
+   "id": "puzzle_425",
+   "category": "PROVERB",
+   "text": "Akkor se hisznek a hazugnak, mikor igazat mond."
+  },
+  {
+   "id": "puzzle_426",
+   "category": "PROVERB",
+   "text": "Hegy heggyel nem találkozik, de ember emberrel igen."
+  },
+  {
+   "id": "puzzle_427",
+   "category": "PROVERB",
+   "text": "Csak az nem követ el hibát, aki nem dolgozik."
+  },
+  {
+   "id": "puzzle_428",
+   "category": "PROVERB",
+   "text": "Vannak még hibák."
+  },
+  {
+   "id": "puzzle_429",
+   "category": "PROVERB",
+   "text": "A rossz hír szárnyon jár, a jó alig kullog."
+  },
+  {
+   "id": "puzzle_430",
+   "category": "PROVERB",
+   "text": "Aki könnyen hisz, könnyen csalatkozik."
+  },
+  {
+   "id": "puzzle_431",
+   "category": "PROVERB",
+   "text": "Hol van már a tavalyi hó?"
+  },
+  {
+   "id": "puzzle_432",
+   "category": "PROVERB",
+   "text": "Tele van a hócipője."
+  },
+  {
+   "id": "puzzle_433",
+   "category": "PROVERB",
+   "text": "A hóhért akasztják."
+  },
+  {
+   "id": "puzzle_434",
+   "category": "PROVERB",
+   "text": "Holló a hollónak nem vájja ki a szemét."
+  },
+  {
+   "id": "puzzle_435",
+   "category": "PROVERB",
+   "text": "Ki tudja, mit hoz a holnap."
+  },
+  {
+   "id": "puzzle_436",
+   "category": "PROVERB",
+   "text": "A holtakról vagy jót vagy semmit."
+  },
+  {
+   "id": "puzzle_437",
+   "category": "PROVERB",
+   "text": "Egyszer hopp, másszor kopp."
+  },
+  {
+   "id": "puzzle_438",
+   "category": "PROVERB",
+   "text": "Üres hordó jobban kong."
+  },
+  {
+   "id": "puzzle_439",
+   "category": "PROVERB",
+   "text": "Olcsó húsnak híg a leve."
+  },
+  {
+   "id": "puzzle_440",
+   "category": "PROVERB",
+   "text": "Az idő eljár, senkire nem vár."
+  },
+  {
+   "id": "puzzle_441",
+   "category": "PROVERB",
+   "text": "Az idő pénz."
+  },
+  {
+   "id": "puzzle_442",
+   "category": "PROVERB",
+   "text": "Aki időt nyer, életet nyer."
+  },
+  {
+   "id": "puzzle_443",
+   "category": "PROVERB",
+   "text": "Mindennek megvan a maga ideje."
+  },
+  {
+   "id": "puzzle_444",
+   "category": "PROVERB",
+   "text": "Mondj/szólj igazat, betörik a fejed."
+  },
+  {
+   "id": "puzzle_445",
+   "category": "PROVERB",
+   "text": "Borban az igazság."
+  },
+  {
+   "id": "puzzle_446",
+   "category": "PROVERB",
+   "text": "Az igazságot nem lehet véka alá rejteni."
+  },
+  {
+   "id": "puzzle_447",
+   "category": "PROVERB",
+   "text": "Aki sokat ígér, keveset ad."
+  },
+  {
+   "id": "puzzle_448",
+   "category": "PROVERB",
+   "text": "Az ígéret szép szó, ha megtartják úgy jó."
+  },
+  {
+   "id": "puzzle_449",
+   "category": "PROVERB",
+   "text": "Ígéretekkel tele a padlás."
+  },
+  {
+   "id": "puzzle_450",
+   "category": "PROVERB",
+   "text": "Elegem van az ígéretekből."
+  },
+  {
+   "id": "puzzle_451",
+   "category": "PROVERB",
+   "text": "Ami téged nem illet, ne törd azon a fejedet."
+  },
+  {
+   "id": "puzzle_452",
+   "category": "PROVERB",
+   "text": "Csak az imádság tartja benne a lelket."
+  },
+  {
+   "id": "puzzle_453",
+   "category": "PROVERB",
+   "text": "Akinek nem inge, ne vegye magára."
+  },
+  {
+   "id": "puzzle_454",
+   "category": "PROVERB",
+   "text": "Ingednek se higgy."
+  },
+  {
+   "id": "puzzle_455",
+   "category": "PROVERB",
+   "text": "Ha nincs íred és szelencéd, miért teszed magad borbéllyá?"
+  },
+  {
+   "id": "puzzle_456",
+   "category": "PROVERB",
+   "text": "Jobb száz irigy, mint egy szánó."
+  },
+  {
+   "id": "puzzle_457",
+   "category": "PROVERB",
+   "text": "Akinek az Isten hivatalt ad, észt is ad hozzá."
+  },
+  {
+   "id": "puzzle_458",
+   "category": "PROVERB",
+   "text": "Akinek Isten valamit ad, ember el nem veheti."
+  },
+  {
+   "id": "puzzle_459",
+   "category": "PROVERB",
+   "text": "Az Isten/Krisztus urunk is kitért a részeg ember elől."
+  },
+  {
+   "id": "puzzle_460",
+   "category": "PROVERB",
+   "text": "Az Isten se tehet mindennek eleget."
+  },
+  {
+   "id": "puzzle_461",
+   "category": "PROVERB",
+   "text": "Az Isten sem siet, sem késik."
+  },
+  {
+   "id": "puzzle_462",
+   "category": "PROVERB",
+   "text": "Felvitte az Isten a dolgát."
+  },
+  {
+   "id": "puzzle_463",
+   "category": "PROVERB",
+   "text": "Isten malmai lassan őrölnek, de biztosan."
+  },
+  {
+   "id": "puzzle_464",
+   "category": "PROVERB",
+   "text": "Isten nem ver bottal."
+  },
+  {
+   "id": "puzzle_465",
+   "category": "PROVERB",
+   "text": "Megfogta az Isten lábát."
+  },
+  {
+   "id": "puzzle_466",
+   "category": "PROVERB",
+   "text": "Nem ismer se Istent, se embert."
+  },
+  {
+   "id": "puzzle_467",
+   "category": "PROVERB",
+   "text": "Segíts magadon, az Isten is megsegít."
+  },
+  {
+   "id": "puzzle_468",
+   "category": "PROVERB",
+   "text": "Olyan hosszú, mint a Szent Iván éneke."
+  },
+  {
+   "id": "puzzle_469",
+   "category": "PROVERB",
+   "text": "Ízlések és pofonok különbözők."
+  },
+  {
+   "id": "puzzle_470",
+   "category": "PROVERB",
+   "text": "A jég hátán is megél."
+  },
+  {
+   "id": "puzzle_471",
+   "category": "PROVERB",
+   "text": "A jó elnyeri méltó büntetését."
+  },
+  {
+   "id": "puzzle_472",
+   "category": "PROVERB",
+   "text": "Minden jó, ha a vége jó."
+  },
+  {
+   "id": "puzzle_473",
+   "category": "PROVERB",
+   "text": "Mindenütt jó, de legjobb otthon."
+  },
+  {
+   "id": "puzzle_474",
+   "category": "PROVERB",
+   "text": "Minden jóban van valami rossz."
+  },
+  {
+   "id": "puzzle_475",
+   "category": "PROVERB",
+   "text": "Jóból is megárt a sok."
+  },
+  {
+   "id": "puzzle_476",
+   "category": "PROVERB",
+   "text": "Amit jókedvvel teszel, nem esik nehezedre."
+  },
+  {
+   "id": "puzzle_477",
+   "category": "PROVERB",
+   "text": "Minden úgy van jól, ahogy van."
+  },
+  {
+   "id": "puzzle_478",
+   "category": "PROVERB",
+   "text": "Ne csak tudd a jót, hanem tedd is."
+  },
+  {
+   "id": "puzzle_479",
+   "category": "PROVERB",
+   "text": "Jótett helyébe jót ne várj."
+  },
+  {
+   "id": "puzzle_480",
+   "category": "PROVERB",
+   "text": "Jótett helyébe jót várj."
+  },
+  {
+   "id": "puzzle_481",
+   "category": "PROVERB",
+   "text": "Ha jöttök, lesztek, ha hoztok, esztek."
+  },
+  {
+   "id": "puzzle_482",
+   "category": "PROVERB",
+   "text": "Jöjjön, aminek jönni kell."
+  },
+  {
+   "id": "puzzle_483",
+   "category": "PROVERB",
+   "text": "Amit szabad Jupiternek, nem szabad azt az ökörnek."
+  },
+  {
+   "id": "puzzle_484",
+   "category": "PROVERB",
+   "text": "Kabátügybe keveredett."
+  },
+  {
+   "id": "puzzle_485",
+   "category": "PROVERB",
+   "text": "A káder nem vész el, csak átalakul."
+  },
+  {
+   "id": "puzzle_486",
+   "category": "PROVERB",
+   "text": "A kákán is csomót keres."
+  },
+  {
+   "id": "puzzle_487",
+   "category": "PROVERB",
+   "text": "Minden kakas úr a maga szemétdombján."
+  },
+  {
+   "id": "puzzle_488",
+   "category": "PROVERB",
+   "text": "Nem lehet mindent egy kalap alá venni."
+  },
+  {
+   "id": "puzzle_489",
+   "category": "PROVERB",
+   "text": "Kinek milyen kalapja van, olyannal köszön."
+  },
+  {
+   "id": "puzzle_490",
+   "category": "PROVERB",
+   "text": "Üres kalász fenn tartja a fejét."
+  },
+  {
+   "id": "puzzle_491",
+   "category": "PROVERB",
+   "text": "Üres kamrának bolond a gazdasszonya."
+  },
+  {
+   "id": "puzzle_492",
+   "category": "PROVERB",
+   "text": "Megfojtaná egy kanál vízben."
+  },
+  {
+   "id": "puzzle_493",
+   "category": "PROVERB",
+   "text": "Minden lében kanál."
+  },
+  {
+   "id": "puzzle_494",
+   "category": "PROVERB",
+   "text": "Egy kaptafára húz mindent."
+  },
+  {
+   "id": "puzzle_495",
+   "category": "PROVERB",
+   "text": "Nincs az a kár, mely valakinek ne használna."
+  },
+  {
+   "id": "puzzle_496",
+   "category": "PROVERB",
+   "text": "Fekete karácsony, fehér húsvét."
+  },
+  {
+   "id": "puzzle_497",
+   "category": "PROVERB",
+   "text": "Ha rövid a kardod, toldd meg egy lépéssel."
+  },
+  {
+   "id": "puzzle_498",
+   "category": "PROVERB",
+   "text": "Két éles kard nem fér meg egy hüvelyben."
+  },
+  {
+   "id": "puzzle_499",
+   "category": "PROVERB",
+   "text": "Megy, mint a karikacsapás."
+  },
+  {
+   "id": "puzzle_500",
+   "category": "PROVERB",
+   "text": "Nyílt kártyákkal játszik."
+  },
+  {
+   "id": "puzzle_501",
+   "category": "PROVERB",
+   "text": "Kinek egyszer megégette száját a kása, az aludttejet is megfújja."
+  },
+  {
+   "id": "puzzle_502",
+   "category": "PROVERB",
+   "text": "Nem eszik a kását/levest olyan forrón, ahogy főzik."
+  },
+  {
+   "id": "puzzle_503",
+   "category": "PROVERB",
+   "text": "Könnyű Katit táncba vinni."
+  },
+  {
+   "id": "puzzle_504",
+   "category": "PROVERB",
+   "text": "Kazalban tűt keres."
+  },
+  {
+   "id": "puzzle_505",
+   "category": "PROVERB",
+   "text": "A kecske is jóllakik és a káposzta is megmarad."
+  },
+  {
+   "id": "puzzle_506",
+   "category": "PROVERB",
+   "text": "A kecske se menne a vásárra, ha nem hajtanák."
+  },
+  {
+   "id": "puzzle_507",
+   "category": "PROVERB",
+   "text": "A vén kecske is megnyalja a sót."
+  },
+  {
+   "id": "puzzle_508",
+   "category": "PROVERB",
+   "text": "Úgy szereti, mint a kecske a kést."
+  },
+  {
+   "id": "puzzle_509",
+   "category": "PROVERB",
+   "text": "Kecskére bízza a káposztát."
+  },
+  {
+   "id": "puzzle_510",
+   "category": "PROVERB",
+   "text": "Iszik, mint a kefekötő."
+  },
+  {
+   "id": "puzzle_511",
+   "category": "PROVERB",
+   "text": "Összeköti a kellemest a hasznossal."
+  },
+  {
+   "id": "puzzle_512",
+   "category": "PROVERB",
+   "text": "Felírjuk a kéménybe korommal."
+  },
+  {
+   "id": "puzzle_513",
+   "category": "PROVERB",
+   "text": "Kenyértörésre került a dolog."
+  },
+  {
+   "id": "puzzle_514",
+   "category": "PROVERB",
+   "text": "Amilyen a kérdés, olyan a felelet."
+  },
+  {
+   "id": "puzzle_515",
+   "category": "PROVERB",
+   "text": "Jobb kétszer kérdezni, mint egyszer hibázni."
+  },
+  {
+   "id": "puzzle_516",
+   "category": "PROVERB",
+   "text": "A kerék is jobban forog, ha kenik."
+  },
+  {
+   "id": "puzzle_517",
+   "category": "PROVERB",
+   "text": "Aki keres, talál."
+  },
+  {
+   "id": "puzzle_518",
+   "category": "PROVERB",
+   "text": "Leszedi róla keresztvizet."
+  },
+  {
+   "id": "puzzle_519",
+   "category": "PROVERB",
+   "text": "Ami késik, nem múlik."
+  },
+  {
+   "id": "puzzle_520",
+   "category": "PROVERB",
+   "text": "Késő sütve."
+  },
+  {
+   "id": "puzzle_522",
+   "category": "PROVERB",
+   "text": "Jobb későn, mint soha."
+  },
+  {
+   "id": "puzzle_523",
+   "category": "PROVERB",
+   "text": "Megtanítlak kesztyűbe dudálni."
+  },
+  {
+   "id": "puzzle_524",
+   "category": "PROVERB",
+   "text": "Kéz kezet mos."
+  },
+  {
+   "id": "puzzle_525",
+   "category": "PROVERB",
+   "text": "Nem tudja a jobb kéz, mit csinál a bal."
+  },
+  {
+   "id": "puzzle_526",
+   "category": "PROVERB",
+   "text": "Sok kéz hamar kész."
+  },
+  {
+   "id": "puzzle_527",
+   "category": "PROVERB",
+   "text": "Mossa a kezét."
+  },
+  {
+   "id": "puzzle_528",
+   "category": "PROVERB",
+   "text": "Jó kezdet fél siker."
+  },
+  {
+   "id": "puzzle_529",
+   "category": "PROVERB",
+   "text": "Minden kezdet nehéz."
+  },
+  {
+   "id": "puzzle_530",
+   "category": "PROVERB",
+   "text": "A kibicnek semmi sem drága."
+  },
+  {
+   "id": "puzzle_531",
+   "category": "PROVERB",
+   "text": "Sok kicsi sokra megy."
+  },
+  {
+   "id": "puzzle_532",
+   "category": "PROVERB",
+   "text": "Kicsire nem adunk, a nagy meg nem számít."
+  },
+  {
+   "id": "puzzle_533",
+   "category": "PROVERB",
+   "text": "Jó kifogás sose rossz."
+  },
+  {
+   "id": "puzzle_534",
+   "category": "PROVERB",
+   "text": "Kit a kígyó megcsíp, a gyíktól is fél."
+  },
+  {
+   "id": "puzzle_535",
+   "category": "PROVERB",
+   "text": "Kígyót-békát kiált rá."
+  },
+  {
+   "id": "puzzle_536",
+   "category": "PROVERB",
+   "text": "Pünkösdi királyság."
+  },
+  {
+   "id": "puzzle_537",
+   "category": "PROVERB",
+   "text": "Bujkál bennem a kisördög."
+  },
+  {
+   "id": "puzzle_538",
+   "category": "PROVERB",
+   "text": "Amit nem kívánsz magadnak, te se tedd embertársadnak."
+  },
+  {
+   "id": "puzzle_539",
+   "category": "PROVERB",
+   "text": "A kivétel erősíti a szabályt."
+  },
+  {
+   "id": "puzzle_540",
+   "category": "PROVERB",
+   "text": "Jó a hosszú kolbász és a rövid prédikáció."
+  },
+  {
+   "id": "puzzle_541",
+   "category": "PROVERB",
+   "text": "Szemérmes koldusnak üres a táskája."
+  },
+  {
+   "id": "puzzle_542",
+   "category": "PROVERB",
+   "text": "Kolumbusz tojása."
+  },
+  {
+   "id": "puzzle_543",
+   "category": "PROVERB",
+   "text": "Kopár helyen kereskedel."
+  },
+  {
+   "id": "puzzle_544",
+   "category": "PROVERB",
+   "text": "Kopaszt borotvál."
+  },
+  {
+   "id": "puzzle_545",
+   "category": "PROVERB",
+   "text": "Borsót hány a falra."
+  },
+  {
+   "id": "puzzle_546",
+   "category": "PROVERB",
+   "text": "Aki korpa közé keveredik, megeszik a disznók."
+  },
+  {
+   "id": "puzzle_547",
+   "category": "PROVERB",
+   "text": "Addig jár a korsó a kútra, míg el nem törik."
+  },
+  {
+   "id": "puzzle_548",
+   "category": "PROVERB",
+   "text": "Kovács kovácsra irigykedik."
+  },
+  {
+   "id": "puzzle_549",
+   "category": "PROVERB",
+   "text": "Nagy kő esett le a szívéről."
+  },
+  {
+   "id": "puzzle_550",
+   "category": "PROVERB",
+   "text": "Nem mohosodik az a kő meg, melyet gyakran mozgatnak."
+  },
+  {
+   "id": "puzzle_551",
+   "category": "PROVERB",
+   "text": "Ha megdobnak kővel, dobd vissza kenyérrel."
+  },
+  {
+   "id": "puzzle_552",
+   "category": "PROVERB",
+   "text": "Egy követ fújnak."
+  },
+  {
+   "id": "puzzle_553",
+   "category": "PROVERB",
+   "text": "Minden követ megmozgat."
+  },
+  {
+   "id": "puzzle_554",
+   "category": "PROVERB",
+   "text": "Kölcsön kenyér visszajár."
+  },
+  {
+   "id": "puzzle_555",
+   "category": "PROVERB",
+   "text": "Baj van Köpecen."
+  },
+  {
+   "id": "puzzle_556",
+   "category": "PROVERB",
+   "text": "Köpönyeget fordít."
+  },
+  {
+   "id": "puzzle_557",
+   "category": "PROVERB",
+   "text": "Körmére ég a munka/dolog."
+  },
+  {
+   "id": "puzzle_558",
+   "category": "PROVERB",
+   "text": "Ha minden kötél szakad."
+  },
+  {
+   "id": "puzzle_559",
+   "category": "PROVERB",
+   "text": "Kinek Krisztus a barátja, könnyen üdvözül."
+  },
+  {
+   "id": "puzzle_560",
+   "category": "PROVERB",
+   "text": "Krisztus koporsóját sem őrizték ingyen."
+  },
+  {
+   "id": "puzzle_561",
+   "category": "PROVERB",
+   "text": "Elmehetsz Kukutyinba zabot hegyezni."
+  },
+  {
+   "id": "puzzle_562",
+   "category": "PROVERB",
+   "text": "Kaparj kurta, neked is lesz."
+  },
+  {
+   "id": "puzzle_563",
+   "category": "PROVERB",
+   "text": "A kutya ugat, a karaván halad."
+  },
+  {
+   "id": "puzzle_564",
+   "category": "PROVERB",
+   "text": "Amelyik kutya ugat, az nem harap."
+  },
+  {
+   "id": "puzzle_565",
+   "category": "PROVERB",
+   "text": "Egyik kutya, másik eb."
+  },
+  {
+   "id": "puzzle_566",
+   "category": "PROVERB",
+   "text": "Itt van a kutya elásva."
+  },
+  {
+   "id": "puzzle_567",
+   "category": "PROVERB",
+   "text": "Jobb az élő kutya a holt oroszlánnál."
+  },
+  {
+   "id": "puzzle_568",
+   "category": "PROVERB",
+   "text": "Kutya-macska barátság."
+  },
+  {
+   "id": "puzzle_569",
+   "category": "PROVERB",
+   "text": "Leforrázott kutya az esőtől is fél."
+  },
+  {
+   "id": "puzzle_570",
+   "category": "PROVERB",
+   "text": "Nemcsak egy tarka kutya van a világon."
+  },
+  {
+   "id": "puzzle_571",
+   "category": "PROVERB",
+   "text": "Vörös kutya, vörös ló, vörös ember egy se jó."
+  },
+  {
+   "id": "puzzle_572",
+   "category": "PROVERB",
+   "text": "Kutyából nem lesz szalonna."
+  },
+  {
+   "id": "puzzle_573",
+   "category": "PROVERB",
+   "text": "A mi kutyánk kölyke."
+  },
+  {
+   "id": "puzzle_574",
+   "category": "PROVERB",
+   "text": "Amely kutyát meg akarnak ölni, veszett nevét költik."
+  },
+  {
+   "id": "puzzle_575",
+   "category": "PROVERB",
+   "text": "Kutyaharapást a szőrivel gyógyítják."
+  },
+  {
+   "id": "puzzle_576",
+   "category": "PROVERB",
+   "text": "Kutyaugatás nem hallatszik a mennybe."
+  }
+ ]
+}
