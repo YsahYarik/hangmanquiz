@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { BABELGRAM_LANGS, CONFIG_LIMITS, LANGUAGES, type LangCode, type MatchConfig } from '@hq/engine';
@@ -40,12 +41,39 @@ function Options<T extends number>(props: {
   );
 }
 
+/** Értékösszevetés; a listáknál a sorrend nem számít (a szerver rendezi). */
+function sameValue(a: unknown, b: unknown): boolean {
+  if (Array.isArray(a) && Array.isArray(b)) return JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
 export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () => void }) {
   const s = room.state;
   const meId = s.you?.playerId ?? null;
   const isHost = meId === s.hostId;
-  const cfg = s.config;
-  const set = (config: Partial<MatchConfig>) => connection.send({ t: 'update_config', config });
+  // Helyi, még vissza nem igazolt módosítások: gyors egymás utáni kattintásnál
+  // ne a régi szerverállapotból számoljuk a következőt (különben visszaáll).
+  const [draft, setDraft] = useState<Partial<MatchConfig>>({});
+  useEffect(() => {
+    setDraft((d) => {
+      const left: Partial<MatchConfig> = {};
+      for (const [k, v] of Object.entries(d)) {
+        if (!sameValue(v, (s.config as unknown as Record<string, unknown>)[k])) (left as Record<string, unknown>)[k] = v;
+      }
+      return Object.keys(left).length === Object.keys(d).length ? d : left;
+    });
+  }, [s.config]);
+  // Ha a szerver elutasította a módosítást, pár másodperc után a szerverállapot érvényes.
+  useEffect(() => {
+    if (!Object.keys(draft).length) return;
+    const t = setTimeout(() => setDraft({}), 3000);
+    return () => clearTimeout(t);
+  }, [draft]);
+  const cfg: MatchConfig = { ...s.config, ...draft };
+  const set = (config: Partial<MatchConfig>) => {
+    setDraft((d) => ({ ...d, ...config }));
+    connection.send({ t: 'update_config', config });
+  };
   const connected = s.players.filter((p) => p.presence === 'connected').length;
   const link = joinLink(room.code);
 
