@@ -1,7 +1,7 @@
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { parseClientMessage } from '@hq/protocol';
-import { Hub, type ClientConn, type HubOptions } from './hub.js';
+import { Hub, type ClientConn, type HubOptions } from './hub';
 
 export interface ServerOptions extends HubOptions {
   port: number;

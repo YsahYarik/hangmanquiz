@@ -2,8 +2,8 @@ import type { ServerMessage, RoomSnapshot } from '@hq/protocol';
 import { parseClientMessage } from '@hq/protocol';
 import type { ScoreTable } from '@hq/engine';
 import { HU_ALPHABET } from '@hq/engine';
-import { Hub, type ClientConn } from '../src/hub.js';
-import type { Timing } from '../src/room.js';
+import { Hub, type ClientConn } from '../src/hub';
+import type { Timing } from '../src/room';
 
 export const scoreTable: ScoreTable = {
   version: 't',

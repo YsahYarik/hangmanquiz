@@ -1,5 +1,5 @@
 import type { Puzzle, ScoreTable } from '@hq/engine';
-import { validatePuzzles, type Issue, type ValidationOptions, DEFAULT_VALIDATION } from './validate.js';
+import { validatePuzzles, type Issue, type ValidationOptions, DEFAULT_VALIDATION } from './validate';
 
 export interface ContentSeed {
   contentVersion: string;

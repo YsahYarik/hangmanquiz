@@ -27,7 +27,7 @@ import {
   type MatchState,
   type Puzzle,
   type ScoreTable,
-} from '../src/index.js';
+} from '../src/index';
 
 const SCORES: ScoreTable = {
   version: 'test',

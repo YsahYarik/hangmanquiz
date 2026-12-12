@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "Akasztófa Bajnokság",
+    "slug": "hangmanquiz",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.artifictiongames.hangmanquiz",
+      "associatedDomains": [
+        "applinks:hangmanquiz.artifictiongames.com"
+      ],
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FBF6EA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.artifictiongames.hangmanquiz",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "hangmanquiz.artifictiongames.com",
+              "pathPrefix": "/j"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro",
+      "name": "Akasztófa Bajnokság",
+      "themeColor": "#127A6A",
+      "backgroundColor": "#FBF6EA"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "scheme": "hangmanquiz",
+    "backgroundColor": "#FBF6EA",
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "serverUrl": "",
+      "publicWebUrl": "https://hangmanquiz.artifictiongames.com"
+    }
+  }
+}

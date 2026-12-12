@@ -1,4 +1,4 @@
-import { isGuessable, normalizeChar, splitChars } from './alphabet.js';
+import { isGuessable, normalizeChar, splitChars } from './alphabet';
 
 /**
  * Egy maszkolt karakterhely.

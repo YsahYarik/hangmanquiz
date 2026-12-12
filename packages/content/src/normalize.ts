@@ -1,6 +1,6 @@
 import type { Helper, Puzzle, ScoreTable } from '@hq/engine';
 import { normalizeChar } from '@hq/engine';
-import { parseCsv } from './csv.js';
+import { parseCsv } from './csv';
 
 /** Szöveg tisztítása: NFC, szélek levágása, többszörös szóköz összevonása. */
 export function cleanText(text: string): string {

@@ -17,3 +17,25 @@ services:
       - key: ALLOWED_ORIGINS
         # Vesszővel elválasztva. Üresen minden origin engedélyezett (csak fejlesztéshez).
         value: https://hangmanquiz.artifictiongames.com
+
+  # Webes kliens (statikus oldal, ingyenes). Egyedi domain: hangmanquiz.artifictiongames.com
+  - type: web
+    name: hangmanquiz-web
+    runtime: static
+    branch: main
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @hq/client build:web
+    staticPublishPath: apps/client/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: EXPO_OFFLINE
+        value: "1"
+      - key: EXPO_PUBLIC_SERVER_URL
+        value: wss://hangmanquiz-server.onrender.com/ws
+      - key: EXPO_PUBLIC_WEB_URL
+        value: https://hangmanquiz.artifictiongames.com
+    routes:
+      # Egyoldalas alkalmazás: /j/KÓD, /d/KÓD, /room/KÓD az index.html-re mutat.
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,6 +1,6 @@
 import { BUNDLED_SEED } from '@hq/content';
-import { DEFAULT_TIMING } from './room.js';
-import { startServer } from './server.js';
+import { DEFAULT_TIMING } from './room';
+import { startServer } from './server';
 
 const port = Number(process.env.PORT ?? 8787);
 const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? '')

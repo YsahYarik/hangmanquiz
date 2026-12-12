@@ -1,5 +1,5 @@
-import { lettersOf, maskText, type MaskCell } from './text.js';
-import { canPick, currentPuzzle, isSeated, standings, winners, type Standing } from './match.js';
+import { lettersOf, maskText, type MaskCell } from './text';
+import { canPick, currentPuzzle, isSeated, standings, winners, type Standing } from './match';
 import type {
   MatchConfig,
   MatchEndReason,
@@ -9,7 +9,7 @@ import type {
   RoundEndReason,
   RoundRole,
   TickResult,
-} from './types.js';
+} from './types';
 
 /**
  * A kliensnek küldhető nyilvános állapot. Nem tartalmaz megfejtést, rejtett helpert,
@@ -77,7 +77,7 @@ function viewPuzzle(p: Puzzle, revealed: ReadonlySet<string>): PublicPuzzleView 
 }
 
 export function publicView(
-  state: import('./types.js').MatchState,
+  state: import('./types').MatchState,
   viewerId: string | null,
 ): PublicState {
   const puzzle = currentPuzzle(state);

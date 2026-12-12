@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PROTOCOL_VERSION } from '@hq/protocol';
-import { Hub } from '../src/hub.js';
-import { content, FakeConn, timing } from './helpers.js';
+import { Hub } from '../src/hub';
+import { content, FakeConn, timing } from './helpers';
 
 let hub: Hub;
 

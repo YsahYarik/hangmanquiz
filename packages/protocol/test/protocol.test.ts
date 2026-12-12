@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isValidRoomCode, normalizeRoomCode, parseClientMessage, ROOM_CODE_ALPHABET } from '../src/index.js';
+import { isValidRoomCode, normalizeRoomCode, parseClientMessage, ROOM_CODE_ALPHABET } from '../src/index';
 
 describe('parseClientMessage', () => {
   it('elfogad érvényes üzeneteket', () => {

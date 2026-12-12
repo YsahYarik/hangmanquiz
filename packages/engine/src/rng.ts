@@ -1,4 +1,4 @@
-import type { Rng } from './types.js';
+import type { Rng } from './types';
 
 /** Mulberry32: kicsi, gyors, seedelhető véletlenforrás a reprodukálható sorsoláshoz. */
 export function seededRng(seed: number): Rng {

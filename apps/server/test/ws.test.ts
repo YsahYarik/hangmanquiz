@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import { PROTOCOL_VERSION, type ServerMessage } from '@hq/protocol';
-import { startServer, type RunningServer } from '../src/server.js';
-import { content } from './helpers.js';
+import { startServer, type RunningServer } from '../src/server';
+import { content } from './helpers';
 
 let server: RunningServer;
 

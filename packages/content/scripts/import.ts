@@ -5,9 +5,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { puzzlesFromCsv, scoreTableFromCsv } from '../src/normalize.js';
-import { buildSeed } from '../src/seed.js';
-import { summarize, validateScoreTable } from '../src/validate.js';
+import { puzzlesFromCsv, scoreTableFromCsv } from '../src/normalize';
+import { buildSeed } from '../src/seed';
+import { summarize, validateScoreTable } from '../src/validate';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 const CONTENT_VERSION = 'hu-test-2026.12.1';

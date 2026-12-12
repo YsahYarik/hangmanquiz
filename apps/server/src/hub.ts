@@ -9,8 +9,8 @@ import {
   type ServerMessage,
 } from '@hq/protocol';
 import type { MatchConfig } from '@hq/engine';
-import { checkAvatar, checkName } from './moderation.js';
-import { Room, RoomError, type ContentSource, type Conn, type Timing } from './room.js';
+import { checkAvatar, checkName } from './moderation';
+import { Room, RoomError, type ContentSource, type Conn, type Timing } from './room';
 
 /**
  * Munkamenet: a kliens eszközén tárolt token azonosítja. Újracsatlakozáskor

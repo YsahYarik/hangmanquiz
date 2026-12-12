@@ -1,5 +1,5 @@
-import { isGuessable, normalizeChar } from './alphabet.js';
-import { countChar, isFullyRevealed, lettersOf } from './text.js';
+import { isGuessable, normalizeChar } from './alphabet';
+import { countChar, isFullyRevealed, lettersOf } from './text';
 import {
   CONFIG_LIMITS,
   DEFAULT_CONFIG,
@@ -15,7 +15,7 @@ import {
   type ScoreTable,
   type TickOutcome,
   type TickResult,
-} from './types.js';
+} from './types';
 
 /*
  * Állapotgép. A függvények a kapott állapotot helyben módosítják, és minden

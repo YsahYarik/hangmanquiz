@@ -1,6 +1,6 @@
 import type { Puzzle, ScoreTable } from '@hq/engine';
 import { HU_ALPHABET, isGuessable, isLetter, splitChars } from '@hq/engine';
-import { CATEGORY_CODES } from './categories.js';
+import { CATEGORY_CODES } from './categories';
 
 export type Severity = 'error' | 'warning';
 

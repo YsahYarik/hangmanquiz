@@ -1,5 +1,5 @@
-import { shuffle } from './rng.js';
-import type { Puzzle, Rng } from './types.js';
+import { shuffle } from './rng';
+import type { Puzzle, Rng } from './types';
 
 /**
  * Feladványsorsolás: kategóriánként közel egyenletes elosztás, kategórián belül véletlen.

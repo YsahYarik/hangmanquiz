@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HU_ALPHABET } from '@hq/engine';
-import { BUNDLED_SEED, parseCsv, puzzlesFromCsv, validatePuzzles, validateScoreTable } from '../src/index.js';
+import { BUNDLED_SEED, parseCsv, puzzlesFromCsv, validatePuzzles, validateScoreTable } from '../src/index';
 
 describe('csv', () => {
   it('idézőjeles mezőket és beágyazott vesszőt kezel', () => {
