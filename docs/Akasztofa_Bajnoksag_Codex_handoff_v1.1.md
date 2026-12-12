@@ -306,7 +306,7 @@ Bot elleni gyakorlás, külön párbajmód és rangsorolt szabályrendszer, szá
 
 ## 16. Kiegészítés v1.1 után: név és játékmódok (döntések)
 
-**Név:** a játék nemzetközi neve **Babelgram** (egy m-mel). A HANGMAN és a SCRABBLE betűiből kirakott név; a Bábel-utalás a többnyelvű játékmódot jelzi. Az áruházi alcím nyelvenként lokalizált (pl. „Babelgram – Akasztófa Bajnokság”). Külön domain és védjegy egyelőre nincs: a játék a `hangmanquiz.artifictiongames.com` alatt fut, az Artifiction csatornáin promotálva; védjegy és saját domain a játék sikere esetén. A csomagazonosító (`com.artifictiongames.…`) az első áruházi feltöltés előtt véglegesítendő.
+**Név:** a játék nemzetközi neve **Babelgram** (egy m-mel). A HANGMAN és a SCRABBLE betűiből kirakott név; a Bábel-utalás a többnyelvű játékmódot jelzi. Az áruházi alcím nyelvenként lokalizált (pl. „Babelgram – Akasztófa Bajnokság”). Külön domain és védjegy egyelőre nincs: a játék a `babelgram.artifictiongames.com` alatt fut, az Artifiction csatornáin promotálva; védjegy és saját domain a játék sikere esetén. A csomagazonosító (`com.artifictiongames.…`) az első áruházi feltöltés előtt véglegesítendő.
 
 **Játékmódok:**
 

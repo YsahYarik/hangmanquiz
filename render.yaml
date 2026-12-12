@@ -19,9 +19,9 @@ services:
         value: "22"
       - key: ALLOWED_ORIGINS
         # A webes kliens címei, vesszővel elválasztva. A mobilalkalmazás nem küld Origin fejlécet.
-        value: https://hangmanquiz.artifictiongames.com,https://hangmanquiz-web.onrender.com
+        value: https://babelgram.artifictiongames.com,https://hangmanquiz-web.onrender.com
 
-  # Webes kliens: statikus oldal (ingyenes). Egyedi domain: hangmanquiz.artifictiongames.com
+  # Webes kliens: statikus oldal (ingyenes). Egyedi domain: babelgram.artifictiongames.com
   - type: web
     name: hangmanquiz-web
     runtime: static
@@ -38,7 +38,7 @@ services:
       - key: EXPO_PUBLIC_SERVER_URL
         value: hangmanquiz-server.onrender.com
       - key: EXPO_PUBLIC_WEB_URL
-        value: https://hangmanquiz.artifictiongames.com
+        value: https://babelgram.artifictiongames.com
     headers:
       - path: /*
         name: X-Frame-Options

@@ -18,7 +18,7 @@ export function publicWebUrl(): string {
   const env = process.env.EXPO_PUBLIC_WEB_URL;
   if (env) return env.replace(/\/$/, '');
   if (Platform.OS === 'web' && typeof window !== 'undefined') return window.location.origin;
-  return extra.publicWebUrl ?? 'https://hangmanquiz.artifictiongames.com';
+  return extra.publicWebUrl ?? 'https://babelgram.artifictiongames.com';
 }
 
 export const joinLink = (code: string) => `${publicWebUrl()}/j/${code}`;

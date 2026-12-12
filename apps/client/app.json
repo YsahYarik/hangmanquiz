@@ -10,7 +10,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.artifictiongames.babelgram",
       "associatedDomains": [
-        "applinks:hangmanquiz.artifictiongames.com"
+        "applinks:babelgram.artifictiongames.com"
       ],
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -32,7 +32,7 @@
           "data": [
             {
               "scheme": "https",
-              "host": "hangmanquiz.artifictiongames.com",
+              "host": "babelgram.artifictiongames.com",
               "pathPrefix": "/j"
             }
           ],
@@ -61,7 +61,7 @@
     },
     "extra": {
       "serverUrl": "",
-      "publicWebUrl": "https://hangmanquiz.artifictiongames.com"
+      "publicWebUrl": "https://babelgram.artifictiongames.com"
     }
   }
 }
