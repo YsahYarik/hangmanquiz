@@ -1,6 +1,8 @@
 /** A játékmotor típusai. A motor nem használ hálózatot, adatbázist vagy valós órát. */
 
-export const RULES_VERSION = 'friends-1.0';
+import { BABELGRAM_LANGS, type LangCode } from './languages';
+
+export const RULES_VERSION = 'friends-1.1';
 
 export interface Helper {
   /** Megjelenített címke, pl. „Rendező”. */
@@ -12,9 +14,20 @@ export interface Helper {
 export interface Puzzle {
   id: string;
   category: string;
+  /** A feladvány nyelve: ábécé, billentyűzet és pontozás ehhez igazodik. Alap: magyar. */
+  lang?: LangCode;
   text: string;
+  /** A feladvány nyelvén lévő segítség; a tippelt betűk fedik fel (Classic). */
   helper?: Helper;
+  /**
+   * Babelgram: a játékos saját nyelvű segítsége. Nem tippelhető; a feladvány felfedett
+   * hányadával arányosan nyílik.
+   */
+  localHelpers?: Partial<Record<LangCode, Helper>>;
 }
+
+export type GameMode = 'classic' | 'babelgram';
+export type HelperMode = 'own' | 'puzzle';
 
 export interface ScoreTable {
   version: string;
@@ -36,6 +49,14 @@ export interface MatchConfig {
   maxPlayers: number;
   /** Ennyi egymást követő, tipp nélküli aktív feladvány után kiléptetés. */
   afkPuzzleLimit: number;
+  /** Játékmód. */
+  mode: GameMode;
+  /** Classic mód nyelve. */
+  classicLang: LangCode;
+  /** Babelgram mód nyelvkészlete. */
+  languages: LangCode[];
+  /** Babelgram: a segítség a játékos nyelvén (own) vagy a feladvány nyelvén (puzzle). */
+  helperMode: HelperMode;
 }
 
 export const DEFAULT_CONFIG: MatchConfig = {
@@ -46,6 +67,10 @@ export const DEFAULT_CONFIG: MatchConfig = {
   categories: [],
   maxPlayers: 10,
   afkPuzzleLimit: 2,
+  mode: 'classic',
+  classicLang: 'hu',
+  languages: [...BABELGRAM_LANGS],
+  helperMode: 'own',
 };
 
 export const CONFIG_LIMITS = {
@@ -85,6 +110,8 @@ export interface PlayerState {
   id: string;
   name: string;
   avatar: string;
+  /** A játékos felületi nyelve (Babelgramban ezen kapja a segítséget). */
+  lang: LangCode;
   joinOrder: number;
   presence: PresenceStatus;
   role: RoundRole;
@@ -129,7 +156,8 @@ export interface TickResult {
 export interface MatchState {
   rulesVersion: string;
   config: MatchConfig;
-  scoreTable: ScoreTable;
+  /** Betűpontok nyelvenként. */
+  scoreTables: Partial<Record<LangCode, ScoreTable>>;
   contentVersion: string;
   phase: Phase;
   /** A meccs feladványsora. Szerveroldali, a kliens csak maszkot kap. */

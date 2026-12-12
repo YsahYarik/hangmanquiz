@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Akasztófa Bajnokság",
-    "slug": "hangmanquiz",
+    "name": "Babelgram",
+    "slug": "babelgram",
     "version": "0.1.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.artifictiongames.hangmanquiz",
+      "bundleIdentifier": "com.artifictiongames.babelgram",
       "associatedDomains": [
         "applinks:hangmanquiz.artifictiongames.com"
       ],
@@ -24,7 +24,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.artifictiongames.hangmanquiz",
+      "package": "com.artifictiongames.babelgram",
       "intentFilters": [
         {
           "action": "VIEW",
@@ -47,14 +47,14 @@
       "favicon": "./assets/favicon.png",
       "output": "single",
       "bundler": "metro",
-      "name": "Akasztófa Bajnokság",
+      "name": "Babelgram",
       "themeColor": "#127A6A",
       "backgroundColor": "#FBF6EA"
     },
     "plugins": [
       "expo-router"
     ],
-    "scheme": "hangmanquiz",
+    "scheme": "babelgram",
     "backgroundColor": "#FBF6EA",
     "experiments": {
       "typedRoutes": false

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import type { MaskCell } from '@hq/engine';
+import { foldChar, LANGUAGES, type LangCode, type MaskCell } from '@hq/engine';
 import type { RoomSnapshot } from '@hq/protocol';
 import type { ClientState } from '../net/connection';
 import { connection } from '../net/connection';
@@ -13,9 +13,11 @@ import { PuzzleBoard } from '../ui/PuzzleBoard';
 import { categoryLabel, colors, font } from '../ui/theme';
 
 /** A felhasznált betűk közül azok, amelyek szerepelnek a feladványban (a maszkból látszik). */
-export function hitSet(mask: MaskCell[] | undefined): Set<string> {
+export function hitSet(mask: MaskCell[] | undefined, lang: LangCode): Set<string> {
   const out = new Set<string>();
-  for (const c of mask ?? []) if (c.kind === 'letter' && c.char) out.add(c.char);
+  for (const c of mask ?? []) {
+    if (c.kind === 'letter' && c.char) out.add(foldChar(lang, c.char) ?? c.char);
+  }
   return out;
 }
 
@@ -28,7 +30,10 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
   const me = s.you;
   const isHost = me?.playerId === s.hostId;
   const mePlayer = s.players.find((p) => p.id === me?.playerId);
-  const hits = useMemo(() => hitSet(s.puzzle?.mask), [s.puzzle]);
+  const lang: LangCode = s.puzzle?.lang ?? 'hu';
+  const language = LANGUAGES[lang];
+  const hits = useMemo(() => hitSet(s.puzzle?.mask, lang), [s.puzzle, lang]);
+  const babel = s.config.mode === 'babelgram';
 
   const pending = game.pendingPick && game.pendingPick.tickNo === s.tickNo ? game.pendingPick.char : null;
   const selected = pending ?? me?.pick ?? null;
@@ -56,6 +61,7 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
       <ScrollView contentContainerStyle={[styles.page, { width: contentWidth + 24 }]}>
         <View style={styles.header}>
           <Text style={font.small}>
+            {babel ? `${language.flag} ${language.name} · ` : ''}
             {s.roundIndex + 1}/{s.puzzleCount}. feladvány · {categoryLabel(s.puzzle?.category ?? '')}
             {s.pauseRequested ? ' · szünet a feladvány után' : ''}
           </Text>
@@ -83,7 +89,10 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
         )}
         {s.puzzle?.helper && (
           <View style={{ gap: 4, alignItems: 'center' }}>
-            <Text style={[font.small, { fontWeight: '700' }]}>{s.puzzle.helper.label}</Text>
+            <Text style={[font.small, { fontWeight: '700' }]}>
+              {s.puzzle.helper.proportional ? `${LANGUAGES[s.puzzle.helper.lang].flag} ` : ''}
+              {s.puzzle.helper.label}
+            </Text>
             <PuzzleBoard mask={s.puzzle.helper.mask} width={contentWidth} maxTile={26} variant="helper" />
           </View>
         )}
@@ -103,6 +112,7 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
       <View style={styles.bottom}>
         <Text testID="pick-status" style={styles.status}>{status}</Text>
         <Keyboard
+          rows={language.keyboard}
           width={contentWidth}
           used={s.usedChars}
           hits={hits}

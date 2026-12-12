@@ -30,9 +30,9 @@ export default function Home() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <View style={styles.header}>
-        <Text style={styles.logo}>AKASZTÓFA</Text>
-        <Text style={styles.logoSub}>BAJNOKSÁG</Text>
-        <Text style={font.small}>Betűzz gyorsabban, mint a barátaid.</Text>
+        <Text style={styles.logo}>BABELGRAM</Text>
+        <Text style={styles.logoSub}>AKASZTÓFA BAJNOKSÁG</Text>
+        <Text style={font.small}>Betűzz gyorsabban, mint a barátaid – akár hét nyelven.</Text>
       </View>
       <Card>
         <ProfileForm profile={profile} onChange={setProfile} />
@@ -45,7 +45,7 @@ export default function Home() {
           onPress={() => {
             setWaiting(true);
             connection.clearError();
-            connection.send({ t: 'create_room', name: profile.name, avatar: profile.avatar });
+            connection.send({ t: 'create_room', name: profile.name, avatar: profile.avatar, lang: profile.lang });
           }}
         />
         <Text style={[font.small, { textAlign: 'center' }]}>vagy csatlakozz kóddal</Text>
@@ -67,7 +67,7 @@ export default function Home() {
             onPress={() => {
               setWaiting(true);
               connection.clearError();
-              connection.send({ t: 'join_room', code: normalized, name: profile.name, avatar: profile.avatar });
+              connection.send({ t: 'join_room', code: normalized, name: profile.name, avatar: profile.avatar, lang: profile.lang });
             }}
           />
         </View>
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, maxWidth: 520, width: '100%', alignSelf: 'center' },
   header: { alignItems: 'center', paddingVertical: 18, gap: 2 },
   logo: { fontSize: 38, fontWeight: '900', color: colors.teal, letterSpacing: 2 },
-  logoSub: { fontSize: 18, fontWeight: '800', color: colors.dark, letterSpacing: 6, marginBottom: 6 },
+  logoSub: { fontSize: 15, fontWeight: '800', color: colors.dark, letterSpacing: 4, marginBottom: 6 },
   codeInput: {
     width: 120,
     backgroundColor: colors.white,

@@ -47,7 +47,7 @@ const rng = seededRng(42);
 const P = (id: string) => ({ id, name: id.toUpperCase(), avatar: 'fox' });
 
 function setup(puzzles: Puzzle[] = [ALMA, KERT], extra: string[] = ['b'], config = {}): MatchState {
-  const s = createMatch({ host: P('a'), scoreTable: SCORES, contentVersion: 'test', config });
+  const s = createMatch({ host: P('a'), scoreTables: { hu: SCORES }, contentVersion: 'test', config });
   for (const id of extra) joinPlayer(s, P(id));
   startMatch(s, 'a', puzzles);
   openTick(s);
@@ -311,12 +311,12 @@ describe('belépés, visszatérés, helyfoglalás', () => {
   });
 
   it('két kapcsolódott játékos nélkül nem indul', () => {
-    const s = createMatch({ host: P('a'), scoreTable: SCORES, contentVersion: 't' });
+    const s = createMatch({ host: P('a'), scoreTables: { hu: SCORES }, contentVersion: 't' });
     expect(code(() => startMatch(s, 'a', [ALMA]))).toBe('not_enough_players');
   });
 
   it('beállítás csak lobbyban és csak szervezőként módosítható', () => {
-    const s = createMatch({ host: P('a'), scoreTable: SCORES, contentVersion: 't' });
+    const s = createMatch({ host: P('a'), scoreTables: { hu: SCORES }, contentVersion: 't' });
     joinPlayer(s, P('b'));
     expect(code(() => updateConfig(s, 'b', { lives: 5 }))).toBe('not_host');
     expect(code(() => updateConfig(s, 'a', { lives: 4 }))).toBe('invalid_config');

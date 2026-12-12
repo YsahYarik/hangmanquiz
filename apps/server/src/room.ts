@@ -18,7 +18,6 @@ import {
   requestPause,
   resolveTick,
   resume,
-  selectPuzzles,
   setStaysForNext,
   startMatch,
   submitPick,
@@ -26,10 +25,10 @@ import {
   updateConfig,
   type MatchConfig,
   type MatchState,
-  type Puzzle,
+  type LangCode,
   type Rng,
-  type ScoreTable,
 } from '@hq/engine';
+import { buildMatchPuzzles, type GameContent } from '@hq/content';
 import type { ErrorCode, NoticeKind, RoomSnapshot, ServerMessage } from '@hq/protocol';
 
 /** Egy kliens kapcsolata, ahogy a szoba látja. */
@@ -58,11 +57,7 @@ export const DEFAULT_TIMING: Timing = {
   idleAfterEndMs: 10 * 60_000,
 };
 
-export interface ContentSource {
-  contentVersion: string;
-  scoreTable: ScoreTable;
-  puzzles: readonly Puzzle[];
-}
+export type ContentSource = GameContent;
 
 export interface RoomDeps {
   timing: Timing;
@@ -104,7 +99,7 @@ export class Room {
 
   constructor(
     readonly code: string,
-    host: { id: string; name: string; avatar: string },
+    host: { id: string; name: string; avatar: string; lang?: LangCode },
     hostConn: Conn,
     config: Partial<MatchConfig> | undefined,
     private readonly deps: RoomDeps,
@@ -112,7 +107,7 @@ export class Room {
     this.state = createMatch({
       host,
       config: config ?? {},
-      scoreTable: deps.content.scoreTable,
+      scoreTables: deps.content.scoreTables,
       contentVersion: deps.content.contentVersion,
     });
     this.members.set(host.id, { playerId: host.id, conn: hostConn });
@@ -137,7 +132,7 @@ export class Room {
 
   // ---------- Belépés, kilépés, kapcsolat ----------
 
-  join(player: { id: string; name: string; avatar: string }, conn: Conn): void {
+  join(player: { id: string; name: string; avatar: string; lang?: LangCode }, conn: Conn): void {
     this.act(player.id, () => {
       joinPlayer(this.state, player);
       this.members.set(player.id, { playerId: player.id, conn });
@@ -196,12 +191,7 @@ export class Room {
 
   start(playerId: string): void {
     this.act(playerId, () => {
-      const puzzles = selectPuzzles(
-        this.deps.content.puzzles,
-        this.state.config.puzzleCount,
-        this.state.config.categories,
-        this.deps.rng,
-      );
+      const puzzles = buildMatchPuzzles(this.deps.content, this.state.config, this.deps.rng);
       startMatch(this.state, playerId, puzzles);
       this.log('match_started', { matchNo: this.matchNo, players: this.state.players.length });
     });

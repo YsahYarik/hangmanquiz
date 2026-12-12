@@ -48,7 +48,7 @@ export default function RoomScreen() {
           onPress={() => {
             setSent(true);
             connection.clearError();
-            connection.send({ t: 'join_room', code, name: profile.name, avatar: profile.avatar });
+            connection.send({ t: 'join_room', code, name: profile.name, avatar: profile.avatar, lang: profile.lang });
           }}
         />
       </Card>

@@ -8,7 +8,8 @@ import {
   type ClientMessage,
   type ServerMessage,
 } from '@hq/protocol';
-import type { MatchConfig } from '@hq/engine';
+import type { LangCode, MatchConfig } from '@hq/engine';
+import { classicLanguages } from '@hq/content';
 import { checkAvatar, checkName } from './moderation';
 import { Room, RoomError, type ContentSource, type Conn, type Timing } from './room';
 
@@ -50,7 +51,10 @@ export class Hub {
   private readonly now: () => number;
   private readonly rng: () => number;
 
+  private readonly classicLangs: LangCode[];
+
   constructor(private readonly opts: HubOptions) {
+    this.classicLangs = classicLanguages(opts.content);
     this.now = opts.now ?? Date.now;
     this.rng = opts.rng ?? cryptoRng;
   }
@@ -108,9 +112,9 @@ export class Hub {
 
     switch (msg.t) {
       case 'create_room':
-        return this.createRoom(conn, s, msg.name, msg.avatar, msg.config);
+        return this.createRoom(conn, s, msg.name, msg.avatar, msg.config, msg.lang);
       case 'join_room':
-        return this.joinRoom(conn, s, msg.code, msg.name, msg.avatar);
+        return this.joinRoom(conn, s, msg.code, msg.name, msg.avatar, msg.lang);
       case 'watch_room':
         return this.watchRoom(conn, s, msg.code);
     }
@@ -178,7 +182,13 @@ export class Hub {
     s.conn = conn;
     s.lastSeen = this.now();
     conn.session = s;
-    conn.send({ t: 'welcome', protocolVersion: PROTOCOL_VERSION, sessionToken: s.token, serverNow: this.now() });
+    conn.send({
+      t: 'welcome',
+      protocolVersion: PROTOCOL_VERSION,
+      sessionToken: s.token,
+      serverNow: this.now(),
+      classicLangs: this.classicLangs,
+    });
 
     // Automatikus visszatérés a szobába.
     const room = s.roomCode ? this.rooms.get(s.roomCode) : undefined;
@@ -233,12 +243,13 @@ export class Hub {
     rawName: string,
     rawAvatar: string,
     config: Partial<MatchConfig> | undefined,
+    lang: LangCode | undefined,
   ): void {
     const name = checkName(rawName);
     if (!name.ok) throw new RoomError('invalid_name', name.reason);
     this.leaveCurrent(s, conn);
     const code = this.newCode();
-    const room = this.makeRoom(code, { id: s.playerId, name: name.name, avatar: checkAvatar(rawAvatar) }, conn, config);
+    const room = this.makeRoom(code, { id: s.playerId, name: name.name, avatar: checkAvatar(rawAvatar), lang: lang ?? 'hu' }, conn, config);
     this.rooms.set(code, room);
     s.roomCode = code;
     s.role = 'player';
@@ -246,7 +257,7 @@ export class Hub {
     room.broadcast();
   }
 
-  private joinRoom(conn: ClientConn, s: Session, rawCode: string, rawName: string, rawAvatar: string): void {
+  private joinRoom(conn: ClientConn, s: Session, rawCode: string, rawName: string, rawAvatar: string, lang?: LangCode): void {
     const code = normalizeRoomCode(rawCode);
     const room = isValidRoomCode(code) ? this.rooms.get(code) : undefined;
     if (!room) throw new RoomError('room_not_found');
@@ -254,7 +265,7 @@ export class Hub {
     if (!name.ok) throw new RoomError('invalid_name', name.reason);
     if (s.roomCode && s.roomCode !== code) this.leaveCurrent(s, conn);
     if (s.role === 'display') room.unwatch(conn);
-    room.join({ id: s.playerId, name: name.name, avatar: checkAvatar(rawAvatar) }, conn);
+    room.join({ id: s.playerId, name: name.name, avatar: checkAvatar(rawAvatar), ...(lang ? { lang } : {}) }, conn);
     s.roomCode = code;
     s.role = 'player';
     conn.send({ t: 'joined', code, playerId: s.playerId, role: 'player' });
@@ -280,7 +291,7 @@ export class Hub {
 
   private makeRoom(
     code: string,
-    host: { id: string; name: string; avatar: string },
+    host: { id: string; name: string; avatar: string; lang?: LangCode },
     conn: ClientConn,
     config: Partial<MatchConfig> | undefined,
   ): Room {

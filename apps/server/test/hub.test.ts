@@ -137,7 +137,7 @@ describe('időzített játékmenet', () => {
     // Mindkét betű a első ciklusban felfedődik, a megfejtés teljes.
     expect(host.room.state.puzzle?.mask.every((c) => c.char !== null)).toBe(true);
     vi.advanceTimersByTime(5000);
-    for (let r = 1; r < 3; r++) {
+    for (let r = 1; r < 5; r++) {
       solveRound();
       if (host.room.state.phase === 'roundEnd') vi.advanceTimersByTime(5000);
     }
@@ -251,5 +251,36 @@ describe('kapcsolat és szervezés', () => {
     const c = new FakeConn(hub);
     c.emit({ t: 'hello', protocolVersion: 999 });
     expect(c.last('error')?.code).toBe('protocol_mismatch');
+  });
+});
+
+describe('Babelgram mód', () => {
+  it('a szervező Babelgram módot állít, a feladványok a nyelvkészletből jönnek, mindenki a saját nyelvén kap segítséget', () => {
+    const host = client();
+    host.emit({ t: 'create_room', name: 'Anna', avatar: 'fox', lang: 'hu' });
+    const code = host.last('joined')!.code;
+    const bob = client();
+    bob.emit({ t: 'join_room', code, name: 'Bob', avatar: 'owl', lang: 'en' });
+    host.emit({ t: 'update_config', config: { mode: 'babelgram', languages: ['hu', 'en'], puzzleCount: 5 } });
+    expect(host.room.state.config.mode).toBe('babelgram');
+    host.emit({ t: 'start' });
+    const st = host.room.state;
+    expect(st.puzzleCount).toBe(1); // a teszttartalomban egy fogalom van
+    const lang = st.puzzle!.lang;
+    expect(['hu', 'en']).toContain(lang);
+    // A saját nyelvű segítség a feladvány nyelvén nincs (szólásnál az lenne a megfejtés).
+    const hostHelper = host.room.state.puzzle!.helper;
+    const bobHelper = bob.room.state.puzzle!.helper;
+    if (lang === 'hu') {
+      expect(bobHelper!.lang).toBe('en');
+      expect(hostHelper!.lang).toBe('en'); // tartalék: angol
+    } else {
+      expect(hostHelper!.lang).toBe('hu');
+    }
+  });
+
+  it('a welcome üzenet felsorolja a Classic nyelveket', () => {
+    const c = client();
+    expect(c.last('welcome')!.classicLangs).toEqual(['hu']);
   });
 });

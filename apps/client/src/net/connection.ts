@@ -5,6 +5,7 @@ import {
   type RoomSnapshot,
   type ServerMessage,
 } from '@hq/protocol';
+import type { LangCode } from '@hq/engine';
 import { serverUrl } from '../config';
 import { storage } from './storage';
 
@@ -28,6 +29,8 @@ export interface ClientState {
   pendingPick: { char: string; tickNo: number; actionId: string } | null;
   toasts: Toast[];
   lastError: { code: string; message: string } | null;
+  /** Classic módban választható nyelvek (a szerver tartalma szerint). */
+  classicLangs: LangCode[];
 }
 
 const initial: ClientState = {
@@ -40,6 +43,7 @@ const initial: ClientState = {
   pendingPick: null,
   toasts: [],
   lastError: null,
+  classicLangs: ['hu'],
 };
 
 type Listener = () => void;
@@ -135,7 +139,7 @@ class Connection {
       case 'welcome':
         void storage.setToken(m.sessionToken);
         this.welcomed = true;
-        this.set({ status: 'online', clockOffset: m.serverNow - Date.now() });
+        this.set({ status: 'online', clockOffset: m.serverNow - Date.now(), classicLangs: m.classicLangs });
         for (const q of this.queue.splice(0)) this.rawSend(q);
         return;
       case 'joined':

@@ -3,9 +3,9 @@
  * A szerver mindig teljes nyilvános állapotot küld (snapshot) növekvő stateVersionnel;
  * a kliens a régebbi verziót eldobja. A kliens csak szándékot küld, döntést nem.
  */
-import type { MatchConfig, PublicState } from '@hq/engine';
+import { BABELGRAM_LANGS, type LangCode, type MatchConfig, type PublicState } from '@hq/engine';
 
-export const PROTOCOL_VERSION = 1;
+export const PROTOCOL_VERSION = 2;
 
 /** Szobakód-ábécé: nincs benne 0/O, 1/I/L, 5/S, 2/Z, 8/B. */
 export const ROOM_CODE_ALPHABET = 'ACDEFGHJKMNPQRTUVWXY34679';
@@ -25,8 +25,8 @@ export function isValidRoomCode(code: string): boolean {
 
 export type ClientMessage =
   | { t: 'hello'; protocolVersion: number; sessionToken?: string }
-  | { t: 'create_room'; name: string; avatar: string; config?: Partial<MatchConfig> }
-  | { t: 'join_room'; code: string; name: string; avatar: string }
+  | { t: 'create_room'; name: string; avatar: string; lang?: LangCode; config?: Partial<MatchConfig> }
+  | { t: 'join_room'; code: string; name: string; avatar: string; lang?: LangCode }
   | { t: 'watch_room'; code: string }
   | { t: 'pick'; char: string; tickNo: number; actionId: string }
   | { t: 'update_config'; config: Partial<MatchConfig> }
@@ -89,7 +89,14 @@ export type ErrorCode =
   | 'invalid_config';
 
 export type ServerMessage =
-  | { t: 'welcome'; protocolVersion: number; sessionToken: string; serverNow: number }
+  | {
+      t: 'welcome';
+      protocolVersion: number;
+      sessionToken: string;
+      serverNow: number;
+      /** Classic módban választható nyelvek (amelyeken van elég tartalom). */
+      classicLangs: LangCode[];
+    }
   | { t: 'joined'; code: string; playerId: string | null; role: 'player' | 'display' }
   | { t: 'state'; room: RoomSnapshot }
   | { t: 'pick_ack'; actionId: string; char: string; tickNo: number }
@@ -114,6 +121,25 @@ function parseConfig(v: unknown): Partial<MatchConfig> | null {
       out[k] = v[k];
     }
   }
+  const langSet = new Set<string>(BABELGRAM_LANGS);
+  if (v.mode !== undefined) {
+    if (v.mode !== 'classic' && v.mode !== 'babelgram') return null;
+    out.mode = v.mode;
+  }
+  if (v.helperMode !== undefined) {
+    if (v.helperMode !== 'own' && v.helperMode !== 'puzzle') return null;
+    out.helperMode = v.helperMode;
+  }
+  if (v.classicLang !== undefined) {
+    if (!isStr(v.classicLang, 8) || !langSet.has(v.classicLang)) return null;
+    out.classicLang = v.classicLang as LangCode;
+  }
+  if (v.languages !== undefined) {
+    if (!Array.isArray(v.languages) || v.languages.length > 20 || !v.languages.every((l) => isStr(l, 8) && langSet.has(l))) {
+      return null;
+    }
+    out.languages = v.languages as LangCode[];
+  }
   if (v.categories !== undefined) {
     if (!Array.isArray(v.categories) || v.categories.length > 20 || !v.categories.every((c) => isStr(c, 32))) {
       return null;
@@ -121,6 +147,12 @@ function parseConfig(v: unknown): Partial<MatchConfig> | null {
     out.categories = v.categories as string[];
   }
   return out;
+}
+
+/** Opcionális nyelvkód: undefined, ha nincs megadva; null, ha érvénytelen. */
+function parseLang(v: unknown): LangCode | undefined | null {
+  if (v === undefined) return undefined;
+  return isStr(v, 8) && (BABELGRAM_LANGS as readonly string[]).includes(v) ? (v as LangCode) : null;
 }
 
 /** JSON szövegből érvényes kliensüzenet, vagy null. */
@@ -141,12 +173,16 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case 'create_room': {
       if (!isStr(v.name, 64) || !isStr(v.avatar, 32)) return null;
       const config = parseConfig(v.config);
-      if (!config) return null;
-      return { t: 'create_room', name: v.name, avatar: v.avatar, config };
+      const lang = parseLang(v.lang);
+      if (!config || lang === null) return null;
+      return { t: 'create_room', name: v.name, avatar: v.avatar, config, ...(lang ? { lang } : {}) };
     }
-    case 'join_room':
+    case 'join_room': {
       if (!isStr(v.code, 16) || !isStr(v.name, 64) || !isStr(v.avatar, 32)) return null;
-      return { t: 'join_room', code: v.code, name: v.name, avatar: v.avatar };
+      const lang = parseLang(v.lang);
+      if (lang === null) return null;
+      return { t: 'join_room', code: v.code, name: v.name, avatar: v.avatar, ...(lang ? { lang } : {}) };
+    }
     case 'watch_room':
       if (!isStr(v.code, 16)) return null;
       return { t: 'watch_room', code: v.code };

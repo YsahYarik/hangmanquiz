@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { BABELGRAM_LANGS, LANGUAGES, type LangCode } from '@hq/engine';
 import { AVATAR_IDS, AVATARS, NAME_MAX_LENGTH } from '@hq/protocol';
 import { storage } from '../net/storage';
 import { colors, radius } from './theme';
@@ -7,12 +8,14 @@ import { colors, radius } from './theme';
 export interface Profile {
   name: string;
   avatar: string;
+  /** Saját nyelv: Babelgram módban ezen kapod a segítséget. */
+  lang: LangCode;
 }
 
 export function useProfile(): [Profile | null, (p: Profile) => void] {
   const [p, setP] = useState<Profile | null>(null);
   useEffect(() => {
-    void storage.getProfile().then(setP);
+    void storage.getProfile().then((p) => setP({ ...p, lang: (BABELGRAM_LANGS as readonly string[]).includes(p.lang) ? (p.lang as LangCode) : 'hu' }));
   }, []);
   const update = (np: Profile) => {
     setP(np);
@@ -35,6 +38,20 @@ export function ProfileForm({ profile, onChange }: { profile: Profile; onChange:
         autoCorrect={false}
         style={styles.input}
       />
+      <Text style={styles.label}>Saját nyelved</Text>
+      <View style={styles.avatars}>
+        {BABELGRAM_LANGS.map((l) => (
+          <Pressable
+            key={l}
+            accessibilityLabel={LANGUAGES[l].name}
+            onPress={() => onChange({ ...profile, lang: l })}
+            style={[styles.langChip, profile.lang === l && styles.avatarSel]}
+          >
+            <Text style={{ fontSize: 15 }}>{LANGUAGES[l].flag} {LANGUAGES[l].name}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Text style={{ fontSize: 12, color: colors.muted }}>Babelgram módban ezen a nyelven kapod a segítséget.</Text>
       <Text style={styles.label}>Avatár</Text>
       <View style={styles.avatars}>
         {AVATAR_IDS.map((id) => (
@@ -71,6 +88,14 @@ const styles = StyleSheet.create({
     borderRadius: 23,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colors.white,
+    borderWidth: 1.5,
+    borderColor: colors.line,
+  },
+  langChip: {
+    paddingVertical: 7,
+    paddingHorizontal: 10,
+    borderRadius: radius.m,
     backgroundColor: colors.white,
     borderWidth: 1.5,
     borderColor: colors.line,

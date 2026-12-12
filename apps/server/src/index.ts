@@ -1,4 +1,4 @@
-import { BUNDLED_SEED } from '@hq/content';
+import { BUNDLED_CONTENT, classicLanguages } from '@hq/content';
 import { DEFAULT_TIMING } from './room';
 import { startServer } from './server';
 
@@ -12,12 +12,12 @@ const server = await startServer({
   port,
   allowedOrigins,
   timing: DEFAULT_TIMING,
-  content: BUNDLED_SEED,
+  content: BUNDLED_CONTENT,
   log: (event, data) => console.log(JSON.stringify({ t: new Date().toISOString(), event, ...data })),
 });
 
 console.log(
-  `Akasztófa Bajnokság szerver fut: http://localhost:${server.port} (ws: /ws), tartalom: ${BUNDLED_SEED.contentVersion}, ${BUNDLED_SEED.puzzles.length} feladvány`,
+  `Babelgram szerver fut: http://localhost:${server.port} (ws: /ws), tartalom: ${BUNDLED_CONTENT.contentVersion}, Classic nyelvek: ${classicLanguages(BUNDLED_CONTENT).join(', ')}`,
 );
 
 const shutdown = () => {

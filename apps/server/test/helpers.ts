@@ -2,6 +2,7 @@ import type { ServerMessage, RoomSnapshot } from '@hq/protocol';
 import { parseClientMessage } from '@hq/protocol';
 import type { ScoreTable } from '@hq/engine';
 import { HU_ALPHABET } from '@hq/engine';
+import type { GameContent } from '@hq/content';
 import { Hub, type ClientConn } from '../src/hub';
 import type { Timing } from '../src/room';
 
@@ -10,14 +11,25 @@ export const scoreTable: ScoreTable = {
   scores: Object.fromEntries(HU_ALPHABET.map((c) => [c, 1])),
 };
 
-export const content = {
+export const content: GameContent = {
   contentVersion: 'test',
-  scoreTable,
-  puzzles: [
-    { id: 'p1', category: 'MOVIE', text: 'ABA' },
-    { id: 'p2', category: 'MOVIE', text: 'ABA' },
-    { id: 'p3', category: 'MOVIE', text: 'ABA' },
-  ],
+  scoreTables: { hu: scoreTable, en: scoreTable },
+  classicExtra: {
+    hu: [
+      { id: 'p1', category: 'MOVIE', text: 'ABA' },
+      { id: 'p2', category: 'MOVIE', text: 'ABA' },
+      { id: 'p3', category: 'MOVIE', text: 'ABA' },
+      { id: 'p4', category: 'MOVIE', text: 'ABA' },
+      { id: 'p5', category: 'MOVIE', text: 'ABA' },
+    ],
+  },
+  concepts: {
+    contentVersion: 't',
+    helperLabels: { director: { hu: 'Rendező', en: 'Director' }, equivalent: { hu: 'A te nyelveden', en: 'In your language' } },
+    concepts: [
+      { id: 'c1', category: 'PROVERB', helper: { type: 'equivalent' }, variants: { hu: { text: 'ABA' }, en: { text: 'BAB' } }, status: 'draft', verify: [] },
+    ],
+  },
 };
 
 export const timing: Timing = {

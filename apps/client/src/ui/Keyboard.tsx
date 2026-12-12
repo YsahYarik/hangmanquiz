@@ -1,15 +1,9 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from './theme';
 
-/** Magyar billentyűkiosztás mind a 35 tippelhető betűvel. */
-export const HU_KEY_ROWS = [
-  ['Ö', 'Ü', 'Ó'],
-  ['Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O', 'P', 'Ő', 'Ú'],
-  ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'É', 'Á', 'Ű'],
-  ['Í', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'],
-];
-
+/** A feladvány nyelvének billentyűzete (a sorokat a nyelvdefiníció adja). */
 export function Keyboard(props: {
+  rows: readonly (readonly string[])[];
   width: number;
   used: readonly string[];
   /** Felhasznált betűk, amelyek szerepelnek a feladványban. */
@@ -20,11 +14,12 @@ export function Keyboard(props: {
   onPick: (ch: string) => void;
 }) {
   const gap = 5;
-  const key = Math.min(46, (props.width - gap * 13) / 12);
+  const longest = Math.max(...props.rows.map((r) => r.length));
+  const key = Math.min(46, (props.width - gap * (longest + 1)) / longest);
   const used = new Set(props.used);
   return (
     <View style={{ gap, alignItems: 'center' }}>
-      {HU_KEY_ROWS.map((row, i) => (
+      {props.rows.map((row, i) => (
         <View key={i} style={{ flexDirection: 'row', gap }}>
           {row.map((ch) => {
             const isUsed = used.has(ch);

@@ -27,7 +27,7 @@ export function RoomView({ game }: { game: ClientState }) {
       </Text>
       <Button
         title="Beszállok"
-        onPress={() => connection.send({ t: 'join_room', code: room.code, name: profile.name, avatar: profile.avatar })}
+        onPress={() => connection.send({ t: 'join_room', code: room.code, name: profile.name, avatar: profile.avatar, lang: profile.lang })}
       />
     </View>
   );

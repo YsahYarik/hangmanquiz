@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { LANGUAGES } from '@hq/engine';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { avatarEmoji, normalizeRoomCode } from '@hq/protocol';
@@ -31,6 +32,16 @@ export default function DisplayScreen() {
   const remaining = useRemaining(room?.phaseEndsAt ?? null, game.clockOffset);
   const s = room?.state;
 
+  // A segítség nyelvei 5 másodpercenként váltakoznak (Babelgram, saját nyelvű segítség).
+  const [rot, setRot] = useState(0);
+  const helperCount = s?.puzzle?.helpers.length ?? 0;
+  useEffect(() => {
+    if (helperCount < 2) return;
+    const t = setInterval(() => setRot((r) => r + 1), 5000);
+    return () => clearInterval(t);
+  }, [helperCount]);
+  const shownHelper = helperCount ? s!.puzzle!.helpers[rot % helperCount]! : null;
+
   const body = useMemo(() => {
     if (!room || !s) {
       return (
@@ -43,7 +54,7 @@ export default function DisplayScreen() {
     if (s.phase === 'lobby' || s.phase === 'aborted') {
       return (
         <View style={styles.center}>
-          <Text style={styles.brand}>AKASZTÓFA BAJNOKSÁG</Text>
+          <Text style={styles.brand}>BABELGRAM</Text>
           <Text style={styles.sub}>Csatlakozz: {joinLink(room.code)}</Text>
           <Text style={styles.code}>{room.code}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 24, justifyContent: 'center', maxWidth: 1600 }}>
@@ -80,6 +91,7 @@ export default function DisplayScreen() {
         <View style={styles.left}>
           <View style={styles.topRow}>
             <Text style={styles.meta}>
+              {s.config.mode === 'babelgram' && s.puzzle ? `${LANGUAGES[s.puzzle.lang].flag} ${LANGUAGES[s.puzzle.lang].name} · ` : ''}
               {s.roundIndex + 1}/{s.puzzleCount} · {categoryLabel(s.puzzle?.category ?? '')}
             </Text>
             <Text style={styles.meta}>
@@ -95,10 +107,13 @@ export default function DisplayScreen() {
             {s.puzzle && (
               <PuzzleBoard mask={s.puzzle.mask} width={1180} maxTile={96} highlight={s.phase === 'reveal' ? s.lastTick?.newChars : []} />
             )}
-            {s.puzzle?.helper && (
+            {shownHelper && (
               <View style={{ alignItems: 'center', gap: 8, marginTop: 30 }}>
-                <Text style={[styles.meta, { color: colors.teal }]}>{s.puzzle.helper.label}</Text>
-                <PuzzleBoard mask={s.puzzle.helper.mask} width={1000} maxTile={48} variant="helper" />
+                <Text style={[styles.meta, { color: colors.teal }]}>
+                  {shownHelper.proportional ? `${LANGUAGES[shownHelper.lang].flag} ` : ''}
+                  {shownHelper.label}
+                </Text>
+                <PuzzleBoard mask={shownHelper.mask} width={1000} maxTile={48} variant="helper" />
               </View>
             )}
           </View>
@@ -132,7 +147,7 @@ export default function DisplayScreen() {
         </View>
       </View>
     );
-  }, [room, s, remaining, code, game.lastError]);
+  }, [room, s, remaining, code, game.lastError, shownHelper]);
 
   return (
     <View style={styles.outer}>

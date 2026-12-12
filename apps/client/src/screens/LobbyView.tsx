@@ -1,9 +1,10 @@
 import { Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { CONFIG_LIMITS, type MatchConfig } from '@hq/engine';
+import { BABELGRAM_LANGS, CONFIG_LIMITS, LANGUAGES, type LangCode, type MatchConfig } from '@hq/engine';
 import type { RoomSnapshot } from '@hq/protocol';
 import { displayLink, joinLink } from '../config';
 import { connection } from '../net/connection';
+import { useGame } from '../net/useGame';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Common';
 import { LobbyList } from '../ui/Players';
@@ -53,9 +54,15 @@ export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () =
       await Clipboard.setStringAsync(link);
       return;
     }
-    await Share.share({ message: `Gyere játszani az Akasztófa Bajnokságba! Kód: ${room.code} ${link}` });
+    await Share.share({ message: `Gyere játszani Babelgramot! Kód: ${room.code} ${link}` });
   };
 
+  const game = useGame();
+  const babel = cfg.mode === 'babelgram';
+  const toggleLang = (l: LangCode) => {
+    const next = cfg.languages.includes(l) ? cfg.languages.filter((x) => x !== l) : [...cfg.languages, l];
+    if (next.length > 0) set({ languages: next });
+  };
   const cats = Object.keys(CATEGORY_LABELS);
   const toggleCat = (c: string) => {
     const cur = cfg.categories.length ? cfg.categories : cats;
@@ -92,6 +99,107 @@ export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () =
           canRemove={isHost}
           onRemove={(id) => connection.send({ t: 'remove_player', playerId: id })}
         />
+      </Card>
+
+      <Card>
+        <Text style={font.h2}>Játékmód</Text>
+        <View style={styles.modes}>
+          <Pressable
+            testID="mode-classic"
+            disabled={!isHost}
+            onPress={() => set({ mode: 'classic' })}
+            style={[styles.mode, !babel && styles.modeSel]}
+          >
+            <Text style={[styles.modeTitle, !babel && { color: colors.white }]}>Classic</Text>
+            <Text style={[styles.modeDesc, !babel && { color: colors.white }]}>Egy nyelven minden: feladvány, segítség, billentyűzet.</Text>
+          </Pressable>
+          <Pressable
+            testID="mode-babelgram"
+            disabled={!isHost}
+            onPress={() => set({ mode: 'babelgram' })}
+            style={[styles.mode, babel && styles.modeSel]}
+          >
+            <Text style={[styles.modeTitle, babel && { color: colors.white }]}>Babelgram</Text>
+            <Text style={[styles.modeDesc, babel && { color: colors.white }]}>
+              Minden feladvány más nyelven érkezhet. A segítséget a saját nyelveden kapod.
+            </Text>
+          </Pressable>
+          <View style={[styles.mode, { opacity: 0.5 }]}>
+            <Text style={styles.modeTitle}>Babelgram Hardcore</Text>
+            <Text style={styles.modeDesc}>A világ összes írása: arab, héber, kínai, koreai… Hamarosan.</Text>
+          </View>
+        </View>
+
+        {!babel && (
+          <View style={{ gap: 6 }}>
+            <Text style={styles.optLabel}>Nyelv</Text>
+            <View style={styles.chips}>
+              {game.classicLangs.map((l) => (
+                <Pressable
+                  key={l}
+                  disabled={!isHost}
+                  onPress={() => set({ classicLang: l })}
+                  style={[styles.chip, cfg.classicLang === l && styles.chipSel]}
+                >
+                  <Text style={[styles.chipText, cfg.classicLang === l && { color: colors.white }]}>
+                    {LANGUAGES[l].flag} {LANGUAGES[l].name}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+            {cfg.classicLang !== 'hu' && (
+              <Text style={font.small}>Ezen a nyelven egyelőre csak egy kis mintakészlet van.</Text>
+            )}
+          </View>
+        )}
+
+        {babel && (
+          <>
+            <View style={{ gap: 6 }}>
+              <Text style={styles.optLabel}>Nyelvek a játékban</Text>
+              <View style={styles.chips}>
+                {BABELGRAM_LANGS.map((l) => {
+                  const on = cfg.languages.includes(l);
+                  return (
+                    <Pressable
+                      key={l}
+                      testID={`lang-${l}`}
+                      disabled={!isHost}
+                      onPress={() => toggleLang(l)}
+                      style={[styles.chip, on && styles.chipSel]}
+                    >
+                      <Text style={[styles.chipText, on && { color: colors.white }]}>
+                        {on ? '☑' : '☐'} {LANGUAGES[l].flag} {LANGUAGES[l].name}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+            <View style={{ gap: 6 }}>
+              <Text style={styles.optLabel}>Segítség nyelve</Text>
+              <View style={styles.chips}>
+                {(['own', 'puzzle'] as const).map((m) => (
+                  <Pressable
+                    key={m}
+                    disabled={!isHost}
+                    onPress={() => set({ helperMode: m })}
+                    style={[styles.chip, cfg.helperMode === m && styles.chipSel]}
+                  >
+                    <Text style={[styles.chipText, cfg.helperMode === m && { color: colors.white }]}>
+                      {m === 'own' ? 'Saját nyelven' : 'A feladvány nyelvén (nehezebb)'}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+              <Text style={font.small}>
+                {cfg.helperMode === 'own'
+                  ? 'A segítség a feladvánnyal arányosan nyílik: ha a feladvány fele felfedett, a segítség fele is.'
+                  : 'A segítség is a feladvány nyelvén van, és a tippelt betűk nyitják.'}
+              </Text>
+            </View>
+          </>
+        )}
       </Card>
 
       <Card>
@@ -144,4 +252,9 @@ const styles = StyleSheet.create({
   },
   chipSel: { backgroundColor: colors.teal },
   chipText: { fontWeight: '700', color: colors.teal },
+  modes: { gap: 8 },
+  mode: { borderWidth: 1.5, borderColor: colors.teal, borderRadius: radius.m, padding: 12, gap: 2, backgroundColor: colors.white },
+  modeSel: { backgroundColor: colors.teal },
+  modeTitle: { fontWeight: '800', fontSize: 16, color: colors.dark },
+  modeDesc: { fontSize: 13, color: colors.muted },
 });

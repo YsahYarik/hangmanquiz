@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { LANGUAGES } from '@hq/engine';
 import type { RoomSnapshot } from '@hq/protocol';
 import { avatarEmoji } from '@hq/protocol';
 import type { ClientState } from '../net/connection';
@@ -28,6 +29,7 @@ export function RoundEndView({ room, game, onLeave }: { room: RoomSnapshot; game
     <ScrollView contentContainerStyle={styles.page}>
       <Text style={[font.title, { textAlign: 'center' }]}>{paused ? 'Szünet' : REASON[s.lastRoundEnd ?? ''] ?? ''}</Text>
       <Text style={[font.small, { textAlign: 'center' }]}>
+        {s.config.mode === 'babelgram' && s.puzzle ? `${LANGUAGES[s.puzzle.lang].flag} ${LANGUAGES[s.puzzle.lang].name} · ` : ''}
         {s.roundIndex + 1}/{s.puzzleCount}. feladvány · {categoryLabel(s.puzzle?.category ?? '')}
       </Text>
       {s.puzzle && (

@@ -1,4 +1,4 @@
-import { isGuessable, normalizeChar } from './alphabet';
+import { BABELGRAM_LANGS, foldChar, type LangCode } from './languages';
 import { countChar, isFullyRevealed, lettersOf } from './text';
 import {
   CONFIG_LIMITS,
@@ -27,6 +27,12 @@ export interface NewPlayer {
   id: string;
   name: string;
   avatar: string;
+  lang?: LangCode;
+}
+
+/** A feladvány nyelve (alapértelmezés: magyar). */
+export function puzzleLang(p: Puzzle): LangCode {
+  return p.lang ?? 'hu';
 }
 
 function bump(state: MatchState): void {
@@ -84,6 +90,13 @@ export function validateConfig(partial: Partial<MatchConfig>): MatchConfig {
   if (!Number.isInteger(cfg.afkPuzzleLimit) || cfg.afkPuzzleLimit < 1) {
     throw new EngineError('invalid_config', 'afkPuzzleLimit');
   }
+  const known = new Set<string>(BABELGRAM_LANGS);
+  if (cfg.mode !== 'classic' && cfg.mode !== 'babelgram') throw new EngineError('invalid_config', 'mode');
+  if (!known.has(cfg.classicLang)) throw new EngineError('invalid_config', 'classicLang');
+  if (cfg.helperMode !== 'own' && cfg.helperMode !== 'puzzle') throw new EngineError('invalid_config', 'helperMode');
+  const langs = [...new Set(cfg.languages)];
+  if (langs.length === 0 || !langs.every((l) => known.has(l))) throw new EngineError('invalid_config', 'languages');
+  cfg.languages = BABELGRAM_LANGS.filter((l) => langs.includes(l));
   return cfg;
 }
 
@@ -92,6 +105,7 @@ function makePlayer(np: NewPlayer, joinOrder: number, lives: number): PlayerStat
     id: np.id,
     name: np.name,
     avatar: np.avatar,
+    lang: np.lang ?? 'hu',
     joinOrder,
     presence: 'connected',
     role: 'active',
@@ -109,14 +123,14 @@ function makePlayer(np: NewPlayer, joinOrder: number, lives: number): PlayerStat
 export function createMatch(opts: {
   host: NewPlayer;
   config?: Partial<MatchConfig>;
-  scoreTable: ScoreTable;
+  scoreTables: Partial<Record<LangCode, ScoreTable>>;
   contentVersion: string;
 }): MatchState {
   const config = validateConfig(opts.config ?? {});
   return {
     rulesVersion: RULES_VERSION,
     config,
-    scoreTable: opts.scoreTable,
+    scoreTables: opts.scoreTables,
     contentVersion: opts.contentVersion,
     phase: 'lobby',
     puzzles: [],
@@ -155,6 +169,7 @@ export function joinPlayer(state: MatchState, np: NewPlayer): JoinKind {
     existing.presence = 'connected';
     existing.name = np.name;
     existing.avatar = np.avatar;
+    if (np.lang) existing.lang = np.lang;
     bump(state);
     return 'reconnected';
   }
@@ -325,8 +340,10 @@ export function submitPick(
   if (p.presence === 'removed') throw new EngineError('removed');
   if (p.role !== 'active' || !isSeated(p)) throw new EngineError('not_active');
   if (p.lives <= 0) throw new EngineError('no_lives');
-  const ch = normalizeChar(rawChar);
-  if ([...ch].length !== 1 || !isGuessable(ch)) throw new EngineError('invalid_char');
+  const puzzle = currentPuzzle(state);
+  if (!puzzle) throw new EngineError('wrong_phase');
+  const ch = [...rawChar].length === 1 ? foldChar(puzzleLang(puzzle), rawChar) : null;
+  if (!ch) throw new EngineError('invalid_char');
   if (state.usedChars.includes(ch)) throw new EngineError('char_used');
   if (p.pick !== ch) {
     p.pick = ch;
@@ -346,6 +363,7 @@ export function resolveTick(state: MatchState, rng: Rng): TickResult {
   if (state.phase !== 'tick') throw new EngineError('wrong_phase');
   const puzzle = currentPuzzle(state);
   if (!puzzle) throw new EngineError('wrong_phase');
+  const lang = puzzleLang(puzzle);
   const before = new Set(state.usedChars);
   const outcomes: TickOutcome[] = [];
   const newChars: string[] = [];
@@ -359,16 +377,16 @@ export function resolveTick(state: MatchState, rng: Rng): TickResult {
       continue;
     }
     p.pickedThisRound = true;
-    const occurrences = countChar(puzzle.text, pick);
+    const occurrences = countChar(puzzle.text, pick, lang);
     if (occurrences > 0) {
-      const value = state.scoreTable.scores[pick] ?? 0;
+      const value = state.scoreTables[lang]?.scores[pick] ?? 0;
       const points = value * occurrences;
       p.score += points;
       p.roundScore += points;
       outcomes.push({ playerId: p.id, pick, points, livesDelta: 0, hit: true, helperOnly: false });
     } else {
       p.lives -= 1;
-      const helperOnly = puzzle.helper ? countChar(puzzle.helper.value, pick) > 0 : false;
+      const helperOnly = puzzle.helper ? countChar(puzzle.helper.value, pick, lang) > 0 : false;
       outcomes.push({ playerId: p.id, pick, points: 0, livesDelta: -1, hit: false, helperOnly });
     }
     if (!before.has(pick) && !newChars.includes(pick)) newChars.push(pick);
@@ -378,7 +396,7 @@ export function resolveTick(state: MatchState, rng: Rng): TickResult {
   const revealed = new Set(state.usedChars);
 
   let roundEnded: RoundEndReason | null = null;
-  if (isFullyRevealed(puzzle.text, revealed)) roundEnded = 'solved';
+  if (isFullyRevealed(puzzle.text, revealed, lang)) roundEnded = 'solved';
   else if (!state.players.some(canPick)) roundEnded = 'all_out';
   else if (state.tickNo >= state.config.maxTicksPerPuzzle) roundEnded = 'tick_limit';
 
@@ -482,15 +500,15 @@ export function createNextMatch(prev: MatchState, byId: string): MatchState {
   if (prev.phase !== 'matchEnd') throw new EngineError('wrong_phase');
   const host = requirePlayer(prev, byId);
   const next = createMatch({
-    host: { id: host.id, name: host.name, avatar: host.avatar },
+    host: { id: host.id, name: host.name, avatar: host.avatar, lang: host.lang },
     config: prev.config,
-    scoreTable: prev.scoreTable,
+    scoreTables: prev.scoreTables,
     contentVersion: prev.contentVersion,
   });
   const stayers = prev.players
     .filter((p) => p.id !== host.id && p.staysForNext && p.presence === 'connected')
     .sort((a, b) => a.joinOrder - b.joinOrder);
-  for (const p of stayers) joinPlayer(next, { id: p.id, name: p.name, avatar: p.avatar });
+  for (const p of stayers) joinPlayer(next, { id: p.id, name: p.name, avatar: p.avatar, lang: p.lang });
   next.stateVersion = prev.stateVersion + 1;
   return next;
 }
@@ -528,5 +546,5 @@ export function winners(state: MatchState): string[] {
 
 /** A főfeladvány betűi (teszteléshez és ellenőrzéshez). */
 export function puzzleLetters(p: Puzzle): Set<string> {
-  return lettersOf(p.text);
+  return lettersOf(p.text, puzzleLang(p));
 }
