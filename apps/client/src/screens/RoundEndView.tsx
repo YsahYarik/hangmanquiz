@@ -8,6 +8,7 @@ import { connection } from '../net/connection';
 import { useRemaining } from '../net/useGame';
 import { Button } from '../ui/Button';
 import { chime } from '../ui/sound';
+import { Flag } from '../ui/Flag';
 import { categoryLabel, colors, font } from '../ui/theme';
 
 const REASON: Record<string, string> = {
@@ -60,10 +61,13 @@ export function RoundEndView({ room, game, onLeave }: { room: RoomSnapshot; game
       <ScrollView contentContainerStyle={styles.scroll}>
         <View testID="round-end-popup" style={styles.card}>
           <Text style={[font.title, { textAlign: 'center' }]}>{paused ? 'Szünet' : REASON[s.lastRoundEnd ?? ''] ?? ''}</Text>
-          <Text style={[font.small, { textAlign: 'center' }]}>
-            {s.config.mode === 'babelgram' && s.puzzle ? `${LANGUAGES[s.puzzle.lang].flag} ${LANGUAGES[s.puzzle.lang].name} · ` : ''}
-            {s.roundIndex + 1}/{s.puzzleCount}. feladvány · {categoryLabel(s.puzzle?.category ?? '')}
-          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            {s.config.mode === 'babelgram' && s.puzzle && <Flag lang={s.puzzle.lang} height={12} />}
+            <Text style={font.small}>
+              {s.config.mode === 'babelgram' && s.puzzle ? `${LANGUAGES[s.puzzle.lang].name} · ` : ''}
+              {s.roundIndex + 1}/{s.puzzleCount}. feladvány · {categoryLabel(s.puzzle?.category ?? '')}
+            </Text>
+          </View>
           <Text style={styles.solution}>{solution}</Text>
           {helper && (
             <Text style={styles.helper}>

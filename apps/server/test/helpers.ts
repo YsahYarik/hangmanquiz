@@ -13,6 +13,7 @@ export const scoreTable: ScoreTable = {
 
 export const content: GameContent = {
   contentVersion: 'test',
+  minCategorySize: 1,
   scoreTables: { hu: scoreTable, en: scoreTable },
   classicExtra: {
     hu: [

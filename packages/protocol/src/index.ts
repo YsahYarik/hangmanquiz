@@ -97,6 +97,8 @@ export type ServerMessage =
       serverNow: number;
       /** Classic módban választható nyelvek (amelyeken van elég tartalom). */
       classicLangs: LangCode[];
+      /** Játszható kategóriák: Classic nyelvenként, illetve Babelgramban. */
+      categories: { classic: Partial<Record<LangCode, string[]>>; babel: string[] };
     }
   | { t: 'joined'; code: string; playerId: string | null; role: 'player' | 'display' }
   | { t: 'state'; room: RoomSnapshot }

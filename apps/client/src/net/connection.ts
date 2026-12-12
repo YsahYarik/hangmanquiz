@@ -31,6 +31,8 @@ export interface ClientState {
   lastError: { code: string; message: string } | null;
   /** Classic módban választható nyelvek (a szerver tartalma szerint). */
   classicLangs: LangCode[];
+  /** Játszható kategóriák (a szerver tartalmából). */
+  categories: { classic: Partial<Record<LangCode, string[]>>; babel: string[] };
 }
 
 const initial: ClientState = {
@@ -44,6 +46,7 @@ const initial: ClientState = {
   toasts: [],
   lastError: null,
   classicLangs: ['hu'],
+  categories: { classic: {}, babel: [] },
 };
 
 type Listener = () => void;
@@ -139,7 +142,7 @@ class Connection {
       case 'welcome':
         void storage.setToken(m.sessionToken);
         this.welcomed = true;
-        this.set({ status: 'online', clockOffset: m.serverNow - Date.now(), classicLangs: m.classicLangs });
+        this.set({ status: 'online', clockOffset: m.serverNow - Date.now(), classicLangs: m.classicLangs, categories: m.categories });
         for (const q of this.queue.splice(0)) this.rawSend(q);
         return;
       case 'joined':

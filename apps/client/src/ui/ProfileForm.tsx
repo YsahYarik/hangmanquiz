@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { BABELGRAM_LANGS, LANGUAGES, type LangCode } from '@hq/engine';
 import { AVATAR_IDS, AVATARS, NAME_MAX_LENGTH } from '@hq/protocol';
 import { storage } from '../net/storage';
+import { FlagLabel } from './Flag';
 import { colors, radius } from './theme';
 
 export interface Profile {
@@ -47,7 +48,7 @@ export function ProfileForm({ profile, onChange }: { profile: Profile; onChange:
             onPress={() => onChange({ ...profile, lang: l })}
             style={[styles.langChip, profile.lang === l && styles.avatarSel]}
           >
-            <Text style={{ fontSize: 15 }}>{LANGUAGES[l].flag} {LANGUAGES[l].name}</Text>
+            <FlagLabel lang={l}><Text style={{ fontSize: 15 }}>{LANGUAGES[l].name}</Text></FlagLabel>
           </Pressable>
         ))}
       </View>

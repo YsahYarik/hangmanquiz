@@ -11,6 +11,7 @@ import { Keyboard } from '../ui/Keyboard';
 import { PlayerStrip } from '../ui/Players';
 import { PuzzleBoard, tileSize } from '../ui/PuzzleBoard';
 import { RevealPopup } from './RevealPopup';
+import { Flag } from '../ui/Flag';
 import { categoryLabel, colors, font } from '../ui/theme';
 
 /** A felhasznált betűk közül azok, amelyek szerepelnek a feladványban (a maszkból látszik). */
@@ -76,8 +77,9 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
 
   const header = (
     <View style={styles.header}>
-      <Text style={[font.small, { flexShrink: 1 }]} numberOfLines={1}>
-        {babel ? `${language.flag} ${language.name} · ` : ''}
+      {babel && <Flag lang={lang} height={13} style={{ marginRight: 6 }} />}
+      <Text style={[font.small, { flexShrink: 1, flex: 1 }]} numberOfLines={1}>
+        {babel ? `${language.name} · ` : ''}
         {s.roundIndex + 1}/{s.puzzleCount}. feladvány · {categoryLabel(s.puzzle?.category ?? '')}
         {s.pauseRequested ? ' · szünet a feladvány után' : ''}
       </Text>
@@ -122,10 +124,10 @@ export function GameView({ room, game, onLeave }: { room: RoomSnapshot; game: Cl
       )}
       {s.puzzle?.helper && (
         <View style={{ gap: 4, alignItems: 'center' }}>
-          <Text style={[font.small, { fontWeight: '700' }]}>
-            {s.puzzle.helper.proportional ? `${LANGUAGES[s.puzzle.helper.lang].flag} ` : ''}
-            {s.puzzle.helper.label}
-          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            {s.puzzle.helper.proportional && <Flag lang={s.puzzle.helper.lang} height={12} />}
+            <Text style={[font.small, { fontWeight: '700' }]}>{s.puzzle.helper.label}</Text>
+          </View>
           <PuzzleBoard mask={s.puzzle.helper.mask} width={boardWidth} maxTile={helperMax} variant="helper" />
         </View>
       )}

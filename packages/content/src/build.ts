@@ -21,6 +21,8 @@ export interface GameContent {
   /** Egynyelvű (Classic) feladványok nyelvenként, a fogalmakon felül (pl. magyar tesztállomány). */
   classicExtra: Partial<Record<LangCode, Puzzle[]>>;
   concepts: ConceptBundle;
+  /** Egy kategória ennyi feladványtól játszható (alapértelmezés: MIN_CATEGORY_SIZE). */
+  minCategorySize?: number;
 }
 
 function helperIn(bundle: ConceptBundle, c: Concept, lang: LangCode): Helper | undefined {
@@ -66,11 +68,45 @@ export function conceptToBabel(bundle: ConceptBundle, c: Concept, lang: LangCode
   return p;
 }
 
+/** Egy kategória csak ennyi feladványtól játszható (kevesebbnél ismétlődne / egyoldalú lenne). */
+export const MIN_CATEGORY_SIZE = 10;
+
+/** Csak a játszható kategóriák elemei maradnak. */
+function playableOnly<T extends { category: string }>(items: T[], min = MIN_CATEGORY_SIZE): T[] {
+  const counts = new Map<string, number>();
+  for (const it of items) counts.set(it.category, (counts.get(it.category) ?? 0) + 1);
+  return items.filter((it) => (counts.get(it.category) ?? 0) >= min);
+}
+
+function categoriesOf(items: { category: string }[]): string[] {
+  return [...new Set(items.map((i) => i.category))].sort();
+}
+
 export function classicPool(content: GameContent, lang: LangCode): Puzzle[] {
   const fromConcepts = content.concepts.concepts
     .map((c) => conceptToClassic(content.concepts, c, lang))
     .filter((p): p is Puzzle => p !== null);
-  return [...(content.classicExtra[lang] ?? []), ...fromConcepts];
+  return playableOnly([...(content.classicExtra[lang] ?? []), ...fromConcepts], content.minCategorySize);
+}
+
+function babelConcepts(content: GameContent, languages: readonly LangCode[]) {
+  const pool = new Set(languages);
+  return playableOnly(content.concepts.concepts.filter((c) => Object.keys(c.variants).some((l) => pool.has(l as LangCode))), content.minCategorySize);
+}
+
+/** Játszható kategóriák módonként és nyelvenként (a lobby ezeket kínálja fel). */
+export interface CategoryAvailability {
+  classic: Partial<Record<LangCode, string[]>>;
+  babel: string[];
+}
+
+export function categoryAvailability(content: GameContent): CategoryAvailability {
+  const classic: Partial<Record<LangCode, string[]>> = {};
+  for (const l of BABELGRAM_LANGS) {
+    const cats = categoriesOf(classicPool(content, l));
+    if (cats.length) classic[l] = cats;
+  }
+  return { classic, babel: categoriesOf(babelConcepts(content, BABELGRAM_LANGS)) };
 }
 
 /** Classic nyelvek, amelyeken van játszható tartalom (legalább 5 feladvány). */
@@ -87,8 +123,7 @@ export function babelPuzzles(
   config: Pick<MatchConfig, 'languages' | 'puzzleCount' | 'categories' | 'helperMode'>,
   rng: Rng,
 ): Puzzle[] {
-  const pool = new Set(config.languages);
-  const usable = content.concepts.concepts.filter((c) => Object.keys(c.variants).some((l) => pool.has(l as LangCode)));
+  const usable = babelConcepts(content, config.languages);
   // A sorsolóhoz fogalmakat „feladványként” adunk át (csak id és kategória számít).
   const picked = selectPuzzles(
     usable.map((c) => ({ id: c.id, category: c.category, text: '' })),

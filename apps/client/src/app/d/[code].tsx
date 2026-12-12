@@ -9,6 +9,7 @@ import { useGame, useRemaining } from '../../net/useGame';
 import { TimerBar } from '../../ui/Common';
 import { PlayerStrip } from '../../ui/Players';
 import { PuzzleBoard, tileSize } from '../../ui/PuzzleBoard';
+import { Flag } from '../../ui/Flag';
 import { categoryLabel, colors } from '../../ui/theme';
 
 const W = 1920;
@@ -90,10 +91,13 @@ export default function DisplayScreen() {
       <View style={styles.game}>
         <View style={styles.left}>
           <View style={styles.topRow}>
-            <Text style={styles.meta}>
-              {s.config.mode === 'babelgram' && s.puzzle ? `${LANGUAGES[s.puzzle.lang].flag} ${LANGUAGES[s.puzzle.lang].name} · ` : ''}
-              {s.roundIndex + 1}/{s.puzzleCount} · {categoryLabel(s.puzzle?.category ?? '')}
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              {s.config.mode === 'babelgram' && s.puzzle && <Flag lang={s.puzzle.lang} height={26} />}
+              <Text style={styles.meta}>
+                {s.config.mode === 'babelgram' && s.puzzle ? `${LANGUAGES[s.puzzle.lang].name} · ` : ''}
+                {s.roundIndex + 1}/{s.puzzleCount} · {categoryLabel(s.puzzle?.category ?? '')}
+              </Text>
+            </View>
             <Text style={styles.meta}>
               {s.phase === 'tick' ? `${Math.ceil(remaining / 1000)} mp`
                 : s.phase === 'paused' ? 'SZÜNET'
@@ -109,10 +113,10 @@ export default function DisplayScreen() {
             )}
             {shownHelper && (
               <View style={{ alignItems: 'center', gap: 8, marginTop: 30 }}>
-                <Text style={[styles.meta, { color: colors.teal }]}>
-                  {shownHelper.proportional ? `${LANGUAGES[shownHelper.lang].flag} ` : ''}
-                  {shownHelper.label}
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  {shownHelper.proportional && <Flag lang={shownHelper.lang} height={22} />}
+                  <Text style={[styles.meta, { color: colors.teal }]}>{shownHelper.label}</Text>
+                </View>
                 <PuzzleBoard mask={shownHelper.mask} width={1000} maxTile={s.puzzle ? Math.round(tileSize(s.puzzle.mask, 1180, 96) * 0.5) : 48} variant="helper" />
               </View>
             )}

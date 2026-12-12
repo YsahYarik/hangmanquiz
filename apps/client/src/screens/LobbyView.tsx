@@ -9,6 +9,7 @@ import { useGame } from '../net/useGame';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Common';
 import { LobbyList } from '../ui/Players';
+import { FlagLabel } from '../ui/Flag';
 import { CATEGORY_LABELS, colors, font, radius } from '../ui/theme';
 
 function Options<T extends number>(props: {
@@ -47,6 +48,12 @@ function sameValue(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+/** Az aktuális módban és nyelven játszható kategóriák (ha a szerver még nem küldte: mind). */
+function availableCategories(av: { classic: Partial<Record<LangCode, string[]>>; babel: string[] }, cfg: MatchConfig): string[] {
+  const list = cfg.mode === 'babelgram' ? av.babel : av.classic[cfg.classicLang];
+  return list && list.length ? list : Object.keys(CATEGORY_LABELS);
+}
+
 /** Becsült játékidő percben: feladványonként felvezetés, kb. 8 kör, kiértékelés, eredmény. */
 function estimateMinutes(cfg: MatchConfig): number {
   const perPuzzle = 3 + 8 * (cfg.tickSeconds + 1.5) + 5;
@@ -59,17 +66,18 @@ function estimateMinutes(cfg: MatchConfig): number {
  */
 function SettingsSummary({ cfg }: { cfg: MatchConfig }) {
   const babel = cfg.mode === 'babelgram';
-  const allCats = Object.keys(CATEGORY_LABELS);
+  const game = useGame();
+  const allCats = availableCategories(game.categories, cfg);
   const rows: [string, string, string][] = [
     ['mode', 'Játékmód', babel ? 'Babelgram' : 'Classic'],
     babel
-      ? ['languages', 'Nyelvek', cfg.languages.map((l) => `${LANGUAGES[l].flag} ${LANGUAGES[l].name}`).join(', ')]
-      : ['classicLang', 'Nyelv', `${LANGUAGES[cfg.classicLang].flag} ${LANGUAGES[cfg.classicLang].name}`],
+      ? ['languages', 'Nyelvek', cfg.languages.map((l) => LANGUAGES[l].name).join(', ')]
+      : ['classicLang', 'Nyelv', LANGUAGES[cfg.classicLang].name],
     ...(babel ? [['helperMode', 'Segítség', cfg.helperMode === 'own' ? 'a saját nyelveden' : 'a feladvány nyelvén'] as [string, string, string]] : []),
     ['lives', 'Életek', `${cfg.lives} feladványonként`],
     ['tickSeconds', 'Tippidő', `${cfg.tickSeconds} mp`],
     ['puzzleCount', 'Feladványok', `${cfg.puzzleCount} db`],
-    ['categories', 'Kategóriák', (cfg.categories.length ? cfg.categories : allCats).map((c) => CATEGORY_LABELS[c] ?? c).join(', ')],
+    ['categories', 'Kategóriák', (cfg.categories.length ? cfg.categories.filter((c) => allCats.includes(c)) : allCats).map((c) => CATEGORY_LABELS[c] ?? c).join(', ')],
   ];
   const prev = useRef<MatchConfig>(cfg);
   const [changed, setChanged] = useState<Set<string>>(new Set());
@@ -142,10 +150,12 @@ export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () =
     const next = cfg.languages.includes(l) ? cfg.languages.filter((x) => x !== l) : [...cfg.languages, l];
     if (next.length > 0) set({ languages: next });
   };
-  const cats = Object.keys(CATEGORY_LABELS);
+  // Csak a játszható (elég feladvánnyal rendelkező) kategóriák az aktuális módban és nyelven.
+  const cats = availableCategories(game.categories, cfg);
   const toggleCat = (c: string) => {
-    const cur = cfg.categories.length ? cfg.categories : cats;
+    const cur = cfg.categories.length ? cfg.categories.filter((x) => cats.includes(x)) : cats;
     const next = cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c];
+    if (next.length === 0) return; // legalább egy kategória maradjon
     set({ categories: next.length === cats.length ? [] : next });
   };
 
@@ -222,9 +232,9 @@ export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () =
                   onPress={() => set({ classicLang: l })}
                   style={[styles.chip, cfg.classicLang === l && styles.chipSel]}
                 >
-                  <Text style={[styles.chipText, cfg.classicLang === l && { color: colors.white }]}>
-                    {LANGUAGES[l].flag} {LANGUAGES[l].name}
-                  </Text>
+                  <FlagLabel lang={l}>
+                    <Text style={[styles.chipText, cfg.classicLang === l && { color: colors.white }]}>{LANGUAGES[l].name}</Text>
+                  </FlagLabel>
                 </Pressable>
               ))}
             </View>
@@ -249,9 +259,9 @@ export function LobbyView({ room, onLeave }: { room: RoomSnapshot; onLeave: () =
                       onPress={() => toggleLang(l)}
                       style={[styles.chip, on && styles.chipSel]}
                     >
-                      <Text style={[styles.chipText, on && { color: colors.white }]}>
-                        {on ? '☑' : '☐'} {LANGUAGES[l].flag} {LANGUAGES[l].name}
-                      </Text>
+                      <FlagLabel lang={l}>
+                        <Text style={[styles.chipText, on && { color: colors.white }]}>{on ? '☑' : '☐'} {LANGUAGES[l].name}</Text>
+                      </FlagLabel>
                     </Pressable>
                   );
                 })}

@@ -41,3 +41,13 @@ describe('feladványsor építése', () => {
     expect(ps.every((p) => p.lang === 'it' && p.helper?.label === 'Regia' && !p.localHelpers)).toBe(true);
   });
 });
+
+describe('játszható kategóriák', () => {
+  it('a ritka kategóriák (pl. egyetlen idézet) nem kerülnek a játékba', async () => {
+    const { BUNDLED_CONTENT, categoryAvailability, classicPool } = await import('../src/index');
+    const av = categoryAvailability(BUNDLED_CONTENT);
+    expect(av.classic.hu).toEqual(['MOVIE', 'PROVERB']);
+    expect(av.babel).toEqual(['MOVIE', 'PROVERB']);
+    expect(classicPool(BUNDLED_CONTENT, 'hu').some((p) => p.category === 'QUOTE')).toBe(false);
+  });
+});

@@ -9,7 +9,7 @@ import {
   type ServerMessage,
 } from '@hq/protocol';
 import type { LangCode, MatchConfig } from '@hq/engine';
-import { classicLanguages } from '@hq/content';
+import { categoryAvailability, classicLanguages, type CategoryAvailability } from '@hq/content';
 import { checkAvatar, checkName } from './moderation';
 import { Room, RoomError, type ContentSource, type Conn, type Timing } from './room';
 
@@ -52,9 +52,11 @@ export class Hub {
   private readonly rng: () => number;
 
   private readonly classicLangs: LangCode[];
+  private readonly categories: CategoryAvailability;
 
   constructor(private readonly opts: HubOptions) {
     this.classicLangs = classicLanguages(opts.content);
+    this.categories = categoryAvailability(opts.content);
     this.now = opts.now ?? Date.now;
     this.rng = opts.rng ?? cryptoRng;
   }
@@ -190,6 +192,7 @@ export class Hub {
       sessionToken: s.token,
       serverNow: this.now(),
       classicLangs: this.classicLangs,
+      categories: this.categories,
     });
 
     // Automatikus visszatérés a szobába.
