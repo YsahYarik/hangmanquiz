@@ -15,7 +15,7 @@ describe('feladványsor építése', () => {
     const pool = classicPool(BUNDLED_CONTENT, 'de');
     const jaws = pool.find((p) => p.id === 'movie_jaws:de')!;
     expect(jaws.helper).toEqual({ label: 'Regie', value: 'Steven Spielberg' });
-    expect(pool.find((p) => p.id === 'proverb_rome:de')!.helper).toBeUndefined();
+    expect(pool.find((p) => p.id === 'proverb_rome_wasnt_built_in_a_day:de')!.helper).toBeUndefined();
     expect(classicLanguages(BUNDLED_CONTENT)).toEqual(['hu', 'en', 'de', 'fr', 'es', 'it', 'pl']);
   });
 

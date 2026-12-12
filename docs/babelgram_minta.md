@@ -1,6 +1,6 @@
 # Babelgram – mintaadatbázis (10 film, 10 szólás, 7 nyelv)
 
-Forrás: `packages/content/data/babel/sample_concepts.json`. Ez a fájl abból készült, áttekintésre.
+Forrás: régi minta (azóta a `packages/content/data/source/babel/*.xlsx` táblázatokból készül a `data/babel/concepts.json`, `pnpm content:babel`). Ez a fájl áttekintésre készült.
 
 - Filmeknél a hivatalos helyi cím szerepel, segítség: a rendező (a címke a játékos nyelvén).
 - Szólásoknál a helyi megfelelő szerepel, nem szó szerinti fordítás. Ha egy nyelven nincs megfelelő, ott kimarad (—).

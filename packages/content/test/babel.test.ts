@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BABELGRAM_LANGS, LANGUAGES } from '@hq/engine';
-import sample from '../data/babel/sample_concepts.json' with { type: 'json' };
+import sample from '../data/babel/concepts.json' with { type: 'json' };
 import scores from '../data/scores/letter_scores.json' with { type: 'json' };
 import { coverage, validateConcepts, type ConceptBundle } from '../src/babel';
 
@@ -17,7 +17,7 @@ describe('Babelgram mintaadatbázis', () => {
     for (const l of BABELGRAM_LANGS) expect(cov[l]).toBeGreaterThanOrEqual(19);
   });
   it('a hiányzó helyi megfelelő kimarad (spanyol „túl sok szakács”)', () => {
-    const c = bundle.concepts.find((x) => x.id === 'proverb_too_many_cooks')!;
+    const c = bundle.concepts.find((x) => x.id === 'proverb_too_many_cooks_spoil_the_broth')!;
     expect(c.variants.es).toBeUndefined();
   });
   it('minden nyelvhez teljes betűponttábla tartozik', () => {

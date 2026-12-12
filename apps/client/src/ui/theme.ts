@@ -24,10 +24,12 @@ export const font = {
 
 export const CATEGORY_LABELS: Record<string, string> = {
   MOVIE: 'Film',
-  BOOK: 'Könyv',
+  PROVERB: 'Szólás',
   QUOTE: 'Idézet',
-  PROVERB: 'Közmondás',
-  CELEBRITY: 'Híresség',
+  COUNTRY: 'Ország',
+  PERSON: 'Híres ember',
+  CHARACTER: 'Kitalált karakter',
+  BOOK: 'Könyv',
 };
 
 export const categoryLabel = (c: string) => CATEGORY_LABELS[c] ?? c;

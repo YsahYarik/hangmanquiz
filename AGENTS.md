@@ -6,7 +6,7 @@ Kompetitív, magyar nyelvű, többjátékos betűjáték (2–10 fő). A teljes 
 
 - `packages/engine` – tiszta, determinisztikus szabálymotor. Nincs hálózat, adatbázis, valós óra; a véletlen injektált (`Rng`). Minden szabályváltozás ide kerül, tesztekkel.
 - `packages/protocol` – kliens–szerver üzenetek, `PROTOCOL_VERSION`, bejövő üzenet ellenőrzése. Protokolltörő változásnál emeld a verziót.
-- `packages/content` – feladványok és pontozótábla: `data/source/*.csv` (Google Sheet export) → `data/seed/content_hu.json` (`pnpm content:import`). Validátor: `pnpm content:validate`.
+- `packages/content` – feladványok és pontozótábla: `data/source/*.csv` (Google Sheet export) → `data/seed/content_hu.json` (`pnpm content:import`). Validátor: `pnpm content:validate`. Többnyelvű (Babelgram) fogalmak: `data/source/babel/*.xlsx` (kategóriánként egy fül) → `data/babel/concepts.json` + `import_report.md` (`pnpm content:babel`); több fájl egyesül, a hibás nyelvi változat kimarad.
 - `apps/server` – Node.js WebSocket-szerver (Render). Szerveroldali időzítés, szobák, munkamenetek.
 - `apps/client` – Expo (React Native) kliens Androidra, iOS-re és webre egy kódbázisból, Expo Routerrel. Lásd `apps/client/AGENTS.md`.
 

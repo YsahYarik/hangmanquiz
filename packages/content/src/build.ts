@@ -29,13 +29,13 @@ function helperIn(bundle: ConceptBundle, c: Concept, lang: LangCode): Helper | u
   if (!c.helper) return undefined;
   const label = bundle.helperLabels[c.helper.type]?.[lang];
   if (!label) return undefined;
-  if (c.helper.type === 'director') {
-    const value = c.variants[lang]?.helperValue ?? c.helper.value;
-    return value ? { label, value } : undefined;
+  if (c.helper.type === 'equivalent') {
+    // a játékos nyelvű megfelelő
+    const v = c.variants[lang]?.text;
+    return v ? { label, value: v } : undefined;
   }
-  // equivalent: a játékos nyelvű megfelelő
-  const v = c.variants[lang]?.text;
-  return v ? { label, value: v } : undefined;
+  const value = c.variants[lang]?.helperValue ?? c.helper.value;
+  return value ? { label, value } : undefined;
 }
 
 /** Egy fogalom egynyelvű feladványa (segítség a feladvány nyelvén, ha értelmes). */
@@ -44,7 +44,7 @@ export function conceptToClassic(bundle: ConceptBundle, c: Concept, lang: LangCo
   if (!v) return null;
   const p: Puzzle = { id: `${c.id}:${lang}`, category: c.category, lang, text: v.text };
   // A „megfelelő” típusú segítség a feladvány nyelvén maga a megfejtés lenne: kimarad.
-  if (c.helper?.type === 'director') {
+  if (c.helper && c.helper.type !== 'equivalent') {
     const h = helperIn(bundle, c, lang);
     if (h) p.helper = h;
   }

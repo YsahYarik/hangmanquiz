@@ -9,13 +9,15 @@
     "import": "tsx scripts/import.ts",
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "babel": "tsx scripts/babel-import.ts"
   },
   "dependencies": {
     "@hq/engine": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "read-excel-file": "^9.3.26",
     "tsx": "^4.20.0",
     "typescript": "~5.9.0",
     "vitest": "^3.2.0"

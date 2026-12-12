@@ -6,10 +6,11 @@ export * from './validate';
 
 export * from './babel';
 export * from './build';
+export * from './sheet';
 
 import type { LangCode, ScoreTable } from '@hq/engine';
 import seedJson from '../data/seed/content_hu.json' with { type: 'json' };
-import conceptsJson from '../data/babel/sample_concepts.json' with { type: 'json' };
+import conceptsJson from '../data/babel/concepts.json' with { type: 'json' };
 import scoresJson from '../data/scores/letter_scores.json' with { type: 'json' };
 import type { ConceptBundle } from './babel';
 import type { GameContent } from './build';

@@ -15,7 +15,8 @@
     "dev:client": "pnpm --filter @hq/client start",
     "dev:web": "pnpm --filter @hq/client web",
     "content:import": "pnpm --filter @hq/content run import",
-    "content:validate": "pnpm --filter @hq/content run validate"
+    "content:validate": "pnpm --filter @hq/content run validate",
+    "content:babel": "pnpm --filter @hq/content run babel"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

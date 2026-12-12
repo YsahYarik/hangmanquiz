@@ -6,10 +6,12 @@ export interface CategoryInfo {
 
 export const CATEGORIES: readonly CategoryInfo[] = [
   { code: 'MOVIE', label: 'Film' },
-  { code: 'BOOK', label: 'Könyv' },
+  { code: 'PROVERB', label: 'Szólás' },
   { code: 'QUOTE', label: 'Idézet' },
-  { code: 'PROVERB', label: 'Közmondás' },
-  { code: 'CELEBRITY', label: 'Híresség' },
+  { code: 'COUNTRY', label: 'Ország' },
+  { code: 'PERSON', label: 'Híres ember' },
+  { code: 'CHARACTER', label: 'Kitalált karakter' },
+  { code: 'BOOK', label: 'Könyv' },
 ];
 
 export const CATEGORY_CODES: ReadonlySet<string> = new Set(CATEGORIES.map((c) => c.code));

@@ -1,6 +1,5 @@
 {
- "_leiras": "Babelgram mintaadatbázis. Egy fogalom = egy feladvány több nyelvi változattal. Filmeknél a hivatalos helyi cím, szólásoknál a helyi megfelelő; ha nincs megfelelő, az adott nyelv kimarad. 'verify': ezeket a változatokat anyanyelvi ellenőrzés előtt bizonytalannak jelöltük.",
- "contentVersion": "babel-sample-1",
+ "contentVersion": "babel-2026.12.12",
  "helperLabels": {
   "director": {
    "hu": "Rendező",
@@ -19,6 +18,42 @@
    "es": "En tu idioma",
    "it": "Nella tua lingua",
    "pl": "W twoim języku"
+  },
+  "speaker": {
+   "hu": "Ki mondta",
+   "en": "Said by",
+   "de": "Gesagt von",
+   "fr": "Dit par",
+   "es": "Dicho por",
+   "it": "Detto da",
+   "pl": "Autor"
+  },
+  "continent": {
+   "hu": "Kontinens",
+   "en": "Continent",
+   "de": "Kontinent",
+   "fr": "Continent",
+   "es": "Continente",
+   "it": "Continente",
+   "pl": "Kontynent"
+  },
+  "occupation": {
+   "hu": "Foglalkozás",
+   "en": "Occupation",
+   "de": "Beruf",
+   "fr": "Profession",
+   "es": "Profesión",
+   "it": "Professione",
+   "pl": "Zawód"
+  },
+  "story": {
+   "hu": "Történet",
+   "en": "Story",
+   "de": "Geschichte",
+   "fr": "Histoire",
+   "es": "Historia",
+   "it": "Storia",
+   "pl": "Historia"
   }
  },
  "concepts": [
@@ -89,7 +124,7 @@
    "verify": []
   },
   {
-   "id": "movie_godfather",
+   "id": "movie_the_godfather",
    "category": "MOVIE",
    "helper": {
     "type": "director",
@@ -155,7 +190,7 @@
    "verify": []
   },
   {
-   "id": "movie_close_encounters",
+   "id": "movie_close_encounters_of_the_third_kind",
    "category": "MOVIE",
    "helper": {
     "type": "director",
@@ -221,7 +256,7 @@
    "verify": []
   },
   {
-   "id": "movie_silence_of_the_lambs",
+   "id": "movie_the_silence_of_the_lambs",
    "category": "MOVIE",
    "helper": {
     "type": "director",
@@ -287,7 +322,7 @@
    "verify": []
   },
   {
-   "id": "movie_cuckoos_nest",
+   "id": "movie_one_flew_over_the_cuckoos_nest",
    "category": "MOVIE",
    "helper": {
     "type": "director",
@@ -353,7 +388,7 @@
    "verify": []
   },
   {
-   "id": "proverb_early_bird",
+   "id": "proverb_the_early_bird_catches_the_worm",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -385,7 +420,7 @@
    "verify": []
   },
   {
-   "id": "proverb_gift_horse",
+   "id": "proverb_dont_look_a_gift_horse_in",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -417,7 +452,7 @@
    "verify": []
   },
   {
-   "id": "proverb_silence_golden",
+   "id": "proverb_speech_is_silver_silence_is_golden",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -446,12 +481,10 @@
     }
    },
    "status": "draft",
-   "verify": [
-    "es"
-   ]
+   "verify": []
   },
   {
-   "id": "proverb_glitters",
+   "id": "proverb_all_that_glitters_is_not_gold",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -483,7 +516,7 @@
    "verify": []
   },
   {
-   "id": "proverb_apple_tree",
+   "id": "proverb_the_apple_doesnt_fall_far_from",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -515,7 +548,7 @@
    "verify": []
   },
   {
-   "id": "proverb_iron_hot",
+   "id": "proverb_strike_while_the_iron_is_hot",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -544,12 +577,10 @@
     }
    },
    "status": "draft",
-   "verify": [
-    "es"
-   ]
+   "verify": []
   },
   {
-   "id": "proverb_rome",
+   "id": "proverb_rome_wasnt_built_in_a_day",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -581,7 +612,7 @@
    "verify": []
   },
   {
-   "id": "proverb_swallow",
+   "id": "proverb_one_swallow_does_not_make_a",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -613,7 +644,7 @@
    "verify": []
   },
   {
-   "id": "proverb_smoke_fire",
+   "id": "proverb_theres_no_smoke_without_fire",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -645,7 +676,7 @@
    "verify": []
   },
   {
-   "id": "proverb_too_many_cooks",
+   "id": "proverb_too_many_cooks_spoil_the_broth",
    "category": "PROVERB",
    "helper": {
     "type": "equivalent"
@@ -671,10 +702,163 @@
     }
    },
    "status": "draft",
-   "verify": [
-    "fr",
-    "it"
-   ]
+   "verify": []
+  },
+  {
+   "id": "quote_the_die_is_cast",
+   "category": "QUOTE",
+   "helper": {
+    "type": "speaker"
+   },
+   "variants": {
+    "hu": {
+     "text": "A kocka el van vetve",
+     "helperValue": "Julius Caesar"
+    },
+    "en": {
+     "text": "The die is cast",
+     "helperValue": "Julius Caesar"
+    },
+    "de": {
+     "text": "Die Würfel sind gefallen",
+     "helperValue": "Julius Caesar"
+    },
+    "fr": {
+     "text": "Le sort en est jeté",
+     "helperValue": "Jules César"
+    },
+    "es": {
+     "text": "La suerte está echada",
+     "helperValue": "Julio César"
+    },
+    "it": {
+     "text": "Il dado è tratto",
+     "helperValue": "Giulio Cesare"
+    },
+    "pl": {
+     "text": "Kości zostały rzucone",
+     "helperValue": "Juliusz Cezar"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "country_japan",
+   "category": "COUNTRY",
+   "helper": {
+    "type": "continent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Japán",
+     "helperValue": "Ázsia"
+    },
+    "en": {
+     "text": "Japan",
+     "helperValue": "Asia"
+    },
+    "de": {
+     "text": "Japan",
+     "helperValue": "Asien"
+    },
+    "fr": {
+     "text": "Japon",
+     "helperValue": "Asie"
+    },
+    "es": {
+     "text": "Japón",
+     "helperValue": "Asia"
+    },
+    "it": {
+     "text": "Giappone",
+     "helperValue": "Asia"
+    },
+    "pl": {
+     "text": "Japonia",
+     "helperValue": "Azja"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "person_christopher_columbus",
+   "category": "PERSON",
+   "helper": {
+    "type": "occupation"
+   },
+   "variants": {
+    "hu": {
+     "text": "Kolumbusz Kristóf",
+     "helperValue": "Felfedező"
+    },
+    "en": {
+     "text": "Christopher Columbus",
+     "helperValue": "Explorer"
+    },
+    "de": {
+     "text": "Christoph Kolumbus",
+     "helperValue": "Entdecker"
+    },
+    "fr": {
+     "text": "Christophe Colomb",
+     "helperValue": "Explorateur"
+    },
+    "es": {
+     "text": "Cristóbal Colón",
+     "helperValue": "Explorador"
+    },
+    "it": {
+     "text": "Cristoforo Colombo",
+     "helperValue": "Esploratore"
+    },
+    "pl": {
+     "text": "Krzysztof Kolumb",
+     "helperValue": "Odkrywca"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "character_gandalf",
+   "category": "CHARACTER",
+   "helper": {
+    "type": "story"
+   },
+   "variants": {
+    "hu": {
+     "text": "Gandalf",
+     "helperValue": "A Gyűrűk Ura"
+    },
+    "en": {
+     "text": "Gandalf",
+     "helperValue": "The Lord of the Rings"
+    },
+    "de": {
+     "text": "Gandalf",
+     "helperValue": "Der Herr der Ringe"
+    },
+    "fr": {
+     "text": "Gandalf",
+     "helperValue": "Le Seigneur des anneaux"
+    },
+    "es": {
+     "text": "Gandalf",
+     "helperValue": "El Señor de los Anillos"
+    },
+    "it": {
+     "text": "Gandalf",
+     "helperValue": "Il Signore degli Anelli"
+    },
+    "pl": {
+     "text": "Gandalf",
+     "helperValue": "Władca Pierścieni"
+    }
+   },
+   "status": "draft",
+   "verify": []
   }
  ]
 }

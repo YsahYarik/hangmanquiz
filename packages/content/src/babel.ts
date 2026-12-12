@@ -5,7 +5,13 @@
 import { BABELGRAM_LANGS, foldChar, LIGATURES, type LangCode } from '@hq/engine';
 import { CATEGORY_CODES } from './categories';
 
-export type HelperType = 'director' | 'equivalent';
+/**
+ * director: közös érték (rendező), a címke a játékos nyelvén.
+ * equivalent: a segítség a játékos saját nyelvű változata (szólások).
+ * speaker / continent / occupation / story: nyelvenkénti érték (ConceptVariant.helperValue),
+ * vagy ha nincs, a közös `helper.value`.
+ */
+export type HelperType = 'director' | 'equivalent' | 'speaker' | 'continent' | 'occupation' | 'story';
 
 export interface ConceptVariant {
   text: string;
@@ -16,10 +22,6 @@ export interface ConceptVariant {
 export interface Concept {
   id: string;
   category: string;
-  /**
-   * director: közös érték (a rendező neve), a címke a játékos nyelvén.
-   * equivalent: a segítség a játékos saját nyelvű változata (szólásoknál a helyi megfelelő).
-   */
   helper?: { type: HelperType; value?: string };
   variants: Partial<Record<LangCode, ConceptVariant>>;
   status: 'draft' | 'reviewed';
@@ -29,7 +31,7 @@ export interface Concept {
 
 export interface ConceptBundle {
   contentVersion: string;
-  helperLabels: Record<HelperType, Partial<Record<LangCode, string>>>;
+  helperLabels: Partial<Record<HelperType, Partial<Record<LangCode, string>>>>;
   concepts: Concept[];
 }
 
@@ -76,12 +78,16 @@ export function validateConcepts(bundle: ConceptBundle): ConceptIssue[] {
       const v = c.variants[lang]!;
       const text = v.text.normalize('NFC');
       if (text !== text.trim() || /\s{2,}/.test(text)) err('Fölösleges szóköz', lang);
+      if (/[\/()"„”“«»]/.test(text)) err('Perjel, zárójel vagy idézőjel a szövegben', lang);
       const bad = badChars(lang, text);
       if (bad.length) err(`Nem tippelhető karakter: ${bad.join(' ')}`, lang);
       const letters = [...text].filter((ch) => foldChar(lang, ch) !== null).length;
       if (letters < 3) err(`Túl rövid (${letters} betű)`, lang);
       if (text.length > 70) warn(`Hosszú (${text.length} karakter)`, lang);
       if (c.helper && !bundle.helperLabels[c.helper.type]?.[lang]) err('Hiányzó segítőcímke ezen a nyelven', lang);
+      if (v.helperValue !== undefined) {
+        if (v.helperValue.length > 40) warn(`Hosszú segítség (${v.helperValue.length} karakter)`, lang);
+      } else if (c.helper && c.helper.type !== 'equivalent' && !c.helper.value) warn('Hiányzó segítség', lang);
     }
     for (const lang of c.verify) if (!c.variants[lang]) warn(`Ellenőrzésre jelölt, de hiányzó nyelv: ${lang}`);
   }
