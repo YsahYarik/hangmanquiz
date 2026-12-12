@@ -9,3 +9,4 @@ import type { ContentSeed } from './seed';
 
 /** A beépített (teszt) tartalom. Élesben a szerver a Supabase-ből tölti. */
 export const BUNDLED_SEED = seedJson as ContentSeed;
+export * from './babel';

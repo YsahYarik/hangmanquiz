@@ -1,0 +1,680 @@
+{
+ "_leiras": "Babelgram mintaadatbázis. Egy fogalom = egy feladvány több nyelvi változattal. Filmeknél a hivatalos helyi cím, szólásoknál a helyi megfelelő; ha nincs megfelelő, az adott nyelv kimarad. 'verify': ezeket a változatokat anyanyelvi ellenőrzés előtt bizonytalannak jelöltük.",
+ "contentVersion": "babel-sample-1",
+ "helperLabels": {
+  "director": {
+   "hu": "Rendező",
+   "en": "Director",
+   "de": "Regie",
+   "fr": "Réalisation",
+   "es": "Dirección",
+   "it": "Regia",
+   "pl": "Reżyseria"
+  },
+  "equivalent": {
+   "hu": "A te nyelveden",
+   "en": "In your language",
+   "de": "In deiner Sprache",
+   "fr": "Dans ta langue",
+   "es": "En tu idioma",
+   "it": "Nella tua lingua",
+   "pl": "W twoim języku"
+  }
+ },
+ "concepts": [
+  {
+   "id": "movie_jaws",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Steven Spielberg"
+   },
+   "variants": {
+    "hu": {
+     "text": "A cápa"
+    },
+    "en": {
+     "text": "Jaws"
+    },
+    "de": {
+     "text": "Der weiße Hai"
+    },
+    "fr": {
+     "text": "Les Dents de la mer"
+    },
+    "es": {
+     "text": "Tiburón"
+    },
+    "it": {
+     "text": "Lo squalo"
+    },
+    "pl": {
+     "text": "Szczęki"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_back_to_the_future",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Robert Zemeckis"
+   },
+   "variants": {
+    "hu": {
+     "text": "Vissza a jövőbe"
+    },
+    "en": {
+     "text": "Back to the Future"
+    },
+    "de": {
+     "text": "Zurück in die Zukunft"
+    },
+    "fr": {
+     "text": "Retour vers le futur"
+    },
+    "es": {
+     "text": "Regreso al futuro"
+    },
+    "it": {
+     "text": "Ritorno al futuro"
+    },
+    "pl": {
+     "text": "Powrót do przyszłości"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_godfather",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Francis Ford Coppola"
+   },
+   "variants": {
+    "hu": {
+     "text": "A keresztapa"
+    },
+    "en": {
+     "text": "The Godfather"
+    },
+    "de": {
+     "text": "Der Pate"
+    },
+    "fr": {
+     "text": "Le Parrain"
+    },
+    "es": {
+     "text": "El padrino"
+    },
+    "it": {
+     "text": "Il padrino"
+    },
+    "pl": {
+     "text": "Ojciec chrzestny"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_gone_with_the_wind",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Victor Fleming"
+   },
+   "variants": {
+    "hu": {
+     "text": "Elfújta a szél"
+    },
+    "en": {
+     "text": "Gone with the Wind"
+    },
+    "de": {
+     "text": "Vom Winde verweht"
+    },
+    "fr": {
+     "text": "Autant en emporte le vent"
+    },
+    "es": {
+     "text": "Lo que el viento se llevó"
+    },
+    "it": {
+     "text": "Via col vento"
+    },
+    "pl": {
+     "text": "Przeminęło z wiatrem"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_close_encounters",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Steven Spielberg"
+   },
+   "variants": {
+    "hu": {
+     "text": "Harmadik típusú találkozások"
+    },
+    "en": {
+     "text": "Close Encounters of the Third Kind"
+    },
+    "de": {
+     "text": "Unheimliche Begegnung der dritten Art"
+    },
+    "fr": {
+     "text": "Rencontres du troisième type"
+    },
+    "es": {
+     "text": "Encuentros en la tercera fase"
+    },
+    "it": {
+     "text": "Incontri ravvicinati del terzo tipo"
+    },
+    "pl": {
+     "text": "Bliskie spotkania trzeciego stopnia"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_home_alone",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Chris Columbus"
+   },
+   "variants": {
+    "hu": {
+     "text": "Reszkessetek, betörők!"
+    },
+    "en": {
+     "text": "Home Alone"
+    },
+    "de": {
+     "text": "Kevin – Allein zu Haus"
+    },
+    "fr": {
+     "text": "Maman, j'ai raté l'avion !"
+    },
+    "es": {
+     "text": "Solo en casa"
+    },
+    "it": {
+     "text": "Mamma, ho perso l'aereo"
+    },
+    "pl": {
+     "text": "Kevin sam w domu"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_silence_of_the_lambs",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Jonathan Demme"
+   },
+   "variants": {
+    "hu": {
+     "text": "A bárányok hallgatnak"
+    },
+    "en": {
+     "text": "The Silence of the Lambs"
+    },
+    "de": {
+     "text": "Das Schweigen der Lämmer"
+    },
+    "fr": {
+     "text": "Le Silence des agneaux"
+    },
+    "es": {
+     "text": "El silencio de los corderos"
+    },
+    "it": {
+     "text": "Il silenzio degli innocenti"
+    },
+    "pl": {
+     "text": "Milczenie owiec"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_some_like_it_hot",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Billy Wilder"
+   },
+   "variants": {
+    "hu": {
+     "text": "Van, aki forrón szereti"
+    },
+    "en": {
+     "text": "Some Like It Hot"
+    },
+    "de": {
+     "text": "Manche mögen’s heiß"
+    },
+    "fr": {
+     "text": "Certains l'aiment chaud"
+    },
+    "es": {
+     "text": "Con faldas y a lo loco"
+    },
+    "it": {
+     "text": "A qualcuno piace caldo"
+    },
+    "pl": {
+     "text": "Pół żartem, pół serio"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_cuckoos_nest",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "Miloš Forman"
+   },
+   "variants": {
+    "hu": {
+     "text": "Száll a kakukk fészkére"
+    },
+    "en": {
+     "text": "One Flew Over the Cuckoo's Nest"
+    },
+    "de": {
+     "text": "Einer flog über das Kuckucksnest"
+    },
+    "fr": {
+     "text": "Vol au-dessus d'un nid de coucou"
+    },
+    "es": {
+     "text": "Alguien voló sobre el nido del cuco"
+    },
+    "it": {
+     "text": "Qualcuno volò sul nido del cuculo"
+    },
+    "pl": {
+     "text": "Lot nad kukułczym gniazdem"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "movie_die_hard",
+   "category": "MOVIE",
+   "helper": {
+    "type": "director",
+    "value": "John McTiernan"
+   },
+   "variants": {
+    "hu": {
+     "text": "Drágán add az életed!"
+    },
+    "en": {
+     "text": "Die Hard"
+    },
+    "de": {
+     "text": "Stirb langsam"
+    },
+    "fr": {
+     "text": "Piège de cristal"
+    },
+    "es": {
+     "text": "Jungla de cristal"
+    },
+    "it": {
+     "text": "Trappola di cristallo"
+    },
+    "pl": {
+     "text": "Szklana pułapka"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "proverb_early_bird",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Ki korán kel, aranyat lel"
+    },
+    "en": {
+     "text": "The early bird catches the worm"
+    },
+    "de": {
+     "text": "Morgenstund hat Gold im Mund"
+    },
+    "fr": {
+     "text": "L'avenir appartient à ceux qui se lèvent tôt"
+    },
+    "es": {
+     "text": "A quien madruga, Dios le ayuda"
+    },
+    "it": {
+     "text": "Il mattino ha l'oro in bocca"
+    },
+    "pl": {
+     "text": "Kto rano wstaje, temu Pan Bóg daje"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "proverb_gift_horse",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Ajándék lónak ne nézd a fogát"
+    },
+    "en": {
+     "text": "Don't look a gift horse in the mouth"
+    },
+    "de": {
+     "text": "Einem geschenkten Gaul schaut man nicht ins Maul"
+    },
+    "fr": {
+     "text": "À cheval donné on ne regarde pas les dents"
+    },
+    "es": {
+     "text": "A caballo regalado no le mires el diente"
+    },
+    "it": {
+     "text": "A caval donato non si guarda in bocca"
+    },
+    "pl": {
+     "text": "Darowanemu koniowi nie zagląda się w zęby"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "proverb_silence_golden",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Beszélni ezüst, hallgatni arany"
+    },
+    "en": {
+     "text": "Speech is silver, silence is golden"
+    },
+    "de": {
+     "text": "Reden ist Silber, Schweigen ist Gold"
+    },
+    "fr": {
+     "text": "La parole est d'argent, le silence est d'or"
+    },
+    "es": {
+     "text": "La palabra es plata y el silencio es oro"
+    },
+    "it": {
+     "text": "La parola è d'argento, il silenzio è d'oro"
+    },
+    "pl": {
+     "text": "Mowa jest srebrem, a milczenie złotem"
+    }
+   },
+   "status": "draft",
+   "verify": [
+    "es"
+   ]
+  },
+  {
+   "id": "proverb_glitters",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Nem mind arany, ami fénylik"
+    },
+    "en": {
+     "text": "All that glitters is not gold"
+    },
+    "de": {
+     "text": "Es ist nicht alles Gold, was glänzt"
+    },
+    "fr": {
+     "text": "Tout ce qui brille n'est pas or"
+    },
+    "es": {
+     "text": "No es oro todo lo que reluce"
+    },
+    "it": {
+     "text": "Non è tutto oro quel che luccica"
+    },
+    "pl": {
+     "text": "Nie wszystko złoto, co się świeci"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "proverb_apple_tree",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Nem esik messze az alma a fájától"
+    },
+    "en": {
+     "text": "The apple doesn't fall far from the tree"
+    },
+    "de": {
+     "text": "Der Apfel fällt nicht weit vom Stamm"
+    },
+    "fr": {
+     "text": "Les chiens ne font pas des chats"
+    },
+    "es": {
+     "text": "De tal palo, tal astilla"
+    },
+    "it": {
+     "text": "Tale padre, tale figlio"
+    },
+    "pl": {
+     "text": "Niedaleko pada jabłko od jabłoni"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "proverb_iron_hot",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Addig üsd a vasat, amíg meleg"
+    },
+    "en": {
+     "text": "Strike while the iron is hot"
+    },
+    "de": {
+     "text": "Man muss das Eisen schmieden, solange es heiß ist"
+    },
+    "fr": {
+     "text": "Il faut battre le fer pendant qu'il est chaud"
+    },
+    "es": {
+     "text": "Al hierro caliente, batir de repente"
+    },
+    "it": {
+     "text": "Batti il ferro finché è caldo"
+    },
+    "pl": {
+     "text": "Kuj żelazo, póki gorące"
+    }
+   },
+   "status": "draft",
+   "verify": [
+    "es"
+   ]
+  },
+  {
+   "id": "proverb_rome",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Nem egy nap alatt épült Róma"
+    },
+    "en": {
+     "text": "Rome wasn't built in a day"
+    },
+    "de": {
+     "text": "Rom wurde nicht an einem Tag erbaut"
+    },
+    "fr": {
+     "text": "Paris ne s'est pas fait en un jour"
+    },
+    "es": {
+     "text": "No se ganó Zamora en una hora"
+    },
+    "it": {
+     "text": "Roma non fu fatta in un giorno"
+    },
+    "pl": {
+     "text": "Nie od razu Kraków zbudowano"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "proverb_swallow",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Egy fecske nem csinál nyarat"
+    },
+    "en": {
+     "text": "One swallow does not make a summer"
+    },
+    "de": {
+     "text": "Eine Schwalbe macht noch keinen Sommer"
+    },
+    "fr": {
+     "text": "Une hirondelle ne fait pas le printemps"
+    },
+    "es": {
+     "text": "Una golondrina no hace verano"
+    },
+    "it": {
+     "text": "Una rondine non fa primavera"
+    },
+    "pl": {
+     "text": "Jedna jaskółka wiosny nie czyni"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "proverb_smoke_fire",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Nem zörög a haraszt, ha nem fújja a szél"
+    },
+    "en": {
+     "text": "There's no smoke without fire"
+    },
+    "de": {
+     "text": "Kein Rauch ohne Feuer"
+    },
+    "fr": {
+     "text": "Il n'y a pas de fumée sans feu"
+    },
+    "es": {
+     "text": "Cuando el río suena, agua lleva"
+    },
+    "it": {
+     "text": "Non c'è fumo senza arrosto"
+    },
+    "pl": {
+     "text": "Nie ma dymu bez ognia"
+    }
+   },
+   "status": "draft",
+   "verify": []
+  },
+  {
+   "id": "proverb_too_many_cooks",
+   "category": "PROVERB",
+   "helper": {
+    "type": "equivalent"
+   },
+   "variants": {
+    "hu": {
+     "text": "Sok bába közt elvész a gyerek"
+    },
+    "en": {
+     "text": "Too many cooks spoil the broth"
+    },
+    "de": {
+     "text": "Viele Köche verderben den Brei"
+    },
+    "fr": {
+     "text": "Trop de cuisiniers gâtent la sauce"
+    },
+    "it": {
+     "text": "Troppi galli a cantar non si fa mai giorno"
+    },
+    "pl": {
+     "text": "Gdzie kucharek sześć, tam nie ma co jeść"
+    }
+   },
+   "status": "draft",
+   "verify": [
+    "fr",
+    "it"
+   ]
+  }
+ ]
+}

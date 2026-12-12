@@ -5,3 +5,4 @@ export * from './match';
 export * from './rng';
 export * from './selection';
 export * from './view';
+export * from './languages';

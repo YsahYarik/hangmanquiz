@@ -303,3 +303,21 @@ Bot elleni gyakorlás, külön párbajmód és rangsorolt szabályrendszer, szá
 12. Kódtár: GitHub, Ysahyarik fiók. Domain: artifictiongames.com/hangmanquiz.
 13. Supabase-inaktivitás: ütemezett életjel-feladat.
 14. Céges Google Play és Apple Developer fiók rendelkezésre áll, a hozzáférések igény szerint érkeznek.
+
+## 16. Kiegészítés v1.1 után: név és játékmódok (döntések)
+
+**Név:** a játék nemzetközi neve **Babelgram** (egy m-mel). A HANGMAN és a SCRABBLE betűiből kirakott név; a Bábel-utalás a többnyelvű játékmódot jelzi. Az áruházi alcím nyelvenként lokalizált (pl. „Babelgram – Akasztófa Bajnokság”). Külön domain és védjegy egyelőre nincs: a játék a `hangmanquiz.artifictiongames.com` alatt fut, az Artifiction csatornáin promotálva; védjegy és saját domain a játék sikere esetén. A csomagazonosító (`com.artifictiongames.…`) az első áruházi feltöltés előtt véglegesítendő.
+
+**Játékmódok:**
+
+1. **Classic** – egy nyelv mindenre (feladvány, segítség, billentyűzet, felület). Az eredeti játék.
+2. **Babelgram** – a feladványok fordulónként más-más nyelven érkeznek a latin betűs európai nyelvek közül. Első kiadás: magyar, angol, német, francia, spanyol, olasz, lengyel (bővíthető). A szervező checkboxokkal kivehet nyelveket; alapból mind aktív.
+   - A segítség alapból a játékos saját (felületi) nyelvén jelenik meg. Opció (nehezítés): a segítség a feladvány nyelvén.
+   - Saját nyelvű segítségnél a segítség betűire nem lehet tippelni, és a „csak a segítségben szerepel” szabály nem érvényes. A segítség **arányosan** nyílik: amekkora hányada felfedett a feladványnak, akkora hányada a segítségnek is, nyelvtől és hossztól függetlenül. A felnyíló lapkák véletlenszerűek (azonos nyelvű játékosoknál ugyanazok). Rossz tipp nem fed fel semmit.
+   - Szólásoknál a segítség a játékos nyelvén a helyi megfelelő; filmeknél a rendező.
+   - Közös kijelzőn a segítség nyelvei néhány másodpercenként váltakoznak a jelen lévő játékosok nyelvei között.
+3. **Babelgram Hardcore** – minden írásrendszer (arab, héber, kínai, koreai, görög, cirill…). „Hamarosan” jelöléssel szerepel; ugyanazok a segítségopciók.
+
+**Tartalommodell:** egy fogalom több nyelvi változattal (`packages/content/src/babel.ts`). Filmeknél a hivatalos helyi cím (ellenőrizhető forrásból, pl. Wikidata vagy helyi Wikipédia – a gépi fordítás kitalált címeket adhat), szólásoknál a helyi megfelelő; ha nincs megfelelő, az a nyelv kimarad. Minden változat anyanyelvi jóváhagyás után kerül élesbe.
+
+**Ábécé nyelvenként:** ami a nyelv ábécéjében önálló betű, az külön billentyű (HU: Á, É…; PL: Ą, Ł…; ES: Ñ; DE: Ä, Ö, Ü, ẞ); a nem önálló mellékjelek az alapbetűre vonódnak össze (FR/IT/ES ékezetek). Felfedéskor az eredeti karakter látszik. Betűpontok nyelvenként: magyar a kézi táblázatból, a többi betűgyakoriságból számolva (ideiglenes).
